@@ -1,22 +1,17 @@
 # PACKAGE-OWNED — scaffold writes this once and never overwrites it.
 #
-# Minimal AD-fixture registry implementing the EpiAwarePackageTools
-# `ADRegistry` contract: scenarios (each with a ForwardDiff reference), a
-# backend list, and broken/skip bookkeeping, consumed by the shared harness
-# (`test/ad/setup.jl`). Replace the placeholder scenario with the package's
-# own differentiable log densities and add the backends it supports.
-#
-# If the package's log densities use EpiAwareADTools' AD-safe hooks
-# (`cdf_ad_safe`, `primal`, ...), add scenarios here that exercise those
-# paths so the per-backend matrix covers them. See
-# https://github.com/EpiAware/EpiAwareADTools.jl.
+# AD-fixture registry implementing the EpiAwarePackageTools `ADRegistry`
+# contract: scenarios (each with a ForwardDiff reference), a backend list,
+# and broken/skip bookkeeping, consumed by the shared harness
+# (`test/ad/setup.jl`). Each package log density gets one scenario here.
 module ADFixtures
 
 using ADTypes: AutoForwardDiff, AutoReverseDiff, AutoEnzyme, AutoMooncake, AutoMooncakeForward
 using DifferentiationInterface: DifferentiationInterface, Constant
 import DifferentiationInterfaceTest as DIT
 import ForwardDiff, ReverseDiff, Enzyme, Mooncake
-using GenerationTime
+using Distributions: Gamma, LogNormal, logpdf
+using GenerationTime: serial_interval
 
 export scenarios, backends, broken_scenario_names,
     backend_broken_scenarios, backend_skip_scenarios
@@ -32,23 +27,27 @@ end
     scenarios(; with_reference = false, category = :marginal)
 
 The AD gradient scenarios. Each is a `DIT.Scenario{:gradient, :out}` whose
-`res1` carries a ForwardDiff reference when `with_reference = true`. Replace the
-placeholder with the package's own differentiable log densities; group them by
-`category` if the package distinguishes scenario groups (e.g. `:marginal` vs
-`:latent`).
+`res1` carries a ForwardDiff reference when `with_reference = true`. Fixed
+inputs, such as the incubation parameters, are numeric `Constant` contexts.
 """
 function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     out = DIT.Scenario{:gradient, :out}[]
-    # Placeholder: a plain differentiable function so the harness runs out of
-    # the box. Swap for a real log density, e.g.
-    #   f = (θ, obs) -> sum(x -> logpdf(SomeDist(θ...), x), obs)
-    θ = [1.0, 2.0]
-    f = θ -> sum(abs2, θ)
+    category === :marginal || return out
+
+    # Serial interval log density in the log GT parameters (#5). The log
+    # scale keeps the zeroed input some backends prepare with valid.
+    θ = log.([2.5, 2.0])
+    contexts = (Constant([1.6, 0.5]), Constant(3.0))
+    f = function (θ, inc, x)
+        gt = Gamma(exp(θ[1]), exp(θ[2]))
+        si = serial_interval(gt, LogNormal(inc[1], inc[2]))
+        return logpdf(si, x)
+    end
     push!(
         out,
         DIT.Scenario{:gradient, :out}(
-            f, θ; name = "placeholder sum_squares",
-            res1 = with_reference ? _reference(f, θ, ()) : nothing
+            f, θ, contexts...; name = "serial_interval logpdf",
+            res1 = with_reference ? _reference(f, θ, contexts) : nothing
         )
     )
     return out

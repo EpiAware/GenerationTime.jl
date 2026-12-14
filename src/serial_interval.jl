@@ -1,0 +1,42 @@
+@doc raw"""
+Build the serial interval from a generation time and an incubation period.
+
+The serial interval is the time from symptom onset in an infector to symptom
+onset in their infectee.
+With generation time ``G`` and independent incubation periods ``I_1`` for
+the infector and ``I_2`` for the infectee, it is ``S = G + I_2 - I_1``.
+This function is exactly
+
+```julia
+convolved(gt, difference(incubation, incubation))
+```
+
+so the result is a `UnivariateDistribution` on the real line and can be
+negative.
+
+# Arguments
+
+- `gt`: the generation time, any `UnivariateDistribution`, including
+  censored, convolved or composed laws.
+- `incubation`: the incubation period, used for both the infector and the
+  infectee.
+
+# Examples
+
+```jldoctest
+julia> using Distributions
+
+julia> si = serial_interval(Gamma(2.5, 2.0), LogNormal(1.6, 0.5));
+
+julia> mean(si) == mean(Gamma(2.5, 2.0))
+true
+
+julia> round(cdf(si, 0.0); digits = 3)
+0.147
+```
+"""
+function serial_interval(
+        gt::UnivariateDistribution, incubation::UnivariateDistribution
+    )
+    return convolved(gt, difference(incubation, incubation))
+end
