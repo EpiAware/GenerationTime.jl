@@ -21,8 +21,9 @@ using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
 # docstrings are defined (see src/docstrings.jl).
 include("docstrings.jl")
 
-export serial_interval
+export pairs_loglik, serial_interval
 
+include("pairs_loglik.jl")
 include("serial_interval.jl")
 
 end # module GenerationTime

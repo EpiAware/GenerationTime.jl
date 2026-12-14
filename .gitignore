@@ -56,3 +56,7 @@ tune.json
 worktree-*
 worktrees/
 # managed:end
+
+# Literate tutorials render to a .md beside their source on each docs
+# build.
+docs/src/tutorials/fitting-pairs.md
