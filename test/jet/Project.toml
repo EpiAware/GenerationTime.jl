@@ -1,0 +1,11 @@
+[deps]
+EpiAwarePackageTools = "7aaea248-0d11-4a0d-a7dc-86da30abb951"
+JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
+GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
+
+[sources]
+GenerationTime = {path = "../.."}
+
+[compat]
+EpiAwarePackageTools = "0.5"
+JET = "0.11, 0.12, 0.13"
