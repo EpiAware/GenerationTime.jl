@@ -12,6 +12,7 @@ import DifferentiationInterfaceTest as DIT
 import ForwardDiff, ReverseDiff, Enzyme, Mooncake
 using Distributions: Gamma, LogNormal, logpdf
 import CensoredDistributions
+using ComposableRecurrences: delay_masses
 using GenerationTime: pairs_loglik, serial_interval
 
 export scenarios, backends, broken_scenario_names,
@@ -66,6 +67,18 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
         DIT.Scenario{:gradient, :out}(
             g, θ, contexts...; name = "pairs_loglik",
             res1 = with_reference ? _reference(g, θ, contexts) : nothing
+        )
+    )
+
+    # Daily GT masses for a renewal kernel in the log GT parameters (#9).
+    lags = 15
+    h = (θ, n) -> sum(delay_masses(Gamma(exp(θ[1]), exp(θ[2])), n))
+    push!(
+        out,
+        DIT.Scenario{:gradient, :out}(
+            h, θ, Constant(lags); name = "delay_masses sum",
+            res1 = with_reference ? _reference(h, θ, (Constant(lags),)) :
+                nothing
         )
     )
     return out

@@ -60,3 +60,4 @@ worktrees/
 # Literate tutorials render to a .md beside their source on each docs
 # build.
 docs/src/tutorials/fitting-pairs.md
+docs/src/tutorials/downstream.md
