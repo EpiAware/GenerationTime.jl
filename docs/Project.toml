@@ -27,11 +27,11 @@ Wren = "bcabdda7-19af-429b-97ac-a6b557ca0f6c"
 
 [sources]
 ADFixtures = {path = "../test/ADFixtures"}
-CensoredDistributions = {rev = "dev", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
-ComposableRecurrences = {rev = "dev", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
-DistributionsInference = {rev = "dev", url = "https://github.com/EpiAware/DistributionsInference.jl"}
+CensoredDistributions = {rev = "5d924b0f47fcfa69690f262532bf23dcb0ea57de", url = "https://github.com/EpiAware/CensoredDistributions.jl"}  # pragma: allowlist secret
+ComposableRecurrences = {rev = "e780614e2eb43de518136723948fb29b0f149e55", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}  # pragma: allowlist secret
+DistributionsInference = {rev = "754236237f38b017fbb1aac1fd6489594377b8aa", url = "https://github.com/EpiAware/DistributionsInference.jl"}  # pragma: allowlist secret
 GenerationTime = {path = ".."}
-LoweredDistributions = {rev = "dev", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+LoweredDistributions = {rev = "eda1c358c4809de34e488af186df20e90bc00503", url = "https://github.com/EpiAware/LoweredDistributions.jl"}  # pragma: allowlist secret
 
 [compat]
 ADTypes = "1"

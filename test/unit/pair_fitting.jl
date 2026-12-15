@@ -1,4 +1,4 @@
-@testsnippet SimulatedPairs begin
+@testsnippet PairFitting begin
     using ADTypes: AutoForwardDiff
     using Bijectors, CensoredDistributions, Distributions
     using DistributionsInference, Optim
@@ -17,11 +17,19 @@
         return pairs
     end
 
-    # Maximum a posteriori fit through the DistributionsInference objective.
-    function fit_pairs(template, pairs)
-        prob = distribution_to_logdensity(
-            template, pairs; loglik = pairs_loglik(; interval = 1)
+    # The pair likelihood: one per-record censored and truncated law.
+    function pair_loglik(d, pairs)
+        uppers = [p.upper for p in pairs]
+        delays = [p.delay for p in pairs]
+        dic = double_interval_censored(
+            d, Uniform(0, 1); upper = uppers, interval = 1
         )
+        return logpdf(dic, delays)
+    end
+
+    # Maximum a posteriori fit through the DistributionsInference objective.
+    function fit_pairs(template, pairs; loglik = pair_loglik)
+        prob = distribution_to_logdensity(template, pairs; loglik)
         z0 = zeros(DistributionsInference.flat_dimension(template))
         res = Optim.optimize(
             logdensity_to_objective(prob), z0, Optim.LBFGS();
@@ -31,9 +39,7 @@
     end
 end
 
-@testitem "pairs_loglik equals the hand-written sum" begin
-    using CensoredDistributions, Distributions
-
+@testitem "The per-record law scores each pair" setup = [PairFitting] begin
     pairs = [
         (delay = 4, upper = 12),
         (delay = 6, upper = 9),
@@ -41,15 +47,15 @@ end
     ]
     d = Gamma(2.5, 2.0)
     manual = sum(pairs) do p
-        dic = double_interval_censored(d; upper = p.upper, interval = 1)
+        dic = double_interval_censored(
+            d, Uniform(0, 1); upper = p.upper, interval = 1
+        )
         logpdf(dic, p.delay)
     end
-    @test pairs_loglik(; interval = 1)(d, pairs) == manual
-    @test pairs_loglik()(d, pairs) == manual
-    @test isfinite(pairs_loglik(; interval = 2)(d, pairs))
+    @test pair_loglik(d, pairs) ≈ manual
 end
 
-@testitem "pairs_loglik recovers a truncated GT" setup = [SimulatedPairs] begin
+@testitem "Pair fitting recovers a truncated GT" setup = [PairFitting] begin
     truth = Gamma(2.5, 2.0)
     pairs = simulate_pairs(StableRNG(1), truth, 500)
     fit = fit_pairs(Gamma(2.0, 2.0), pairs)
@@ -57,21 +63,15 @@ end
     @test mean(fit) ≈ mean(truth) rtol = 0.1
 
     # Ignoring truncation shortens the estimated GT.
-    no_truncation = (d, ps) -> sum(
-        p -> logpdf(double_interval_censored(d; interval = 1), p.delay), ps
-    )
-    prob = distribution_to_logdensity(
-        Gamma(2.0, 2.0), pairs; loglik = no_truncation
-    )
-    res = Optim.optimize(
-        logdensity_to_objective(prob), zeros(2), Optim.LBFGS();
-        autodiff = AutoForwardDiff()
-    )
-    naive = objective_to_distribution(prob, Optim.minimizer(res))
+    no_truncation(d, ps) = sum(ps) do p
+        dic = double_interval_censored(d, Uniform(0, 1); interval = 1)
+        logpdf(dic, p.delay)
+    end
+    naive = fit_pairs(Gamma(2.0, 2.0), pairs; loglik = no_truncation)
     @test mean(naive) < mean(fit) - 0.5
 end
 
-@testitem "pairs_loglik fits other templates" setup = [SimulatedPairs] begin
+@testitem "Pair fitting works for other templates" setup = [PairFitting] begin
     cases = (
         (LogNormal(1.5, 0.5), LogNormal(1.0, 1.0)),
         (Weibull(2.0, 6.0), Weibull(1.5, 5.0)),
@@ -83,7 +83,7 @@ end
     end
 end
 
-@testitem "pairs_loglik fits a composed template" setup = [SimulatedPairs] begin
+@testitem "Pair fitting with a composed template" setup = [PairFitting] begin
     using ConvolvedDistributions
 
     # Incubation plus a delay: the stages are not separately identified,
@@ -96,7 +96,7 @@ end
     @test median(fit) ≈ median(truth) rtol = 0.1
 end
 
-@testitem "pairs_loglik with each PPL verb" setup = [SimulatedPairs] begin
+@testitem "Pair fitting runs through each PPL verb" setup = [PairFitting] begin
     using DynamicPPL, Turing, Wren
     using DynamicPPL: VarName
     using FlexiChains: FlexiChain
@@ -104,23 +104,22 @@ end
 
     pairs = simulate_pairs(StableRNG(3), Gamma(2.5, 2.0), 50)
     template = Gamma(2.0, 2.0)
-    ll = pairs_loglik(; interval = 1)
 
-    prob = distribution_to_logdensity(template, pairs; loglik = ll)
+    prob = distribution_to_logdensity(template, pairs; loglik = pair_loglik)
     @test prob isa DistributionsInference.FitLogDensity
 
-    model = distribution_to_turing(template, pairs; loglik = ll)
+    model = distribution_to_turing(template, pairs; loglik = pair_loglik)
     @test model isa DynamicPPL.Model
     θ = (; d = (; alpha = 2.5, theta = 2.0))
-    @test isfinite(DynamicPPL.loglikelihood(model, θ))
-    @test DynamicPPL.loglikelihood(model, θ) ≈ ll(Gamma(2.5, 2.0), pairs)
+    @test DynamicPPL.loglikelihood(model, θ) ≈
+        pair_loglik(Gamma(2.5, 2.0), pairs)
     turing_chain = sample(
         Xoshiro(1), model, NUTS(), 100;
         chain_type = FlexiChain{VarName}, progress = false
     )
     @test inference_to_distribution(template, turing_chain, mean) isa Gamma
 
-    wren_model = distribution_to_wren(template, pairs; loglik = ll)
+    wren_model = distribution_to_wren(template, pairs; loglik = pair_loglik)
     wren_chain = Wren.nuts(
         Xoshiro(1), wren_model, 100; adtype = AutoForwardDiff()
     )

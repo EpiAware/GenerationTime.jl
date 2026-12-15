@@ -10,10 +10,10 @@ using ADTypes: AutoForwardDiff, AutoReverseDiff, AutoEnzyme, AutoMooncake, AutoM
 using DifferentiationInterface: DifferentiationInterface, Constant
 import DifferentiationInterfaceTest as DIT
 import ForwardDiff, ReverseDiff, Enzyme, Mooncake
-using Distributions: Gamma, LogNormal, logpdf
-import CensoredDistributions
+using CensoredDistributions: double_interval_censored
 using ComposableRecurrences: delay_masses
-using GenerationTime: pairs_loglik, serial_interval
+using Distributions: Gamma, LogNormal, Uniform, logpdf
+using GenerationTime: serial_interval
 
 export scenarios, backends, broken_scenario_names,
     backend_broken_scenarios, backend_skip_scenarios
@@ -54,18 +54,19 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     )
 
     # Censored, right-truncated pair log-likelihood in the log GT
-    # parameters (#6). Pairs are rebuilt from numeric delay and upper
-    # vectors so the contexts stay numeric.
+    # parameters (#6): one per-record law from the vector of upper bounds.
     contexts = (Constant([4.0, 6.0, 3.0]), Constant([12.0, 9.0, 10.0]))
-    ll = pairs_loglik(; interval = 1)
     g = function (θ, delays, uppers)
-        pairs = map((d, u) -> (delay = d, upper = u), delays, uppers)
-        return ll(Gamma(exp(θ[1]), exp(θ[2])), pairs)
+        dic = double_interval_censored(
+            Gamma(exp(θ[1]), exp(θ[2])), Uniform(0.0, 1.0);
+            upper = uppers, interval = 1
+        )
+        return logpdf(dic, delays)
     end
     push!(
         out,
         DIT.Scenario{:gradient, :out}(
-            g, θ, contexts...; name = "pairs_loglik",
+            g, θ, contexts...; name = "pair log-likelihood",
             res1 = with_reference ? _reference(g, θ, contexts) : nothing
         )
     )
