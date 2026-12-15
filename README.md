@@ -39,12 +39,28 @@ mean(si)      # 5.0, the mean of the generation time
 cdf(si, 0.0)  # 0.147, the chance the infectee shows symptoms first
 ```
 
+Transmission pairs are interval censored and right truncated.
+CensoredDistributions scores them with one law per pair, and
+DistributionsInference fits the generation time from that likelihood.
+
+```julia
+using CensoredDistributions
+
+delays, uppers = [4, 6, 3], [12, 9, 10]
+pairs = double_interval_censored(
+    Gamma(2.5, 2.0), Uniform(0, 1); upper = uppers, interval = 1
+)
+logpdf(pairs, delays)  # the log-likelihood of the three pairs
+```
+
 ## Related packages
 
 - [ConvolvedDistributions.jl](https://convolveddistributions.epiaware.org/stable/)
   builds the serial interval as a sum and difference of delays.
 - [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/)
   supplies the censoring and truncation of event pairs.
+- [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/)
+  fits a generation time with Turing, Wren or Optim.
 
 ## Where to learn more
 

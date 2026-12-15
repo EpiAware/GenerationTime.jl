@@ -11,17 +11,10 @@ ConvolvedDistributions = "f5b942c9-bc5b-4664-8486-7f531bb06742"
 Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
 DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
 
-[weakdeps]
-CensoredDistributions = "b2eeebe4-5992-4301-9193-7ebc9f62c855"
-
-[extensions]
-GenerationTimeCensoredDistributionsExt = "CensoredDistributions"
-
 [sources]
 ConvolvedDistributions = {rev = "1d9cab1d919c167a6791e02afba7758071f9fa1f", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}  # pragma: allowlist secret
 
 [compat]
-CensoredDistributions = "0.3"
 ConvolvedDistributions = "0.5"
 Distributions = "0.25"
 DocStringExtensions = "0.9.5"

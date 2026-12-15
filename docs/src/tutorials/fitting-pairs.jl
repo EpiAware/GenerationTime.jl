@@ -6,13 +6,15 @@
 # Event times are only known to the day, so each delay is interval censored.
 # Follow-up ends before every infectee is found, so long delays are missing
 # and the data are right truncated.
-# `pairs_loglik` scores each pair with both effects through
-# CensoredDistributions.
+# CensoredDistributions scores each pair with both effects, and
+# DistributionsInference fits the generation time.
 #
 # ## Simulating pairs
 #
 # We draw a primary time uniformly within the first day, add a generation
 # time and keep only pairs observed before the end of follow-up.
+# `upper` is the time from the start of the primary interval to the end of
+# follow-up.
 
 using GenerationTime, CensoredDistributions, Distributions
 using DistributionsInference, Optim, Bijectors
@@ -28,9 +30,25 @@ while length(pairs) < 500
 end
 first(pairs, 3)
 
+# ## The pair likelihood
+#
+# A vector of `upper` bounds gives one censored and truncated law per pair.
+# Its `logpdf` at the observed delays is the log-likelihood of all the pairs.
+
+function pair_loglik(d, pairs)
+    uppers = [p.upper for p in pairs]
+    delays = [p.delay for p in pairs]
+    dic = double_interval_censored(
+        d, Uniform(0, 1); upper = uppers, interval = 1
+    )
+    return logpdf(dic, delays)
+end
+
+pair_loglik(truth, pairs)
+
 # ## Fitting with censoring and truncation
 #
-# `pairs_loglik` is passed to DistributionsInference as `loglik`.
+# `pair_loglik` is passed to DistributionsInference as `loglik`.
 # `distribution_to_logdensity` builds the log density over the template's
 # parameters, and `logdensity_to_objective` turns it into an objective on the
 # unconstrained scale for Optim.
@@ -49,20 +67,22 @@ function fit_pairs(template, pairs, loglik)
 end
 
 template = Gamma(2.0, 2.0)
-fit = fit_pairs(template, pairs, pairs_loglik(; interval = 1))
+fit = fit_pairs(template, pairs, pair_loglik)
 
 # ## Ignoring truncation
 #
 # Scoring the same pairs without the follow-up bound treats the missing long
 # delays as if they never happen.
 
-no_truncation = (d, ps) -> sum(
-    p -> logpdf(double_interval_censored(d; interval = 1), p.delay), ps
-)
+function no_truncation(d, pairs)
+    dic = double_interval_censored(d, Uniform(0, 1); interval = 1)
+    return sum(p -> logpdf(dic, p.delay), pairs)
+end
+
 naive = fit_pairs(template, pairs, no_truncation)
 
-# The truncation-aware fit recovers the mean generation time; the naive fit
-# underestimates it.
+# The truncation-aware fit recovers the mean generation time.
+# The naive fit underestimates it.
 
 (truth = mean(truth), fit = mean(fit), naive = mean(naive))
 
@@ -76,8 +96,6 @@ naive = fit_pairs(template, pairs, no_truncation)
 using Wren
 using Random: Xoshiro
 
-model = distribution_to_wren(
-    template, pairs; loglik = pairs_loglik(; interval = 1)
-)
+model = distribution_to_wren(template, pairs; loglik = pair_loglik)
 chain = Wren.nuts(Xoshiro(1), model, 200; adtype = AutoForwardDiff())
 inference_to_distribution(template, chain, mean)
