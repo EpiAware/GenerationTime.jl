@@ -32,6 +32,7 @@ pages = [
     "Tutorials" => [
         "Overview" => "tutorials/index.md",
         "Fitting a GT from pairs" => "tutorials/fitting-pairs.md",
+        "Using a GT downstream" => "tutorials/downstream.md",
     ],
     "Reference" => [
         "Public API" => "lib/public.md",
