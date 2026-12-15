@@ -98,6 +98,7 @@ end
 @testitem "Normalising constant is R0 from the next-generation matrix" begin
     using Distributions, LoweredDistributions, ReproductionNumber
     using LoweredDistributions: subgenerator
+    using ReproductionNumber: NextGeneration
 
     σ, γ, β = 0.2, 0.25, 0.5
     for (rates, v) in (
@@ -178,7 +179,7 @@ end
     σ, μ, γ, β = 0.2, 0.1, 0.25, 0.5
     F = [0.0 β; 0.0 0.0]
     V = [σ + μ 0.0; -σ γ]
-    R0 = reproduction_number(NextGeneration(V), F)
+    R0 = reproduction_number(ReproductionNumber.NextGeneration(V), F)
     @test R0 ≈ σ / (σ + μ) * β / γ
 
     # The density is the infectiousness profile divided by R0.
@@ -187,13 +188,26 @@ end
     @test pdf(gt, 4.0) ≈ profile(4.0) / R0 rtol = 1.0e-8
 end
 
-@testitem "generation_time from F and V needs one entry stage" begin
+@testitem "generation_time from F and V checks its inputs" begin
     using LoweredDistributions
 
-    F = [0.5 0.0; 0.0 0.5]
-    V = [0.2 0.0; 0.0 0.25]
-    @test_throws ArgumentError generation_time(F, V)
-    @test_throws DimensionMismatch generation_time(F, V[1:1, 1:1])
+    @test_throws ArgumentError generation_time(zeros(2, 2), [0.2 0.0; 0.0 0.25])
+    @test_throws DimensionMismatch generation_time(ones(2, 2), ones(1, 1))
+end
+
+@testitem "Several entry stages need ReproductionNumber" begin
+    # A fresh process with LoweredDistributions but not ReproductionNumber.
+    root = pkgdir(GenerationTime)
+    code = """
+    using GenerationTime, LoweredDistributions
+    try
+        generation_time([0.5 0.0; 0.0 0.5], [0.2 0.0; 0.0 0.25])
+    catch err
+        print(sprint(showerror, err))
+    end
+    """
+    cmd = `$(Base.julia_cmd()) --startup-file=no --project=$root -e $code`
+    @test occursin("using ReproductionNumber", read(cmd, String))
 end
 
 @testitem "generation_time from F and V is differentiable" begin
@@ -214,4 +228,75 @@ end
     end
     @test grad ≈ fd rtol = 1.0e-5
     @test grad[4] ≈ 0 atol = 1.0e-8
+end
+
+@testitem "Several entry stages give the eigenvector-weighted GT" begin
+    using Distributions, LoweredDistributions, ReproductionNumber
+    using LinearAlgebra: LinearAlgebra, dot
+
+    # Two groups, each infecting both, each with a latent-free infectious
+    # stage and a small flow from group 1 to group 2.
+    F = [0.4 0.1; 0.2 0.3]
+    V = [0.25 0.0; -0.05 0.35]
+    gt = generation_time(F, V)
+    _, w, u = ReproductionNumber.next_generation_eigen(F, V)
+    profile = t -> dot(u, F * LinearAlgebra.exp(-V * t) * w)
+    norm = dot(u, F * (V \ w))
+    for t in (0.5, 2.0, 5.0, 10.0)
+        @test pdf(gt, t) ≈ profile(t) / norm rtol = 1.0e-8
+    end
+    @test norm ≈ reproduction_number(ReproductionNumber.NextGeneration(V), F)
+end
+
+@testitem "Several entry stages satisfy Euler-Lotka at the growth rate" begin
+    using Distributions, LoweredDistributions, ReproductionNumber
+    using LinearAlgebra: dot, eigvals
+
+    F = [0.4 0.1; 0.2 0.3]
+    V = [0.25 0.0; -0.05 0.35]
+    r = maximum(real, eigvals(F - V))
+    @test r > 0
+    λ, w, u = ReproductionNumber.next_generation_eigen(F, V; r)
+    @test λ ≈ 1
+    gt = generation_time(F, V; r)
+
+    # The normalising constant times the Laplace transform at r is one.
+    norm = dot(u, F * (V \ w))
+    h = 0.005
+    ts = 0:h:400
+    laplace = h * sum(t -> exp(-r * t) * pdf(gt, t), ts) -
+        h / 2 * pdf(gt, 0.0)
+    @test norm * laplace ≈ 1 atol = 1.0e-5
+end
+
+@testitem "One entry stage does not depend on r" begin
+    using Distributions, LoweredDistributions, ReproductionNumber
+
+    F = [0.0 0.5; 0.0 0.0]
+    V = [0.3 0.0; -0.2 0.25]
+    w, v = GenerationTime._entry_weights(F, V, 0.1)
+    @test w ≈ [1.0, 0.0] atol = 1.0e-12
+    @test v / v[2] ≈ F[1, :] / F[1, 2]
+    for r in (0.0, 0.1)
+        @test mean(generation_time(F, V; r)) ≈ 1 / 0.3 + 1 / 0.25
+    end
+end
+
+@testitem "Several entry stages are differentiable" begin
+    using Distributions, LoweredDistributions, ReproductionNumber
+    using ForwardDiff: ForwardDiff
+
+    f = function (θ)
+        x = exp.(θ)
+        F = [x[1] x[2]; x[3] x[4]]
+        V = [x[5] zero(x[5]); -0.05 x[5] + 0.1]
+        return logpdf(generation_time(F, V; r = 0.05), 3.0)
+    end
+    θ = log.([0.4, 0.1, 0.2, 0.3, 0.25])
+    grad = ForwardDiff.gradient(f, θ)
+    fd = map(eachindex(θ)) do i
+        e = [j == i ? 1.0e-6 : 0.0 for j in eachindex(θ)]
+        (f(θ + e) - f(θ - e)) / 2.0e-6
+    end
+    @test grad ≈ fd rtol = 1.0e-5
 end

@@ -40,6 +40,7 @@ pages = [
         "Internal API" => "lib/internals.md",
         "Extensions" => [
             "LoweredDistributions" => "extensions/lowered-distributions.md",
+            "ReproductionNumber" => "extensions/reproduction-number.md",
         ],
     ],
     "Benchmarks" => [

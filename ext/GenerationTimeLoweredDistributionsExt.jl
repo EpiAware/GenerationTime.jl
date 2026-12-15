@@ -16,7 +16,7 @@ function GenerationTime.generation_time(
 end
 
 function GenerationTime.generation_time(
-        F::AbstractMatrix{<:Real}, V::AbstractMatrix{<:Real}
+        F::AbstractMatrix{<:Real}, V::AbstractMatrix{<:Real}; r::Real = 0
     )
     size(F) == size(V) && size(F, 1) == size(F, 2) || throw(
         DimensionMismatch(
@@ -24,22 +24,17 @@ function GenerationTime.generation_time(
                 "and $(size(V))"
         )
     )
-    r = _entry_stage(F)
-    α = [i == r ? 1.0 : 0.0 for i in axes(F, 1)]
-    return MatrixExponential(α, -permutedims(V), F[r, :])
-end
-
-# The one stage that new infections enter: the single non-zero row of F.
-function _entry_stage(F)
     rows = [i for i in axes(F, 1) if any(!iszero, view(F, i, :))]
-    length(rows) == 1 || throw(
-        ArgumentError(
-            "F must have one non-zero row (new infections enter one " *
-                "stage); got rows $(rows). Several entry stages: see " *
-                "https://github.com/EpiAware/GenerationTime.jl/issues/25"
-        )
-    )
-    return only(rows)
+    isempty(rows) && throw(ArgumentError("F has no non-zero row"))
+    S = -permutedims(V)
+    if length(rows) == 1
+        # One entry stage: the GT does not depend on r.
+        e = only(rows)
+        α = [i == e ? 1.0 : 0.0 for i in axes(F, 1)]
+        return MatrixExponential(α, S, F[e, :])
+    end
+    w, v = GenerationTime._entry_weights(F, V, r)
+    return MatrixExponential(w, S, v)
 end
 
 end

@@ -20,13 +20,24 @@ so any stage topology that LoweredDistributions represents works, including bran
 `lower(gt)` goes the other way, from a generation time to compartments.
 The methods are defined in an extension, so load LoweredDistributions to use them.
 
-    generation_time(F, V)
+    generation_time(F, V; r = 0)
 
 The same law from the matrices of a next-generation calculation, as for `reproduction_number(NextGeneration(V), F)` in ReproductionNumber.
 `F[i, j]` is the rate at which an individual in stage `j` creates new infections in stage `i`, and `V` holds the transitions between and out of the stages, so ``S = -V^\top``.
-New infections must all enter one stage `r`, the single non-zero row of `F`, so ``\alpha`` is the indicator of stage `r` and ``v`` is `F[r, :]`.
-This covers every model where infection starts in one compartment, whatever the stage topology.
-An `F` with several non-zero rows throws an `ArgumentError`.
+
+When new infections all enter one stage `e`, the single non-zero row of `F`, ``\alpha`` is the indicator of stage `e` and ``v`` is `F[e, :]`.
+This covers every model where infection starts in one compartment, whatever the stage topology, and the result does not depend on `r`.
+
+When new infections enter several stages, the entry mix and the stage weights come from the dominant eigenvectors of ``K = F (rI + V)^{-1}``,
+
+```math
+g(t) \propto u^\top F e^{-V t} w,
+```
+
+with ``w`` the right eigenvector, the mix of new infections across stages, and ``u`` the left eigenvector, their reproductive values.
+At `r = 0` this is the generation time of a cohort weighted by ``R_0``.
+At a growth rate `r > 0` it is the intrinsic generation interval of a growing epidemic, and Euler-Lotka holds with it exactly.
+This case needs ReproductionNumber loaded, which supplies the eigenvectors with exact derivatives.
 
 # Arguments
 
@@ -34,6 +45,10 @@ An `F` with several non-zero rows throws an `ArgumentError`.
 - `infectiousness`: the transmission rate of each stage, zero for a latent stage.
 - `F`: the new-infection rates into the infected stages.
 - `V`: the transition rates between and out of the infected stages.
+
+# Keyword Arguments
+
+- `r`: the growth rate that weights the entry stages, zero by default; it matters only when new infections enter several stages.
 
 # Examples
 
@@ -66,4 +81,15 @@ function _generation_time_hint(io, exc, argtypes, kwargs)
         "run `using LoweredDistributions` to load it."
     )
     return nothing
+end
+
+# The entry mix and stage infectiousness for several entry stages, defined by
+# the ReproductionNumber extension.
+function _entry_weights(F, V, r)
+    throw(
+        ArgumentError(
+            "generation_time(F, V) with several entry stages needs " *
+                "ReproductionNumber; run `using ReproductionNumber`"
+        )
+    )
 end
