@@ -10,61 +10,46 @@
 | [![cov ForwardDiff](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-forwarddiff)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-forwarddiff) | [![cov ReverseDiff](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-reversediff)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-reversediff) | [![cov ReverseDiff compiled](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-reversediff-compiled)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-reversediff-compiled) | [![cov Enzyme forward](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-enzyme-forward)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-enzyme-forward) | [![cov Enzyme reverse](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-enzyme-reverse)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-enzyme-reverse) | [![cov Mooncake reverse](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-mooncake-reverse)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-mooncake-reverse) | [![cov Mooncake forward](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-mooncake-forward)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-mooncake-forward) |
 <!-- badges:end -->
 
-Generation time and serial interval distributions for infectious disease
-modelling, built from Distributions.jl objects.
+Generation time and serial interval distributions for infectious disease modelling, built from Distributions.jl objects.
 
 ## Why GenerationTime?
 
-- Generation times, serial intervals and their censored and truncated forms
-  are Distributions.jl objects, so they work without a probabilistic
-  programming language.
-- The distributions and likelihoods plug into DistributionsInference, so
-  the same template fits with Turing, Wren or Optim.
-- Each object is built from existing EpiAware packages rather than new
-  machinery, so censoring, convolution and composition behave the same way
-  across the ecosystem.
+- Turn a generation time into the serial interval it implies for any incubation period, so it can be compared with symptom onset data.
+- Use the result anywhere a Distributions.jl distribution works, with `mean`, `cdf`, `rand` and `logpdf`, and no probabilistic programming language.
+- Fit a generation time to censored and truncated transmission pairs with Turing, Wren or Optim from one template.
+- Pass the fitted generation time straight to a renewal model or a compartmental model.
 
 ## Getting started
 
 See [documentation](https://epiaware.org/GenerationTime.jl/stable/) for a full walkthrough.
 
-A serial interval is a generation time plus the difference of two
-independent incubation periods.
+Contact tracing records when linked cases show symptoms, not when they were infected.
+The gap between their onsets is the serial interval, which is wider than the generation time and can be negative.
+`serial_interval` turns a generation time and an incubation period into that serial interval, ready to fit to onset data.
 
 ```julia
 using GenerationTime, Distributions
 
-si = serial_interval(Gamma(2.5, 2.0), LogNormal(1.6, 0.5))
-mean(si)      # 5.0, the mean of the generation time
-cdf(si, 0.0)  # 0.147, the chance the infectee shows symptoms first
+gt = Gamma(2.5, 2.0)              # infection to onward infection, mean 5 days
+incubation = LogNormal(1.6, 0.5)  # infection to symptoms, mean 5.6 days
+si = serial_interval(gt, incubation)
+
+round.((mean(si), std(gt), std(si)); digits = 2)  # (5.0, 3.16, 5.28)
+cdf(si, 0.0)                         # 0.147: the infectee shows symptoms first
+mean(rand(si, 10_000) .< 0)          # about 0.15, the same share by sampling
+loglikelihood(si, [3.0, -1.0, 6.0])  # -8.33, for three observed onset gaps
 ```
 
-Transmission pairs are interval censored and right truncated.
-CensoredDistributions scores them with one law per pair, and
-DistributionsInference fits the generation time from that likelihood.
-
-```julia
-using CensoredDistributions
-
-delays, uppers = [4, 6, 3], [12, 9, 10]
-pairs = double_interval_censored(
-    Gamma(2.5, 2.0), Uniform(0, 1); upper = uppers, interval = 1
-)
-logpdf(pairs, delays)  # the log-likelihood of the three pairs
-```
+The serial interval keeps the mean of the generation time but is two thirds wider.
+Transmission pairs, whose infection times are censored and truncated, are scored with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), and the pair-fitting tutorial in the documentation shows how.
 
 ## Related packages
 
-- [ConvolvedDistributions.jl](https://convolveddistributions.epiaware.org/stable/)
-  builds the serial interval as a sum and difference of delays.
-- [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/)
-  supplies the censoring and truncation of event pairs.
-- [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/)
-  fits a generation time with Turing, Wren or Optim.
-- [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/)
-  takes a generation time as a renewal kernel.
-- [LoweredDistributions.jl](https://lowereddistributions.epiaware.org/stable/)
-  turns a generation time into a chain of compartments.
+- [ConvolvedDistributions.jl](https://convolveddistributions.epiaware.org/stable/) builds the serial interval as a sum and difference of delays.
+- [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/) supplies the censoring and truncation of event pairs.
+- [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/) fits a generation time with Turing, Wren or Optim.
+- [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/) takes a generation time as a renewal kernel.
+- [LoweredDistributions.jl](https://lowereddistributions.epiaware.org/stable/) turns a generation time into a chain of compartments.
 
 ## Where to learn more
 
