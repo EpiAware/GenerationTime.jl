@@ -94,3 +94,42 @@ end
     end
     @test grad ≈ fd rtol = 1.0e-5
 end
+
+@testitem "Normalising constant is R0 from the next-generation matrix" begin
+    using Distributions, LoweredDistributions, ReproductionNumber
+    using LoweredDistributions: subgenerator
+
+    σ, γ, β = 0.2, 0.25, 0.5
+    for (rates, v) in (
+            ([σ, γ], [0.0, β]),
+            ([σ, 3γ, 3γ, 3γ], [0.0, β, β, β]),
+        )
+        k = length(rates)
+        stages = Coxian(rates, ones(k))
+        R0 = sum(v ./ rates)
+
+        # New infections enter the first stage at rate v from each stage.
+        F = [i == 1 ? v[j] : 0.0 for i in 1:k, j in 1:k]
+        V = -permutedims(subgenerator(stages))
+        @test reproduction_number(NextGeneration(V), F) ≈ R0
+        @test reproduction_number(NextGeneration(stages), F) ≈ R0
+        @test mean(generation_time(stages, v)) > 0
+    end
+end
+
+@testitem "generation_time points to its extension when unloaded" begin
+    # A fresh process with only GenerationTime loaded, so the extension is
+    # missing and the hint fires.
+    root = pkgdir(GenerationTime)
+    code = """
+    using GenerationTime
+    try
+        generation_time(1.0, [1.0])
+    catch err
+        print(sprint(showerror, err))
+    end
+    """
+    cmd = `$(Base.julia_cmd()) --startup-file=no --project=$root -e $code`
+    msg = read(cmd, String)
+    @test occursin("using LoweredDistributions", msg)
+end

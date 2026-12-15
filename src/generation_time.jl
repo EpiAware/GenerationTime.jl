@@ -18,6 +18,7 @@ MatrixExponential(initial_distribution(stages), subgenerator(stages), infectious
 
 so any stage topology that LoweredDistributions represents works, including branching and early exits.
 `lower(gt)` goes the other way, from a generation time to compartments.
+The method is defined in an extension, so load LoweredDistributions to use it.
 
 # Arguments
 
@@ -37,10 +38,17 @@ julia> mean(gt)
 9.0
 ```
 """
-function generation_time(
-        stages::AbstractLowering, infectiousness::AbstractVector{<:Real}
+function generation_time end
+
+# The hint shown when `generation_time` has no method because the extension
+# that defines it is not loaded.
+function _generation_time_hint(io, exc, argtypes, kwargs)
+    exc.f === generation_time || return nothing
+    name = :GenerationTimeLoweredDistributionsExt
+    isnothing(Base.get_extension(@__MODULE__, name)) || return nothing
+    print(
+        io, "\n`generation_time` is defined by an extension; ",
+        "run `using LoweredDistributions` to load it."
     )
-    return MatrixExponential(
-        initial_distribution(stages), subgenerator(stages), infectiousness
-    )
+    return nothing
 end

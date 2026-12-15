@@ -14,8 +14,6 @@ module GenerationTime
 # the main module file, rather than scattered across included files.
 using ConvolvedDistributions: convolved, difference
 using Distributions: UnivariateDistribution
-using LoweredDistributions: AbstractLowering, MatrixExponential,
-    initial_distribution, subgenerator
 using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
     TYPEDEF, TYPEDFIELDS, TYPEDSIGNATURES
 
@@ -27,5 +25,11 @@ export serial_interval, generation_time
 
 include("serial_interval.jl")
 include("generation_time.jl")
+
+# Point a `generation_time` MethodError at the extension that defines it.
+function __init__()
+    Base.Experimental.register_error_hint(_generation_time_hint, MethodError)
+    return nothing
+end
 
 end # module GenerationTime
