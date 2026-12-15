@@ -14,8 +14,6 @@ module GenerationTime
 # the main module file, rather than scattered across included files.
 using ConvolvedDistributions: convolved, difference
 using Distributions: UnivariateDistribution
-using EpiAwareADTools: nondifferentiable
-using LinearAlgebra: eigvals
 using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
     TYPEDEF, TYPEDFIELDS, TYPEDSIGNATURES
 

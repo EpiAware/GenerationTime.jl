@@ -38,7 +38,8 @@ with ``w`` the right eigenvector, the mix of new infections across stages, and `
 At `r = 0` this is the generation time of a cohort weighted by ``R_0``.
 At the epidemic's growth rate `r` it is the intrinsic generation interval, and Euler-Lotka holds exactly in the form ``R_r \int_0^\infty e^{-r t} g(t) \, dt = 1``, with ``R_r = u^\top F V^{-1} w`` the normalising constant at that `r`.
 ``R_r`` is not ``R_0`` when new infections enter several stages, because ``u`` and ``w`` depend on `r`.
-`r` may be negative, for a declining epidemic, but must exceed minus the slowest exit rate of the stages, the smallest real part of an eigenvalue of `V`, so that ``(rI + V)^{-1}`` exists.
+`r` may be negative, for a declining epidemic, but must exceed minus the slowest exit rate of the stages, the smallest real part of an eigenvalue of `V`, so that ``(rI + V)^{-1}`` exists; ReproductionNumber checks this.
+With one entry stage `r` does not change the generation time and only has to be finite.
 This case needs ReproductionNumber loaded, which supplies the eigenvectors with exact derivatives.
 
 # Arguments
@@ -50,7 +51,7 @@ This case needs ReproductionNumber loaded, which supplies the eigenvectors with 
 
 # Keyword Arguments
 
-- `r`: the growth rate that weights the entry stages, zero by default; it matters only when new infections enter several stages, and must be finite and above minus the slowest exit rate of the stages.
+- `r`: the growth rate that weights the entry stages, zero by default; it must be finite, and it changes the result only when new infections enter several stages.
 
 # Examples
 
@@ -106,21 +107,3 @@ function _entry_weights(F, V, r)
         )
     )
 end
-
-# Check that the growth rate is finite and above minus the slowest exit rate
-# of the stages, so that (rI + V)^-1 exists. The rate is found on plain values.
-function _check_growth_rate(V, r)
-    isfinite(r) || throw(ArgumentError("r must be finite; got r = $r"))
-    bound = -_slowest_exit_rate(V)
-    r > bound || throw(
-        ArgumentError(
-            "r must be above $(bound), minus the slowest exit rate of the " *
-                "infected stages; got r = $r"
-        )
-    )
-    return nothing
-end
-
-const _slowest_exit_rate = nondifferentiable(
-    V -> minimum(real, eigvals(V))
-)

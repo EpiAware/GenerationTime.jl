@@ -24,7 +24,7 @@ function GenerationTime.generation_time(
                 "and $(size(V))"
         )
     )
-    GenerationTime._check_growth_rate(V, r)
+    isfinite(r) || throw(ArgumentError("r must be finite; got r = $r"))
     rows = [i for i in axes(F, 1) if any(!iszero, view(F, i, :))]
     isempty(rows) && throw(ArgumentError("F has no non-zero row"))
     S = -permutedims(V)

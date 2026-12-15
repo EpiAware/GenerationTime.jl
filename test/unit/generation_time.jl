@@ -312,18 +312,18 @@ end
 @testitem "generation_time(F, V) checks the growth rate" begin
     using Distributions, LoweredDistributions, ReproductionNumber
 
-    # The slowest exit rate of V is 0.2, so r must be above -0.2.
+    # Several entry stages: ReproductionNumber checks that r is above minus
+    # the slowest exit rate of V, here 0.2.
     F = [0.6 0.2; 0.3 0.3]
     V = [0.4 0.0; 0.0 0.2]
     for r in (-0.2, -0.25, -0.5, Inf, NaN)
         @test_throws ArgumentError generation_time(F, V; r)
     end
-    # A declining epidemic within the bound is fine.
     @test mean(generation_time(F, V; r = -0.1)) > 0
 
-    # The one-entry path checks r in the same way.
+    # One entry stage: r does not change the GT and only has to be finite.
     F1 = [0.0 0.5; 0.0 0.0]
     V1 = [0.2 0.0; -0.2 0.25]
-    @test_throws ArgumentError generation_time(F1, V1; r = -0.3)
-    @test mean(generation_time(F1, V1; r = -0.1)) ≈ 9.0
+    @test mean(generation_time(F1, V1; r = -0.3)) ≈ 9.0
+    @test_throws ArgumentError generation_time(F1, V1; r = Inf)
 end
