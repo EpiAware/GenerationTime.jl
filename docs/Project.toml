@@ -4,6 +4,7 @@ ADTypes = "47edcb42-4c32-4615-8424-f2b9edc5f35b"
 AlgebraOfGraphics = "cbdf2221-f076-402e-a563-3d30da359d67"
 Bijectors = "76274a88-744f-5084-9051-94815aaf08c4"
 CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+Catalyst = "479239e8-5488-4da2-87a7-35f2df7eef83"
 CensoredDistributions = "b2eeebe4-5992-4301-9193-7ebc9f62c855"
 Chairmarks = "0ca39b1e-fe0b-4e98-acfc-b1656634c4de"
 ComposableRecurrences = "4e7e49c6-d082-4112-9a58-49588f39a74b"
@@ -33,7 +34,7 @@ ComposableRecurrences = {rev = "e780614e2eb43de518136723948fb29b0f149e55", url =
 DistributionsInference = {rev = "754236237f38b017fbb1aac1fd6489594377b8aa", url = "https://github.com/EpiAware/DistributionsInference.jl"}
 EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "5b50d3a1a94715f6ac74c64e73822e713bedef48"}
 GenerationTime = {path = ".."}
-LoweredDistributions = {rev = "b1e66286ef2eb72b476204c6a3318f69d5f5820a", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+LoweredDistributions = {rev = "9e90fded97d0854f55dd335de2177782ab1c9818", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
 ReproductionNumber = {rev = "0416b3f75a0825d11b2bd8e227729cfd8e931c07", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
@@ -41,6 +42,7 @@ ADTypes = "1"
 AlgebraOfGraphics = "0.13.2"
 Bijectors = "0.15, 0.16"
 CairoMakie = "0.15"
+Catalyst = "17"
 CensoredDistributions = "0.3"
 Chairmarks = "1"
 ComposableRecurrences = "0.2"

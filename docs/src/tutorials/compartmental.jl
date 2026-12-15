@@ -49,14 +49,10 @@ draw(
 # ## Growth rate and R
 #
 # A GT links the growth rate ``r`` of an epidemic to ``R`` through the Euler-Lotka equation, ``R = 1 / \int e^{-r t} g(t) \, dt``.
+# The integral is the moment generating function of the GT at ``-r``, which `mgf` gives in closed form.
 # At the same growth rate, the model with the narrower GT needs a smaller ``R``.
 
-function euler_lotka_R(gt, r; h = 0.01, tmax = 300)
-    grid = 0:h:tmax
-    weighted = sum(t -> exp(-r * t) * pdf(gt, t), grid)
-    laplace = h * weighted - h / 2 * pdf(gt, 0.0)
-    return 1 / laplace
-end
+euler_lotka_R(gt, r) = 1 / mgf(gt, -r)
 
 rs = 0.0:0.01:0.2
 R_df = vcat(
@@ -131,6 +127,30 @@ draw(
     axis = (xlabel = "Generation time (days)", ylabel = "Density"),
     legend = (position = :bottom,)
 )
+
+# ## From a Catalyst model
+#
+# A model written as a Catalyst reaction system gives its `F` and `V` through `next_generation_matrices` in LoweredDistributions.
+# It linearises the infected species at the disease-free state, given a value for every parameter and every non-infected species, keyed by the network's own symbols.
+
+using Catalyst
+using LoweredDistributions: next_generation_matrices
+
+seir_rs = @reaction_network begin
+    β, S + I --> E + I
+    σ, E --> I
+    γ, I --> R
+end
+dfe = Dict(
+    seir_rs.β => β, seir_rs.σ => σ, seir_rs.γ => γ,
+    seir_rs.S => 1.0, seir_rs.R => 0.0
+)
+F_rs, V_rs = next_generation_matrices(seir_rs, [seir_rs.E, seir_rs.I], dfe)
+
+# These are the same matrices as written by hand above, so the GT is the SEIR GT.
+
+gt_rs = generation_time(F_rs, V_rs)
+(mean(gt_rs), mean(gt))
 
 # ## Several entry stages
 #

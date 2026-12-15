@@ -56,11 +56,8 @@ end
     r = maximum(real, eigvals(J))
     R0 = sum(v ./ rates)
 
-    # Trapezoid rule for the Laplace transform of the GT at r.
-    h = 0.01
-    ts = 0:h:400
-    laplace = h * sum(t -> exp(-r * t) * pdf(gt, t), ts) - h / 2 * pdf(gt, 0.0)
-    @test R0 * laplace ≈ 1 atol = 1.0e-5
+    # The Laplace transform of the GT at r is its mgf at -r.
+    @test R0 * mgf(gt, -r) ≈ 1
 end
 
 @testitem "Lowered GT round trips through an SIR model" begin
@@ -262,11 +259,7 @@ end
 
     # The normalising constant times the Laplace transform at r is one.
     norm = dot(u, F * (V \ w))
-    h = 0.005
-    ts = 0:h:400
-    laplace = h * sum(t -> exp(-r * t) * pdf(gt, t), ts) -
-        h / 2 * pdf(gt, 0.0)
-    @test norm * laplace ≈ 1 atol = 1.0e-5
+    @test norm * mgf(gt, -r) ≈ 1
 end
 
 @testitem "One entry stage does not depend on r" begin
