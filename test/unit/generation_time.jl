@@ -23,14 +23,15 @@ end
     v = [0.0, β, β, β]
     gt = generation_time(Coxian(rates, ones(4)), v)
 
-    # Transmission from stage k is the time to reach k plus an exponential
-    # wait at the same rate, weighted by the infectiousness spent in k.
-    sums = [convolved(Exponential.(1 ./ rates[1:k])...) for k in 2:4]
+    # Transmission from infectious stage k is the latent wait plus k
+    # exponential waits at rate 3γ, weighted by the infectiousness spent in
+    # stage k.
+    sums = [convolved(Exponential(1 / σ), Erlang(k, 1 / (3γ))) for k in 1:3]
     w = v[2:4] ./ rates[2:4]
     oracle = MixtureModel(sums, w ./ sum(w))
     for t in (0.5, 2.0, 5.0, 9.0, 20.0)
-        @test pdf(gt, t) ≈ pdf(oracle, t) atol = 1.0e-6
-        @test cdf(gt, t) ≈ cdf(oracle, t) atol = 1.0e-6
+        @test pdf(gt, t) ≈ pdf(oracle, t) atol = 1.0e-10
+        @test cdf(gt, t) ≈ cdf(oracle, t) atol = 1.0e-10
     end
 
     # Latent mean plus the mean residual infectious time.
