@@ -12,8 +12,30 @@ using GenerationTime
 
 ## A first example
 
-_Replace this with a short, runnable example that shows the package's main
-entry point._
+A serial interval is the generation time plus the difference of two
+independent incubation periods.
+`serial_interval` builds it from any two distributions.
+
+```@example first
+using GenerationTime, Distributions
+
+gt = Gamma(2.5, 2.0)
+incubation = LogNormal(1.6, 0.5)
+si = serial_interval(gt, incubation)
+```
+
+The serial interval has the same mean as the generation time but a larger
+variance.
+
+```@example first
+(mean(si), mean(gt), var(si), var(gt))
+```
+
+It can be negative when the infectee shows symptoms before the infector.
+
+```@example first
+cdf(si, 0.0)
+```
 
 ## Where to go next
 
