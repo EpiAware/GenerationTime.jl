@@ -18,8 +18,8 @@ modelling, built from Distributions.jl objects.
 - Generation times, serial intervals and their censored and truncated forms
   are Distributions.jl objects, so they work without a probabilistic
   programming language.
-- The same model code fits with Turing, Wren or Optim through
-  DistributionsInference; only the backend changes.
+- The distributions and likelihoods plug into DistributionsInference, so
+  the same template fits with Turing, Wren or Optim.
 - Each object is built from existing EpiAware packages rather than new
   machinery, so censoring, convolution and composition behave the same way
   across the ecosystem.
@@ -28,16 +28,23 @@ modelling, built from Distributions.jl objects.
 
 See [documentation](https://epiaware.org/GenerationTime.jl/stable/) for a full walkthrough.
 
+A serial interval is a generation time plus the difference of two
+independent incubation periods.
+
 ```julia
-using GenerationTime
+using GenerationTime, Distributions
+
+si = serial_interval(Gamma(2.5, 2.0), LogNormal(1.6, 0.5))
+mean(si)      # 5.0, the mean of the generation time
+cdf(si, 0.0)  # 0.147, the chance the infectee shows symptoms first
 ```
 
 ## Related packages
 
-- [CensoredDistributions.jl](https://epiaware.org/CensoredDistributions.jl/dev/)
+- [ConvolvedDistributions.jl](https://convolveddistributions.epiaware.org/stable/)
+  builds the serial interval as a sum and difference of delays.
+- [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/)
   supplies the censoring and truncation of event pairs.
-- [EpiAwarePackageTools.jl](https://epiawarepackagetools.epiaware.org/dev/)
-  supplies the CI, documentation build, quality checks and AD gradient tests.
 
 ## Where to learn more
 
