@@ -15,9 +15,9 @@ Generation time and serial interval distributions for infectious disease modelli
 ## Why GenerationTime?
 
 - Turn a generation time into the serial interval it implies for any incubation period, so it can be compared with symptom onset data.
-- Use the result anywhere a Distributions.jl distribution works, with `mean`, `cdf`, `rand` and `logpdf`, and no probabilistic programming language.
-- Fit a generation time to censored and truncated transmission pairs with Turing, Wren or Optim from one template.
-- Read the generation time off a compartmental model with `generation_time`, and pass a generation time straight to a renewal or compartmental model.
+- Build a generation time from the stages of a compartmental model, such as latent and infectious periods, with `generation_time`, or turn a generation time into compartments with `lower`.
+- Use the result anywhere a Distributions.jl distribution works, with `mean`, `cdf`, `rand` and `logpdf`.
+- Pass a generation time straight to a renewal model or a compartmental model.
 
 ## Getting started
 
