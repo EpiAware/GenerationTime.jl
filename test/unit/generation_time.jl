@@ -133,3 +133,85 @@ end
     msg = read(cmd, String)
     @test occursin("using LoweredDistributions", msg)
 end
+
+@testitem "generation_time from F and V matches the stage form" begin
+    using Distributions, LoweredDistributions
+    using LoweredDistributions: subgenerator
+
+    σ, γ, β = 0.2, 0.25, 0.5
+    rates = [σ, 3γ, 3γ, 3γ]
+    v = [0.0, β, β, β]
+    stages = Coxian(rates, ones(4))
+    F = [i == 1 ? v[j] : 0.0 for i in 1:4, j in 1:4]
+    V = -permutedims(subgenerator(stages))
+
+    gt = generation_time(F, V)
+    ref = generation_time(stages, v)
+    @test mean(gt) ≈ mean(ref)
+    for t in (0.5, 2.0, 5.0, 9.0, 20.0)
+        @test pdf(gt, t) ≈ pdf(ref, t)
+        @test cdf(gt, t) ≈ cdf(ref, t)
+    end
+end
+
+@testitem "generation_time from F and V handles an early exit" begin
+    using Distributions, LoweredDistributions
+    using ConvolvedDistributions: convolved
+
+    # SEIR where the latent stage also exits at rate μ without becoming
+    # infectious. Only those reaching I transmit, and their latent time is
+    # exponential with rate σ + μ.
+    σ, μ, γ, β = 0.2, 0.1, 0.25, 0.5
+    F = [0.0 β; 0.0 0.0]
+    V = [σ + μ 0.0; -σ γ]
+    gt = generation_time(F, V)
+    ref = convolved(Exponential(1 / (σ + μ)), Exponential(1 / γ))
+    for t in (0.5, 2.0, 5.0, 9.0, 20.0)
+        @test pdf(gt, t) ≈ pdf(ref, t) atol = 1.0e-10
+    end
+end
+
+@testitem "generation_time from F and V normalises to R0" begin
+    using Distributions, LoweredDistributions, ReproductionNumber
+    using LinearAlgebra: LinearAlgebra
+
+    σ, μ, γ, β = 0.2, 0.1, 0.25, 0.5
+    F = [0.0 β; 0.0 0.0]
+    V = [σ + μ 0.0; -σ γ]
+    R0 = reproduction_number(NextGeneration(V), F)
+    @test R0 ≈ σ / (σ + μ) * β / γ
+
+    # The density is the infectiousness profile divided by R0.
+    gt = generation_time(F, V)
+    profile = t -> F[1, :]' * LinearAlgebra.exp(-V * t)[:, 1]
+    @test pdf(gt, 4.0) ≈ profile(4.0) / R0 rtol = 1.0e-8
+end
+
+@testitem "generation_time from F and V needs one entry stage" begin
+    using LoweredDistributions
+
+    F = [0.5 0.0; 0.0 0.5]
+    V = [0.2 0.0; 0.0 0.25]
+    @test_throws ArgumentError generation_time(F, V)
+    @test_throws DimensionMismatch generation_time(F, V[1:1, 1:1])
+end
+
+@testitem "generation_time from F and V is differentiable" begin
+    using Distributions, LoweredDistributions
+    using ForwardDiff: ForwardDiff
+
+    f = function (θ)
+        σ, μ, γ, β = θ
+        F = [0.0 β; 0.0 0.0]
+        V = [σ + μ 0.0; -σ γ]
+        return logpdf(generation_time(F, V), 6.0)
+    end
+    θ = [0.2, 0.1, 0.25, 0.5]
+    grad = ForwardDiff.gradient(f, θ)
+    fd = map(eachindex(θ)) do i
+        e = [j == i ? 1.0e-6 : 0.0 for j in eachindex(θ)]
+        (f(θ + e) - f(θ - e)) / 2.0e-6
+    end
+    @test grad ≈ fd rtol = 1.0e-5
+    @test grad[4] ≈ 0 atol = 1.0e-8
+end

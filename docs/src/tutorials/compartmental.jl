@@ -100,3 +100,34 @@ draw(
     axis = (xlabel = "Time (days)", ylabel = "Density"),
     legend = (position = :bottom,)
 )
+
+# ## From next-generation matrices
+#
+# Models are often written as the matrices of a next-generation calculation, as for `reproduction_number(NextGeneration(V), F)` in ReproductionNumber.
+# `F` holds the rates of new infections into the infected stages and `V` the transitions between and out of them.
+# `generation_time(F, V)` gives the same GT from those matrices when new infections all enter one stage.
+# Here the latent stage also has an exit at rate μ that never becomes infectious.
+
+μ = 0.1
+F = [0.0 β; 0.0 0.0]
+V = [σ + μ 0.0; -σ γ]
+gt_exit = generation_time(F, V)
+mean(gt_exit)
+
+# Only those who reach the infectious stage transmit, and their latent period is exponential with rate σ + μ, so the mean GT is 1 / (σ + μ) + 1 / γ.
+
+1 / (σ + μ) + 1 / γ
+
+# The early exit removes people before they become infectious and shortens the latent period of those who do, so the GT moves towards zero.
+
+exit_df = vcat(
+    DataFrame(t = ts, density = pdf.(gt, ts), model = "No early exit"),
+    DataFrame(t = ts, density = pdf.(gt_exit, ts), model = "Early exit at rate μ")
+)
+draw(
+    data(exit_df) *
+        mapping(:t, :density, color = :model) *
+        visual(Lines, linewidth = 2);
+    axis = (xlabel = "Generation time (days)", ylabel = "Density"),
+    legend = (position = :bottom,)
+)
