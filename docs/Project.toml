@@ -31,7 +31,7 @@ CensoredDistributions = {rev = "5d924b0f47fcfa69690f262532bf23dcb0ea57de", url =
 ComposableRecurrences = {rev = "e780614e2eb43de518136723948fb29b0f149e55", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}  # pragma: allowlist secret
 DistributionsInference = {rev = "754236237f38b017fbb1aac1fd6489594377b8aa", url = "https://github.com/EpiAware/DistributionsInference.jl"}  # pragma: allowlist secret
 GenerationTime = {path = ".."}
-LoweredDistributions = {rev = "eda1c358c4809de34e488af186df20e90bc00503", url = "https://github.com/EpiAware/LoweredDistributions.jl"}  # pragma: allowlist secret
+LoweredDistributions = {rev = "7c30e2358a75b5b77e4f9e53a679dc44d918b2cb", url = "https://github.com/EpiAware/LoweredDistributions.jl"}  # pragma: allowlist secret
 
 [compat]
 ADTypes = "1"
