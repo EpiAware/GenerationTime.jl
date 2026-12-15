@@ -38,7 +38,7 @@ DistributionsInference = {rev = "754236237f38b017fbb1aac1fd6489594377b8aa", url 
 EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "5b50d3a1a94715f6ac74c64e73822e713bedef48"}
 GenerationTime = {path = ".."}
 LoweredDistributions = {rev = "9e90fded97d0854f55dd335de2177782ab1c9818", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
-ReproductionNumber = {rev = "0416b3f75a0825d11b2bd8e227729cfd8e931c07", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
+ReproductionNumber = {rev = "0c3f1b1c8b8bf6a0ab83347d0ded41042b293052", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
 ADTypes = "1"
