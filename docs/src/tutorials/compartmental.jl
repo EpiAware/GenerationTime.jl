@@ -41,3 +41,20 @@ stages = lower(Gamma(3.0, 1.5))
 
 back = generation_time(stages, ones(3))
 (mean(back), mean(Gamma(3.0, 1.5)))
+
+# ## From next-generation matrices
+#
+# Models are often written as the matrices of a next-generation calculation, as for `reproduction_number(NextGeneration(V), F)` in ReproductionNumber.
+# `F` holds the rates of new infections into the infected stages and `V` the transitions between and out of them.
+# `generation_time(F, V)` gives the same GT from those matrices when new infections all enter one stage.
+# Here the latent stage also has an exit at rate μ that never becomes infectious.
+
+μ = 0.1
+F = [0.0 β; 0.0 0.0]
+V = [σ + μ 0.0; -σ γ]
+gt_exit = generation_time(F, V)
+mean(gt_exit)
+
+# Only those who reach the infectious stage transmit, and their latent period is exponential with rate σ + μ, so the mean GT is 1 / (σ + μ) + 1 / γ.
+
+1 / (σ + μ) + 1 / γ

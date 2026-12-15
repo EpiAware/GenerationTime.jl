@@ -101,6 +101,24 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
                 nothing
         )
     )
+
+    # Compartmental GT from next-generation matrices in the log rates (σ, μ,
+    # γ) and log transmission rate β of an SEIR model with an early exit.
+    ψ = log.([0.2, 0.1, 0.25, 0.5])
+    fv = function (ψ, t)
+        σ, μ, γ, β = exp.(ψ)
+        F = [0.0 β; 0.0 0.0]
+        V = [σ + μ 0.0; -σ γ]
+        return logpdf(generation_time(F, V), t)
+    end
+    push!(
+        out,
+        DIT.Scenario{:gradient, :out}(
+            fv, ψ, Constant(6.0); name = "generation_time(F, V) logpdf",
+            res1 = with_reference ? _reference(fv, ψ, (Constant(6.0),)) :
+                nothing
+        )
+    )
     return out
 end
 

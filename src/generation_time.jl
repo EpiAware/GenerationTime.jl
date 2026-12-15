@@ -18,12 +18,22 @@ MatrixExponential(initial_distribution(stages), subgenerator(stages), infectious
 
 so any stage topology that LoweredDistributions represents works, including branching and early exits.
 `lower(gt)` goes the other way, from a generation time to compartments.
-The method is defined in an extension, so load LoweredDistributions to use it.
+The methods are defined in an extension, so load LoweredDistributions to use them.
+
+    generation_time(F, V)
+
+The same law from the matrices of a next-generation calculation, as for `reproduction_number(NextGeneration(V), F)` in ReproductionNumber.
+`F[i, j]` is the rate at which an individual in stage `j` creates new infections in stage `i`, and `V` holds the transitions between and out of the stages, so ``S = -V^\top``.
+New infections must all enter one stage `r`, the single non-zero row of `F`, so ``\alpha`` is the indicator of stage `r` and ``v`` is `F[r, :]`.
+This covers every model where infection starts in one compartment, whatever the stage topology.
+An `F` with several non-zero rows throws an `ArgumentError`.
 
 # Arguments
 
 - `stages`: the infected stages, any LoweredDistributions lowering with a sub-generator, such as a `Coxian`, `ErlangChain` or `PhaseType`.
 - `infectiousness`: the transmission rate of each stage, zero for a latent stage.
+- `F`: the new-infection rates into the infected stages.
+- `V`: the transition rates between and out of the infected stages.
 
 # Examples
 
@@ -35,6 +45,11 @@ julia> using LoweredDistributions, Distributions
 julia> gt = generation_time(Coxian([0.2, 0.25], [1.0, 1.0]), [0.0, 0.5]);
 
 julia> mean(gt)
+9.0
+
+julia> F = [0.0 0.5; 0.0 0.0]; V = [0.2 0.0; -0.2 0.25];
+
+julia> mean(generation_time(F, V))
 9.0
 ```
 """
