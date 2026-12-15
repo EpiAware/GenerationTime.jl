@@ -4,8 +4,9 @@ JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
 
 [sources]
+EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "5b50d3a1a94715f6ac74c64e73822e713bedef48"}
 GenerationTime = {path = "../.."}
 
 [compat]
-EpiAwarePackageTools = "0.5"
+EpiAwarePackageTools = "0.6"
 JET = "0.11, 0.12, 0.13"
