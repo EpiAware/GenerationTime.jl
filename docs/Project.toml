@@ -27,11 +27,12 @@ Wren = "bcabdda7-19af-429b-97ac-a6b557ca0f6c"
 
 [sources]
 ADFixtures = {path = "../test/ADFixtures"}
-CensoredDistributions = {rev = "5d924b0f47fcfa69690f262532bf23dcb0ea57de", url = "https://github.com/EpiAware/CensoredDistributions.jl"}  # pragma: allowlist secret
-ComposableRecurrences = {rev = "e780614e2eb43de518136723948fb29b0f149e55", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}  # pragma: allowlist secret
-DistributionsInference = {rev = "754236237f38b017fbb1aac1fd6489594377b8aa", url = "https://github.com/EpiAware/DistributionsInference.jl"}  # pragma: allowlist secret
+CensoredDistributions = {rev = "5d924b0f47fcfa69690f262532bf23dcb0ea57de", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
+ComposableRecurrences = {rev = "e780614e2eb43de518136723948fb29b0f149e55", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
+DistributionsInference = {rev = "754236237f38b017fbb1aac1fd6489594377b8aa", url = "https://github.com/EpiAware/DistributionsInference.jl"}
+EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "5b50d3a1a94715f6ac74c64e73822e713bedef48"}
 GenerationTime = {path = ".."}
-LoweredDistributions = {rev = "eda1c358c4809de34e488af186df20e90bc00503", url = "https://github.com/EpiAware/LoweredDistributions.jl"}  # pragma: allowlist secret
+LoweredDistributions = {rev = "eda1c358c4809de34e488af186df20e90bc00503", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
 
 [compat]
 ADTypes = "1"
@@ -48,7 +49,7 @@ DistributionsInference = "0.2"
 Documenter = "1"
 DocumenterCitations = "1"
 DocumenterVitepress = "0.3"
-EpiAwarePackageTools = "0.5"
+EpiAwarePackageTools = "0.6"
 ForwardDiff = "0.10, 1"
 Literate = "2"
 LoweredDistributions = "0.2"
