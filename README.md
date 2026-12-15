@@ -28,12 +28,21 @@ modelling, built from Distributions.jl objects.
 
 See [documentation](https://epiaware.org/GenerationTime.jl/stable/) for a full walkthrough.
 
+A serial interval is a generation time plus the difference of two
+independent incubation periods.
+
 ```julia
-using GenerationTime
+using GenerationTime, Distributions
+
+si = serial_interval(Gamma(2.5, 2.0), LogNormal(1.6, 0.5))
+mean(si)      # 5.0, the mean of the generation time
+cdf(si, 0.0)  # 0.147, the chance the infectee shows symptoms first
 ```
 
 ## Related packages
 
+- [ConvolvedDistributions.jl](https://convolveddistributions.epiaware.org/stable/)
+  builds the serial interval as a sum and difference of delays.
 - [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/)
   supplies the censoring and truncation of event pairs.
 
