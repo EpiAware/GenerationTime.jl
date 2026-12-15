@@ -10,26 +10,21 @@
 | [![cov ForwardDiff](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-forwarddiff)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-forwarddiff) | [![cov ReverseDiff](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-reversediff)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-reversediff) | [![cov ReverseDiff compiled](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-reversediff-compiled)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-reversediff-compiled) | [![cov Enzyme forward](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-enzyme-forward)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-enzyme-forward) | [![cov Enzyme reverse](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-enzyme-reverse)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-enzyme-reverse) | [![cov Mooncake reverse](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-mooncake-reverse)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-mooncake-reverse) | [![cov Mooncake forward](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-mooncake-forward)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-mooncake-forward) |
 <!-- badges:end -->
 
-Generation time and serial interval distributions for infectious disease
-modelling, built from Distributions.jl objects.
+Generation time and serial interval distributions for infectious disease modelling, built from Distributions.jl objects.
 
 ## Why GenerationTime?
 
-- Generation times, serial intervals and their censored and truncated forms
-  are Distributions.jl objects, so they work without a probabilistic
-  programming language.
-- The distributions and likelihoods plug into DistributionsInference, so
-  the same template fits with Turing, Wren or Optim.
-- Each object is built from existing EpiAware packages rather than new
-  machinery, so censoring, convolution and composition behave the same way
-  across the ecosystem.
+- Generation times and serial intervals are Distributions.jl objects, so they work without a probabilistic programming language.
+- A generation time is fitted with DistributionsInference, so the same template fits with Turing, Wren or Optim.
+- Each object is built from existing EpiAware packages rather than new machinery, so convolution, censoring and composition behave the same way across the ecosystem.
 
 ## Getting started
 
 See [documentation](https://epiaware.org/GenerationTime.jl/stable/) for a full walkthrough.
 
-A serial interval is a generation time plus the difference of two
-independent incubation periods.
+Symptom onsets are observed more often than infections, so data usually give the serial interval rather than the generation time.
+A serial interval is a generation time plus the difference of two independent incubation periods.
+`serial_interval` builds it from any two distributions, here a gamma generation time and a log-normal incubation period.
 
 ```julia
 using GenerationTime, Distributions
@@ -39,32 +34,15 @@ mean(si)      # 5.0, the mean of the generation time
 cdf(si, 0.0)  # 0.147, the chance the infectee shows symptoms first
 ```
 
-Transmission pairs are interval censored and right truncated.
-CensoredDistributions scores them with one law per pair, and
-DistributionsInference fits the generation time from that likelihood.
-
-```julia
-using CensoredDistributions
-
-delays, uppers = [4, 6, 3], [12, 9, 10]
-pairs = double_interval_censored(
-    Gamma(2.5, 2.0), Uniform(0, 1); upper = uppers, interval = 1
-)
-logpdf(pairs, delays)  # -5.88, the log-likelihood of the three pairs
-```
+Transmission pairs are scored with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), and the pair-fitting tutorial in the documentation shows how.
 
 ## Related packages
 
-- [ConvolvedDistributions.jl](https://convolveddistributions.epiaware.org/stable/)
-  builds the serial interval as a sum and difference of delays.
-- [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/)
-  supplies the censoring and truncation of event pairs.
-- [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/)
-  fits a generation time with Turing, Wren or Optim.
-- [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/)
-  takes a generation time as a renewal kernel.
-- [LoweredDistributions.jl](https://lowereddistributions.epiaware.org/stable/)
-  turns a generation time into a chain of compartments.
+- [ConvolvedDistributions.jl](https://convolveddistributions.epiaware.org/stable/) builds the serial interval as a sum and difference of delays.
+- [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/) supplies the censoring and truncation of event pairs.
+- [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/) fits a generation time with Turing, Wren or Optim.
+- [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/) takes a generation time as a renewal kernel.
+- [LoweredDistributions.jl](https://lowereddistributions.epiaware.org/stable/) turns a generation time into a chain of compartments.
 
 ## Where to learn more
 

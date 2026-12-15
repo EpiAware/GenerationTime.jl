@@ -1,20 +1,15 @@
 # # [Fitting a generation time from transmission pairs](@id fitting-pairs)
 #
-# Transmission pairs give the time from infection of an infector to
-# infection of their infectee.
+# Transmission pairs give the time from infection of an infector to infection of their infectee.
 # Two features of these data bias a naive fit.
 # Event times are only known to the day, so each delay is interval censored.
-# Follow-up ends before every infectee is found, so long delays are missing
-# and the data are right truncated.
-# CensoredDistributions scores each pair with both effects, and
-# DistributionsInference fits the generation time.
+# Follow-up ends before every infectee is found, so long delays are missing and the data are right truncated.
+# CensoredDistributions scores each pair with both effects, and DistributionsInference fits the generation time.
 #
 # ## Simulating pairs
 #
-# We draw a primary time uniformly within the first day, add a generation
-# time and keep only pairs observed before the end of follow-up.
-# `upper` is the time from the start of the primary interval to the end of
-# follow-up.
+# We draw a primary time uniformly within the first day, add a generation time and keep only pairs observed before the end of follow-up.
+# `upper` is the time from the start of the primary interval to the end of follow-up.
 
 using CensoredDistributions, Distributions
 using DistributionsInference, Optim, Bijectors
@@ -49,9 +44,7 @@ pair_loglik(truth, pairs)
 # ## Fitting with censoring and truncation
 #
 # `pair_loglik` is passed to DistributionsInference as `loglik`.
-# `distribution_to_logdensity` builds the log density over the template's
-# parameters, and `logdensity_to_objective` turns it into an objective on the
-# unconstrained scale for Optim.
+# `distribution_to_logdensity` builds the log density over the template's parameters, and `logdensity_to_objective` turns it into an objective on the unconstrained scale for Optim.
 
 using ForwardDiff: ForwardDiff
 using ADTypes: AutoForwardDiff
@@ -71,8 +64,7 @@ fit = fit_pairs(template, pairs, pair_loglik)
 
 # ## Ignoring truncation
 #
-# Scoring the same pairs without the follow-up bound treats the missing long
-# delays as if they never happen.
+# Scoring the same pairs without the follow-up bound treats the missing long delays as if they never happen.
 
 function no_truncation(d, pairs)
     dic = double_interval_censored(d, Uniform(0, 1); interval = 1)
@@ -89,8 +81,7 @@ naive = fit_pairs(template, pairs, no_truncation)
 # ## Sampling instead
 #
 # The same template and `loglik` go to a probabilistic programming language.
-# `distribution_to_wren` builds a Wren model, sampled with Wren's own NUTS,
-# and `inference_to_distribution` reads the chain back onto the template.
+# `distribution_to_wren` builds a Wren model, sampled with Wren's own NUTS, and `inference_to_distribution` reads the chain back onto the template.
 # `distribution_to_turing` builds the equivalent Turing model in the same way.
 
 using Wren
