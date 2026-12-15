@@ -43,7 +43,7 @@ infections = renewal(R; history = fill(10.0, 14))
 round.(infections[[1, 10, 20, 30]]; digits = 1)
 
 # Infections peak while ``R`` is still above one.
-# Each day's infections are ``R`` times a GT-weighted sum of earlier infections, and while infections grow that sum is smaller than the day before, so growth stops before ``R`` reaches one.
+# Each day's infections are ``R`` times a GT-weighted sum of earlier infections, and while infections grow that sum is smaller than the previous day's infections, so growth stops before ``R`` reaches one.
 
 peak = argmax(infections)
 (peak_day = peak, R_at_peak = round(R[peak]; digits = 2))
