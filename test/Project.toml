@@ -17,10 +17,12 @@ ExplicitImports = "7d51a73a-1435-4ff3-83d9-f097790105c7"
 FlexiChains = "4a37a8b9-6e57-4b92-8664-298d46e639f7"
 ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
 GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 LoweredDistributions = "8539b7eb-0b85-40d0-a8a6-65093c3d0137"
 Optim = "429524aa-4258-5aef-a3af-852621145aeb"
 Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+ReproductionNumber = "97945c65-b3c0-46ba-a2f9-046b627fc8a2"
 StableRNGs = "860ef19b-820b-49d6-a774-d7a799459cd3"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 TestItemRunner = "f8b46487-2199-4994-9208-9a1283c18c0a"
@@ -35,7 +37,8 @@ ConvolvedDistributions = {rev = "1d9cab1d919c167a6791e02afba7758071f9fa1f", url 
 DistributionsInference = {rev = "754236237f38b017fbb1aac1fd6489594377b8aa", url = "https://github.com/EpiAware/DistributionsInference.jl"}
 EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "5b50d3a1a94715f6ac74c64e73822e713bedef48"}
 GenerationTime = {path = ".."}
-LoweredDistributions = {rev = "7c30e2358a75b5b77e4f9e53a679dc44d918b2cb", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+LoweredDistributions = {rev = "b1e66286ef2eb72b476204c6a3318f69d5f5820a", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+ReproductionNumber = {rev = "956e40a680eea37e678d7a4529f77cc17e4b9967", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
 ADTypes = "1"
@@ -55,10 +58,12 @@ EpiAwarePackageTools = "0.6"
 ExplicitImports = "1.6"
 FlexiChains = "0.7"
 ForwardDiff = "0.10, 1"
+LinearAlgebra = "1"
 LoweredDistributions = "0.2"
 Optim = "1, 2"
 Pkg = "1"
 Random = "1"
+ReproductionNumber = "0.1"
 StableRNGs = "1"
 Test = "1"
 TestItemRunner = "1.3"

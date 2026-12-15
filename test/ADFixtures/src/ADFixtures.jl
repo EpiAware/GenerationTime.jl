@@ -14,7 +14,8 @@ import ForwardDiff, ReverseDiff, Enzyme, Mooncake
 using CensoredDistributions: double_interval_censored
 using ComposableRecurrences: delay_masses
 using Distributions: Gamma, LogNormal, Uniform, logpdf
-using GenerationTime: serial_interval
+using GenerationTime: serial_interval, generation_time
+using LoweredDistributions: Coxian
 
 export scenarios, backends, broken_scenario_names,
     backend_broken_scenarios, backend_skip_scenarios
@@ -80,6 +81,23 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
         DIT.Scenario{:gradient, :out}(
             h, θ, Constant(lags); name = "delay_masses sum",
             res1 = with_reference ? _reference(h, θ, (Constant(lags),)) :
+                nothing
+        )
+    )
+
+    # Compartmental GT log density in the log stage rates and the log
+    # infectiousness of the infectious stage (#10), for an SEIR model.
+    ϕ = log.([0.2, 0.25, 0.5])
+    k = function (ϕ, t)
+        r = exp.(ϕ[1:2])
+        gt = generation_time(Coxian(r, [1.0, 1.0]), [0.0, exp(ϕ[3])])
+        return logpdf(gt, t)
+    end
+    push!(
+        out,
+        DIT.Scenario{:gradient, :out}(
+            k, ϕ, Constant(6.0); name = "generation_time logpdf",
+            res1 = with_reference ? _reference(k, ϕ, (Constant(6.0),)) :
                 nothing
         )
     )
