@@ -12,10 +12,22 @@
 using GenerationTime, ComposableRecurrences, CensoredDistributions
 using LoweredDistributions, Distributions
 using LoweredDistributions: lowering_to_distribution
+using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 
 gt = Gamma(2.5, 2.0)
 w = ComposableRecurrences.delay_masses(gt, 15)
 sum(w)
+
+# The masses track the continuous density, smoothed by the day-level censoring of both event times.
+
+mass_df = DataFrame(lag = 0:14, mass = w)
+density_df = DataFrame(lag = 0:0.1:14, mass = pdf.(gt, 0:0.1:14))
+draw(
+    data(mass_df) * mapping(:lag, :mass) * visual(BarPlot, alpha = 0.6) +
+        data(density_df) * mapping(:lag, :mass) *
+        visual(Lines, linewidth = 2);
+    axis = (xlabel = "Lag (days)", ylabel = "Probability mass or density")
+)
 
 # ## A renewal recurrence
 #
@@ -29,6 +41,19 @@ renewal = Recurrence(gt; lags = 15)
 R = [1.5 - 0.02t for t in 1:30]
 infections = renewal(R; history = fill(10.0, 14))
 round.(infections[[1, 10, 20, 30]]; digits = 1)
+
+# Infections peak while ``R`` is still above one.
+# Each day's infections are ``R`` times a GT-weighted sum of earlier infections, and while infections grow that sum is smaller than the day before, so growth stops before ``R`` reaches one.
+
+peak = argmax(infections)
+(peak_day = peak, R_at_peak = round(R[peak]; digits = 2))
+
+renewal_df = DataFrame(day = 1:30, infections = infections)
+draw(
+    data(renewal_df) * mapping(:day, :infections) *
+        visual(Lines, linewidth = 2);
+    axis = (xlabel = "Day", ylabel = "Infections")
+)
 
 # ## A compartmental chain
 #

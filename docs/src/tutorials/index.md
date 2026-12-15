@@ -33,6 +33,25 @@ It can be negative when the infectee shows symptoms before the infector.
 cdf(si, 0.0)
 ```
 
+Plotted together, the serial interval is the generation time spread out in both directions.
+
+```@example first
+using CairoMakie, AlgebraOfGraphics, DataFramesMeta
+
+ts = -10:0.1:25
+si_df = vcat(
+    DataFrame(t = ts, density = pdf.(gt, ts), delay = "Generation time"),
+    DataFrame(t = ts, density = pdf.(si, ts), delay = "Serial interval")
+)
+draw(
+    data(si_df) *
+        mapping(:t, :density, color = :delay) *
+        visual(Lines, linewidth = 2);
+    axis = (xlabel = "Days", ylabel = "Density"),
+    legend = (position = :bottom,)
+)
+```
+
 ## Where to go next
 
 - Want the full interface? See the [Public API](@ref public-api).
