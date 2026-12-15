@@ -147,7 +147,7 @@ dfe = Dict(
 )
 F_rs, V_rs = next_generation_matrices(seir_rs, [seir_rs.E, seir_rs.I], dfe)
 
-# These are the same matrices as written by hand above, so the GT is the SEIR GT.
+# These are the matrices of the plain SEIR model from the first section, without the early exit, so the GT is the SEIR GT from there.
 
 gt_rs = generation_time(F_rs, V_rs)
 (mean(gt_rs), mean(gt))
@@ -176,6 +176,11 @@ gt_r = generation_time(F2, V2; r = r_growth)
     r = round(r_growth; digits = 3), mean_R0 = round(mean(gt_R0); digits = 2),
     mean_r = round(mean(gt_r); digits = 2),
 )
+
+# Euler-Lotka with this GT gives back the normalising constant at the growth rate, ``R_r = u^\top F V^{-1} w``, not ``R_0``.
+# The weights ``u`` and ``w`` depend on `r`, so the two differ when new infections enter several stages.
+
+(R_r = round(1 / mgf(gt_r, -r_growth); digits = 3), R0 = round(R0; digits = 3))
 
 # Growth shifts new infections towards the group that transmits sooner, so the intrinsic GT is shorter.
 

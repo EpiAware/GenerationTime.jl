@@ -260,6 +260,11 @@ end
     # The normalising constant times the Laplace transform at r is one.
     norm = dot(u, F * (V \ w))
     @test norm * mgf(gt, -r) ≈ 1
+
+    # That constant, R_r, is not R0, because the weights depend on r.
+    R0 = reproduction_number(ReproductionNumber.NextGeneration(V), F)
+    @test 1 / mgf(gt, -r) ≈ norm
+    @test abs(norm - R0) > 1.0e-3
 end
 
 @testitem "One entry stage does not depend on r" begin
@@ -292,4 +297,33 @@ end
         (f(θ + e) - f(θ - e)) / 2.0e-6
     end
     @test grad ≈ fd rtol = 1.0e-5
+end
+
+@testitem "Identical groups that do not mix give an informative error" begin
+    using LoweredDistributions, ReproductionNumber
+
+    # Two identical groups that never infect each other: the mix of new
+    # infections across them is not determined.
+    F = [0.5 0.0; 0.0 0.5]
+    V = [0.25 0.0; 0.0 0.25]
+    @test_throws "is repeated" generation_time(F, V)
+end
+
+@testitem "generation_time(F, V) checks the growth rate" begin
+    using Distributions, LoweredDistributions, ReproductionNumber
+
+    # The slowest exit rate of V is 0.2, so r must be above -0.2.
+    F = [0.6 0.2; 0.3 0.3]
+    V = [0.4 0.0; 0.0 0.2]
+    for r in (-0.2, -0.25, -0.5, Inf, NaN)
+        @test_throws ArgumentError generation_time(F, V; r)
+    end
+    # A declining epidemic within the bound is fine.
+    @test mean(generation_time(F, V; r = -0.1)) > 0
+
+    # The one-entry path checks r in the same way.
+    F1 = [0.0 0.5; 0.0 0.0]
+    V1 = [0.2 0.0; -0.2 0.25]
+    @test_throws ArgumentError generation_time(F1, V1; r = -0.3)
+    @test mean(generation_time(F1, V1; r = -0.1)) ≈ 9.0
 end

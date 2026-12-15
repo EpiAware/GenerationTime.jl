@@ -36,7 +36,9 @@ g(t) \propto u^\top F e^{-V t} w,
 
 with ``w`` the right eigenvector, the mix of new infections across stages, and ``u`` the left eigenvector, their reproductive values.
 At `r = 0` this is the generation time of a cohort weighted by ``R_0``.
-At a growth rate `r > 0` it is the intrinsic generation interval of a growing epidemic, and Euler-Lotka holds with it exactly.
+At the epidemic's growth rate `r` it is the intrinsic generation interval, and Euler-Lotka holds exactly in the form ``R_r \int_0^\infty e^{-r t} g(t) \, dt = 1``, with ``R_r = u^\top F V^{-1} w`` the normalising constant at that `r`.
+``R_r`` is not ``R_0`` when new infections enter several stages, because ``u`` and ``w`` depend on `r`.
+`r` may be negative, for a declining epidemic, but must exceed minus the slowest exit rate of the stages, the smallest real part of an eigenvalue of `V`, so that ``(rI + V)^{-1}`` exists.
 This case needs ReproductionNumber loaded, which supplies the eigenvectors with exact derivatives.
 
 # Arguments
@@ -48,7 +50,7 @@ This case needs ReproductionNumber loaded, which supplies the eigenvectors with 
 
 # Keyword Arguments
 
-- `r`: the growth rate that weights the entry stages, zero by default; it matters only when new infections enter several stages.
+- `r`: the growth rate that weights the entry stages, zero by default; it matters only when new infections enter several stages, and must be finite and above minus the slowest exit rate of the stages.
 
 # Examples
 
@@ -66,6 +68,17 @@ julia> F = [0.0 0.5; 0.0 0.0]; V = [0.2 0.0; -0.2 0.25];
 
 julia> mean(generation_time(F, V))
 9.0
+```
+
+With two groups that both receive new infections, ReproductionNumber supplies the weights.
+
+```jldoctest
+julia> using LoweredDistributions, ReproductionNumber, Distributions
+
+julia> F = [0.6 0.2; 0.3 0.3]; V = [0.4 0.0; 0.0 0.2];
+
+julia> round(mean(generation_time(F, V)); digits = 2)
+3.75
 ```
 """
 function generation_time end
@@ -93,3 +106,21 @@ function _entry_weights(F, V, r)
         )
     )
 end
+
+# Check that the growth rate is finite and above minus the slowest exit rate
+# of the stages, so that (rI + V)^-1 exists. The rate is found on plain values.
+function _check_growth_rate(V, r)
+    isfinite(r) || throw(ArgumentError("r must be finite; got r = $r"))
+    bound = -_slowest_exit_rate(V)
+    r > bound || throw(
+        ArgumentError(
+            "r must be above $(bound), minus the slowest exit rate of the " *
+                "infected stages; got r = $r"
+        )
+    )
+    return nothing
+end
+
+const _slowest_exit_rate = nondifferentiable(
+    V -> minimum(real, eigvals(V))
+)
