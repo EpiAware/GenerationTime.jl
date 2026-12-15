@@ -147,7 +147,51 @@ dfe = Dict(
 )
 F_rs, V_rs = next_generation_matrices(seir_rs, [seir_rs.E, seir_rs.I], dfe)
 
-# These are the same matrices as written by hand above, so the GT is the SEIR GT.
+# These are the matrices of the plain SEIR model from the first section, without the early exit, so the GT is the SEIR GT from there.
 
 gt_rs = generation_time(F_rs, V_rs)
 (mean(gt_rs), mean(gt))
+
+# ## Several entry stages
+#
+# In a model with two groups, new infections enter both groups, so `F` has two non-zero rows.
+# Here group 1 has a shorter infectious period and both groups infect each other.
+# The GT then depends on which group new infections enter and how much each group goes on to transmit.
+# `generation_time` weights the groups by the dominant eigenvectors of ``F (rI + V)^{-1}``, which ReproductionNumber supplies when it is loaded.
+
+using ReproductionNumber
+using LinearAlgebra: eigvals
+
+F2 = [0.6 0.2; 0.3 0.3]
+V2 = [0.4 0.0; 0.0 0.2]
+R0 = reproduction_number(ReproductionNumber.NextGeneration(V2), F2)
+
+# At `r = 0` the groups are weighted as in a cohort at ``R_0``.
+# At the epidemic's growth rate they are weighted as new infections are actually distributed while the epidemic grows, which gives the intrinsic generation interval.
+
+r_growth = maximum(real, eigvals(F2 - V2))
+gt_R0 = generation_time(F2, V2)
+gt_r = generation_time(F2, V2; r = r_growth)
+(
+    r = round(r_growth; digits = 3), mean_R0 = round(mean(gt_R0); digits = 2),
+    mean_r = round(mean(gt_r); digits = 2),
+)
+
+# Euler-Lotka with this GT gives back the normalising constant at the growth rate, ``R_r = u^\top F V^{-1} w``, not ``R_0``.
+# The weights ``u`` and ``w`` depend on `r`, so the two differ when new infections enter several stages.
+
+(R_r = round(1 / mgf(gt_r, -r_growth); digits = 3), R0 = round(R0; digits = 3))
+
+# Growth shifts new infections towards the group that transmits sooner, so the intrinsic GT is shorter.
+
+entry_df = vcat(
+    DataFrame(t = ts, density = pdf.(gt_R0, ts), weighting = "At r = 0"),
+    DataFrame(t = ts, density = pdf.(gt_r, ts), weighting = "At the growth rate")
+)
+draw(
+    data(entry_df) *
+        mapping(:t, :density, color = :weighting) *
+        visual(Lines, linewidth = 2);
+    axis = (xlabel = "Generation time (days)", ylabel = "Density"),
+    legend = (position = :bottom,)
+)

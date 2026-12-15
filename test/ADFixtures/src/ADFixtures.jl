@@ -16,6 +16,7 @@ using ComposableRecurrences: delay_masses
 using Distributions: Gamma, LogNormal, Uniform, logpdf
 using GenerationTime: serial_interval, generation_time
 using LoweredDistributions: Coxian
+using ReproductionNumber: ReproductionNumber
 
 export scenarios, backends, broken_scenario_names,
     backend_broken_scenarios, backend_skip_scenarios
@@ -116,6 +117,25 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
         DIT.Scenario{:gradient, :out}(
             fv, ψ, Constant(6.0); name = "generation_time(F, V) logpdf",
             res1 = with_reference ? _reference(fv, ψ, (Constant(6.0),)) :
+                nothing
+        )
+    )
+
+    # Two groups that both receive new infections, at a positive growth
+    # rate, in the log transmission rates and log recovery rate (#25).
+    ϕ2 = log.([0.4, 0.1, 0.2, 0.3, 0.25])
+    multi = function (ϕ, t)
+        x = exp.(ϕ)
+        F = [x[1] x[2]; x[3] x[4]]
+        V = [x[5] zero(x[5]); -0.05 x[5] + 0.1]
+        return logpdf(generation_time(F, V; r = 0.05), t)
+    end
+    push!(
+        out,
+        DIT.Scenario{:gradient, :out}(
+            multi, ϕ2, Constant(3.0);
+            name = "generation_time(F, V; r) several entries logpdf",
+            res1 = with_reference ? _reference(multi, ϕ2, (Constant(3.0),)) :
                 nothing
         )
     )
