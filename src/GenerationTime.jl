@@ -14,6 +14,8 @@ module GenerationTime
 # the main module file, rather than scattered across included files.
 using ConvolvedDistributions: convolved, difference
 using Distributions: UnivariateDistribution
+using LoweredDistributions: AbstractLowering, MatrixExponential,
+    initial_distribution, subgenerator
 using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
     TYPEDEF, TYPEDFIELDS, TYPEDSIGNATURES
 
@@ -21,8 +23,9 @@ using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
 # docstrings are defined (see src/docstrings.jl).
 include("docstrings.jl")
 
-export serial_interval
+export serial_interval, generation_time
 
 include("serial_interval.jl")
+include("generation_time.jl")
 
 end # module GenerationTime
