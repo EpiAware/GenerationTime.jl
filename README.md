@@ -14,9 +14,10 @@ Generation time and serial interval distributions for infectious disease modelli
 
 ## Why GenerationTime?
 
-- Generation times and serial intervals are Distributions.jl objects, so they work without a probabilistic programming language.
-- A generation time is fitted with DistributionsInference, so the same template fits with Turing, Wren or Optim.
-- Each object is built from existing EpiAware packages rather than new machinery, so convolution, censoring and composition behave the same way across the ecosystem.
+- Turn a generation time into the serial interval it implies for any incubation period, so it can be compared with symptom onset data.
+- Use the result anywhere a Distributions.jl distribution works, with `mean`, `cdf`, `rand` and `logpdf`, and no probabilistic programming language.
+- Fit a generation time to censored and truncated transmission pairs with Turing, Wren or Optim from one template.
+- Pass the fitted generation time straight to a renewal model or a compartmental model.
 
 ## Getting started
 
