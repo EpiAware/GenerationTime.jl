@@ -16,7 +16,7 @@
 # `upper` is the time from the start of the primary interval to the end of
 # follow-up.
 
-using GenerationTime, CensoredDistributions, Distributions
+using CensoredDistributions, Distributions
 using DistributionsInference, Optim, Bijectors
 using StableRNGs: StableRNG
 

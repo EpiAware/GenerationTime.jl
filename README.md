@@ -50,7 +50,7 @@ delays, uppers = [4, 6, 3], [12, 9, 10]
 pairs = double_interval_censored(
     Gamma(2.5, 2.0), Uniform(0, 1); upper = uppers, interval = 1
 )
-logpdf(pairs, delays)  # the log-likelihood of the three pairs
+logpdf(pairs, delays)  # -5.88, the log-likelihood of the three pairs
 ```
 
 ## Related packages
