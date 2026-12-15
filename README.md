@@ -21,7 +21,7 @@ Generation time and serial interval distributions for infectious disease modelli
 
 ## Getting started
 
-See [documentation](https://epiaware.org/GenerationTime.jl/stable/) for a full walkthrough.
+The [tutorials](https://github.com/EpiAware/GenerationTime.jl/tree/main/docs/src/tutorials) walk through each feature.
 
 Contact tracing records when linked cases show symptoms, not when they were infected.
 The gap between their onsets is the serial interval, which is wider than the generation time and can be negative.
