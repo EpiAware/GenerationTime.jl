@@ -22,19 +22,25 @@ Generation time and serial interval distributions for infectious disease modelli
 
 See [documentation](https://epiaware.org/GenerationTime.jl/stable/) for a full walkthrough.
 
-Symptom onsets are observed more often than infections, so data usually give the serial interval rather than the generation time.
-A serial interval is a generation time plus the difference of two independent incubation periods.
-`serial_interval` builds it from any two distributions, here a gamma generation time and a log-normal incubation period.
+Contact tracing records when linked cases show symptoms, not when they were infected.
+The gap between their onsets is the serial interval, which is wider than the generation time and can be negative.
+`serial_interval` turns a generation time and an incubation period into that serial interval, ready to fit to onset data.
 
 ```julia
 using GenerationTime, Distributions
 
-si = serial_interval(Gamma(2.5, 2.0), LogNormal(1.6, 0.5))
-mean(si)      # 5.0, the mean of the generation time
-cdf(si, 0.0)  # 0.147, the chance the infectee shows symptoms first
+gt = Gamma(2.5, 2.0)              # infection to onward infection, mean 5 days
+incubation = LogNormal(1.6, 0.5)  # infection to symptoms, mean 5.6 days
+si = serial_interval(gt, incubation)
+
+round.((mean(si), std(gt), std(si)); digits = 2)  # (5.0, 3.16, 5.28)
+cdf(si, 0.0)                         # 0.147: the infectee shows symptoms first
+mean(rand(si, 10_000) .< 0)          # about 0.15, the same share by sampling
+loglikelihood(si, [3.0, -1.0, 6.0])  # -8.33, for three observed onset gaps
 ```
 
-Transmission pairs are scored with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), and the pair-fitting tutorial in the documentation shows how.
+The serial interval keeps the mean of the generation time but is two thirds wider.
+Transmission pairs, whose infection times are censored and truncated, are scored with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), and the pair-fitting tutorial in the documentation shows how.
 
 ## Related packages
 
