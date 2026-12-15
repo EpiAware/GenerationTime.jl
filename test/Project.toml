@@ -33,7 +33,7 @@ Wren = "bcabdda7-19af-429b-97ac-a6b557ca0f6c"
 [sources]
 CensoredDistributions = {rev = "5d4c9d56dbbf49dee5d1f28255eb4446cf887fa4", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
 ComposableRecurrences = {rev = "e780614e2eb43de518136723948fb29b0f149e55", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
-ConvolvedDistributions = {rev = "f46b9f61e62729cbdfe3758c8169d0e121c0c399", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+ConvolvedDistributions = {rev = "39952d3ba8d32f4bb833ec563487130969111a4c", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
 DistributionsInference = {rev = "754236237f38b017fbb1aac1fd6489594377b8aa", url = "https://github.com/EpiAware/DistributionsInference.jl"}
 EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "5b50d3a1a94715f6ac74c64e73822e713bedef48"}
 GenerationTime = {path = ".."}
