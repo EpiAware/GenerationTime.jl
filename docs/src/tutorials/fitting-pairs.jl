@@ -14,6 +14,7 @@
 using CensoredDistributions, Distributions
 using DistributionsInference, Optim, Bijectors
 using StableRNGs: StableRNG
+using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 
 truth = Gamma(2.5, 2.0)
 rng = StableRNG(1)
@@ -78,6 +79,22 @@ naive = fit_pairs(template, pairs, no_truncation)
 
 (truth = mean(truth), fit = mean(fit), naive = mean(naive))
 
+# The naive fit puts too much weight on short delays, because the long delays it never sees are missing from the data.
+
+ts = 0:0.1:20
+fit_df = vcat(
+    DataFrame(t = ts, density = pdf.(truth, ts), fit = "Truth"),
+    DataFrame(t = ts, density = pdf.(fit, ts), fit = "With truncation"),
+    DataFrame(t = ts, density = pdf.(naive, ts), fit = "Ignoring truncation")
+)
+draw(
+    data(fit_df) *
+        mapping(:t, :density, color = :fit, linestyle = :fit) *
+        visual(Lines, linewidth = 2);
+    axis = (xlabel = "Generation time (days)", ylabel = "Density"),
+    legend = (position = :bottom,)
+)
+
 # ## Sampling instead
 #
 # The same template and `loglik` go to a probabilistic programming language.
@@ -90,3 +107,26 @@ using Random: Xoshiro
 model = distribution_to_wren(template, pairs; loglik = pair_loglik)
 chain = Wren.nuts(Xoshiro(1), model, 200; adtype = AutoForwardDiff())
 inference_to_distribution(template, chain, mean)
+
+# `each = true` gives one generation time per posterior draw.
+# Their densities give a 90% credible band, which covers the truth.
+# The band is the 90% interval, the solid line the posterior median and the dashed line the true GT.
+
+posterior = inference_to_distribution(template, chain; each = true)
+dens = [pdf(d, t) for t in ts, d in posterior]
+band_df = DataFrame(
+    t = ts,
+    lower = [quantile(row, 0.05) for row in eachrow(dens)],
+    median = [quantile(row, 0.5) for row in eachrow(dens)],
+    upper = [quantile(row, 0.95) for row in eachrow(dens)],
+    truth = pdf.(truth, ts)
+)
+draw(
+    data(band_df) * (
+        mapping(:t, :lower, :upper) * visual(Band, alpha = 0.3) +
+            mapping(:t, :median) * visual(Lines, linewidth = 2) +
+            mapping(:t, :truth) *
+            visual(Lines, linestyle = :dash, color = :black)
+    );
+    axis = (xlabel = "Generation time (days)", ylabel = "Density")
+)
