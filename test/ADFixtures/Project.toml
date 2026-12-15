@@ -15,6 +15,7 @@ ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
 GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
 LoweredDistributions = "8539b7eb-0b85-40d0-a8a6-65093c3d0137"
 Mooncake = "da2b9cff-9c12-43a0-ae48-6db2b0edb7d6"
+ReproductionNumber = "97945c65-b3c0-46ba-a2f9-046b627fc8a2"
 ReverseDiff = "37e2e3b7-166d-5795-8a7a-e32c996b4267"
 
 [sources]
@@ -22,6 +23,7 @@ CensoredDistributions = {rev = "5d4c9d56dbbf49dee5d1f28255eb4446cf887fa4", url =
 ComposableRecurrences = {rev = "e780614e2eb43de518136723948fb29b0f149e55", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
 GenerationTime = {path = "../.."}
 LoweredDistributions = {rev = "b1e66286ef2eb72b476204c6a3318f69d5f5820a", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+ReproductionNumber = {rev = "0416b3f75a0825d11b2bd8e227729cfd8e931c07", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
 ADTypes = "1"
@@ -34,4 +36,5 @@ Enzyme = "0.13"
 ForwardDiff = "0.10, 1"
 LoweredDistributions = "0.2"
 Mooncake = "0.5"
+ReproductionNumber = "0.1"
 ReverseDiff = "1"
