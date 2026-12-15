@@ -211,6 +211,7 @@ const HISTORY_REGRESSION_THRESHOLD = 1.1
 # relative path (`"getting-started/first-fit.jl"`).
 const TUTORIALS = Pair{String, Any}[
     "Fitting a GT from pairs" => "fitting-pairs.md",
+    "Using a GT downstream" => "downstream.md",
 ]
 
 # How-to guides: task pages and the FAQ, under `docs/src/how-to/`.

@@ -12,6 +12,7 @@
 
 using GenerationTime, ComposableRecurrences, CensoredDistributions
 using LoweredDistributions, Distributions
+using LoweredDistributions: lowering_to_distribution
 
 gt = Gamma(2.5, 2.0)
 w = ComposableRecurrences.delay_masses(gt, 15)
@@ -23,7 +24,13 @@ sum(w)
 # A renewal kernel starts at lag 1, so it uses the masses from lag 1 on.
 
 renewal = Recurrence(gt; lags = 15)
-renewal.kernel == w[2:end]
+
+# Run it on a reproduction number that falls from 1.5 to 0.9 over 30 days,
+# seeded with 10 infections a day for the previous 14 days.
+
+R = [1.5 - 0.02t for t in 1:30]
+infections = renewal(R; history = fill(10.0, 14))
+round.(infections[[1, 10, 20, 30]]; digits = 1)
 
 # ## A compartmental chain
 #
@@ -39,5 +46,5 @@ chain = lower(gt)
 try
     lower(truncated(gt; upper = 20))
 catch err
-    err isa ArgumentError
+    sprint(showerror, err)
 end

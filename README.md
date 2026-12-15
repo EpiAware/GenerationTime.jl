@@ -61,6 +61,10 @@ logpdf(pairs, delays)  # the log-likelihood of the three pairs
   supplies the censoring and truncation of event pairs.
 - [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/)
   fits a generation time with Turing, Wren or Optim.
+- [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/)
+  takes a generation time as a renewal kernel.
+- [LoweredDistributions.jl](https://lowereddistributions.epiaware.org/stable/)
+  turns a generation time into a chain of compartments.
 
 ## Where to learn more
 

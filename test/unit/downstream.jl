@@ -5,15 +5,21 @@
     using ForwardDiff: ForwardDiff
 
     # GT expressions a user can build today: a plain family, a sum of
-    # stages and a GT fitted with `pairs_loglik`.
+    # stages and a GT fitted from censored, truncated pairs.
     pairs = [
         (delay = 4, upper = 12),
         (delay = 6, upper = 9),
         (delay = 3, upper = 10),
         (delay = 5, upper = 14),
     ]
+    function pair_loglik(d, pairs)
+        dic = double_interval_censored(
+            d, Uniform(0, 1); upper = [p.upper for p in pairs], interval = 1
+        )
+        return logpdf(dic, [p.delay for p in pairs])
+    end
     prob = distribution_to_logdensity(
-        Gamma(2.0, 2.0), pairs; loglik = pairs_loglik(; interval = 1)
+        Gamma(2.0, 2.0), pairs; loglik = pair_loglik
     )
     res = Optim.optimize(
         logdensity_to_objective(prob), zeros(2), Optim.LBFGS();
@@ -30,7 +36,7 @@ end
     lags = 15
     for gt in gts
         w = delay_masses(gt, lags)
-        dic = double_interval_censored(gt; interval = 1)
+        dic = double_interval_censored(gt, Uniform(0, 1); interval = 1)
         @test length(w) == lags
         @test all(>=(0), w)
         @test sum(w) ≈ cdf(dic, lags - 1)
@@ -41,17 +47,20 @@ end
     using ComposableRecurrences: Recurrence, delay_masses
 
     # A renewal kernel starts at lag 1, so the lag 0 mass is dropped.
+    # Both forms give the same incidence for the same Rt path and history.
+    R = [1.5 - 0.02t for t in 1:30]
+    history = fill(10.0, 14)
     for gt in gts
-        r = Recurrence(gt; lags = 15)
-        r_masses = Recurrence(delay_masses(gt, 15)[2:end])
-        @test r.kernel == r_masses.kernel
-        @test r.coupling == r_masses.coupling
-        @test r.modifiers == r_masses.modifiers
+        from_gt = Recurrence(gt; lags = 15)(R; history)
+        from_masses = Recurrence(delay_masses(gt, 15)[2:end])(R; history)
+        @test from_gt ≈ from_masses
+        @test length(from_gt) == length(R)
     end
 end
 
 @testitem "lower gives a compartment chain for a GT" begin
     using Distributions, LoweredDistributions
+    using LoweredDistributions: lowering_to_distribution
 
     chain = lower(Gamma(3.0, 1.5))
     @test chain isa ErlangChain
