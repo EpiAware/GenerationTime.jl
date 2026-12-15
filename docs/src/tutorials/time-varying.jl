@@ -45,15 +45,18 @@ days = [0, 2, 4, 6]
 [(infected_on = s, median = round(median(cohort_gt(s)); digits = 2)) for s in days]
 
 # The later someone is infected, the sooner they meet the change, so their GT is shorter.
+# Each density bends at the time since infection when the change reaches that cohort.
 
 ts = 0:0.1:20
-cohort_df = reduce(vcat, [
-    DataFrame(t = ts, density = pdf.(cohort_gt(s), ts), infected_on = "Day $s")
-        for s in days
-])
+cohort_df = reduce(
+    vcat, [
+        DataFrame(t = ts, density = pdf.(cohort_gt(s), ts), infected_on = "Day $s")
+            for s in days
+    ]
+)
 draw(
     data(cohort_df) *
-        mapping(:t, :density, color = :infected_on) *
+        mapping(:t, :density, color = :infected_on => "Infected on") *
         visual(Lines, linewidth = 2);
     axis = (xlabel = "Generation time (days)", ylabel = "Density"),
     legend = (position = :bottom,)
