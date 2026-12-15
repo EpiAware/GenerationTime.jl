@@ -24,6 +24,7 @@ docs/src/lib/internals.md
 docs/src/release-notes.md
 # The bibliography page, written by docs/make.jl when docs/src/refs.bib exists.
 docs/src/reference/references.md
+docs/src/tutorials/compartmental.md
 docs/src/tutorials/downstream.md
 docs/src/tutorials/fitting-pairs.md
 docs/src/benchmarks/over-time.md
