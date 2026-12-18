@@ -1,7 +1,7 @@
 name = "GenerationTime"
 uuid = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
 license = "MIT"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Sam Abbott", "EpiAware contributors"]
 
 [workspace]
