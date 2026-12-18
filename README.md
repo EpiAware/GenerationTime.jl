@@ -53,7 +53,6 @@ Transmission pairs, whose infection times are censored and truncated, are scored
 
 ## Where to learn more
 
-- [GitHub Discussions](https://github.com/EpiAware/GenerationTime.jl/discussions)
 - [GitHub Repository](https://github.com/EpiAware/GenerationTime.jl)
 
 <!-- standard-sections:start -->
