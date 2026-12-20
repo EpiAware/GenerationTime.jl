@@ -1,10 +1,10 @@
 [deps]
 EpiAwarePackageTools = "7aaea248-0d11-4a0d-a7dc-86da30abb951"
-JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
+JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 
 [sources]
-EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "5b50d3a1a94715f6ac74c64e73822e713bedef48"}
+EpiAwarePackageTools = {rev = "01c7b70fa0b509aa931cb5d9050f5a0aa6a3e9f0", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = "../.."}
 
 [compat]
