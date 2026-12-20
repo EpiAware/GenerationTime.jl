@@ -100,8 +100,10 @@ draw(
 # ## From next-generation matrices
 #
 # Models are often written as the matrices of a next-generation calculation, as for `reproduction_number(NextGeneration(V), F)` in ReproductionNumber.
-# `F` holds the rates of new infections into the infected stages and `V` the transitions between and out of them.
-# `generation_time(F, V)` gives the same GT from those matrices when new infections all enter one stage.
+# The matrix `F` holds the rates of new infections into the infected stages, and
+# `V` holds the transitions between and out of them.
+# From those matrices, `generation_time(F, V)` gives the same GT when new
+# infections all enter one stage.
 # Here the latent stage also has an exit at rate μ that never becomes infectious.
 
 μ = 0.1
