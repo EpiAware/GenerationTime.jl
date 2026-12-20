@@ -120,7 +120,9 @@ mean(gt_exit)
 
 exit_df = vcat(
     DataFrame(t = ts, density = pdf.(gt, ts), model = "No early exit"),
-    DataFrame(t = ts, density = pdf.(gt_exit, ts), model = "Early exit at rate μ")
+    DataFrame(
+        t = ts, density = pdf.(gt_exit, ts), model = "Early exit at rate μ"
+    )
 )
 draw(
     data(exit_df) *
@@ -188,7 +190,9 @@ gt_r = generation_time(F2, V2; r = r_growth)
 
 entry_df = vcat(
     DataFrame(t = ts, density = pdf.(gt_R0, ts), weighting = "At r = 0"),
-    DataFrame(t = ts, density = pdf.(gt_r, ts), weighting = "At the growth rate")
+    DataFrame(
+        t = ts, density = pdf.(gt_r, ts), weighting = "At the growth rate"
+    )
 )
 draw(
     data(entry_df) *
