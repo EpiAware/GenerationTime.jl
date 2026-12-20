@@ -46,15 +46,12 @@ speedup = piecewise_effect(; breaks = [6.0], multipliers = [1.0, 3.0])
 
 # Someone infected on day `s` meets the change at time `6 - s` since infection.
 # `shift_effect` moves the breaks back by `s`.
-# A break at or before infection has already passed, so we drop it and its
-# multiplier.
+# It drops a break at or before infection, which has already passed, along
+# with the multiplier before it.
 
 function cohort_gt(s)
     e = shift_effect(speedup, s)
-    past = count(<=(0), e.breaks)
-    stages = PiecewiseCTMC(
-        chain, e.breaks[(past + 1):end], e.multipliers[(past + 1):end]
-    )
+    stages = PiecewiseCTMC(chain, e.breaks, e.multipliers)
     return MatrixExponential(
         initial_distribution(stages), stages, infectiousness
     )
