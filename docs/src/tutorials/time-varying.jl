@@ -37,21 +37,19 @@ round(median(gt_faster); digits = 2)
 #
 # A change that starts on a calendar day reaches each infected person at a
 # different time since their infection.
-# ModifiedDistributions writes such a change as a piecewise effect on calendar
-# time.
-# Here every stage runs three times faster from day 6.
+# Here every stage runs three times faster from day 6, so the chain is the same
+# `PiecewiseCTMC` as above, with its break on calendar time.
 
-using ModifiedDistributions: piecewise_effect, shift_effect
-speedup = piecewise_effect(; breaks = [6.0], multipliers = [1.0, 3.0])
+calendar = PiecewiseCTMC(chain, [6.0], [1.0, 3.0])
 
 # Someone infected on day `s` meets the change at time `6 - s` since infection.
-# `shift_effect` moves the breaks back by `s`.
-# It drops a break at or before infection, which has already passed, along
-# with the multiplier before it.
+# `shift_effect` moves the chain to time since infection for that cohort.
+# It moves the breaks back by `s` and drops any that have already passed.
+
+using ModifiedDistributions: shift_effect
 
 function cohort_gt(s)
-    e = shift_effect(speedup, s)
-    stages = PiecewiseCTMC(chain, e.breaks, e.multipliers)
+    stages = shift_effect(calendar, s)
     return MatrixExponential(
         initial_distribution(stages), stages, infectiousness
     )

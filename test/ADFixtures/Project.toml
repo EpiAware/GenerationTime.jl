@@ -24,7 +24,7 @@ CensoredDistributions = {rev = "440145395f5eaf46718ee23eeeda31156e12a286", url =
 ComposableRecurrences = {rev = "b24f486b6285c3c3f5e9656a2b6e478fb396b7f9", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
 EpiAwareADTools = {rev = "337ecaa1fbef73ecea0d9457cf72721d301d603e", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
 GenerationTime = {path = "../.."}
-LoweredDistributions = {rev = "ac27e1550d0c094bb50463f217c97061dcaf244b", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+LoweredDistributions = {rev = "5be7f11c7a40c921b2c99de7dc1d9218833cb0cc", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
 ReproductionNumber = {rev = "76867ce79381265c715c679dd43fb333841f604e", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
