@@ -33,17 +33,17 @@ Wren = "bcabdda7-19af-429b-97ac-a6b557ca0f6c"
 
 [sources]
 ADFixtures = {path = "../test/ADFixtures"}
-CensoredDistributions = {rev = "dfe4c8a4083acadb3aea5a5c66d55e1f1eca9058", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
-ComposableRecurrences = {rev = "e6b9746ae2f89dd82b3070b8cd130fed477292ec", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
-ComposedDistributions = {rev = "59acf0071e2d4c7364917d9c2873b8510e65f192", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
+CensoredDistributions = {rev = "440145395f5eaf46718ee23eeeda31156e12a286", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
+ComposableRecurrences = {rev = "b24f486b6285c3c3f5e9656a2b6e478fb396b7f9", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
+ComposedDistributions = {rev = "e582e19d50b24e08b823bb2b0e64e857d370267a", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
 ConvolvedDistributions = {rev = "ed3383cc98b91a8202e4f06fc4e012af143e13c9", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
-DistributionsInference = {rev = "8e41530e3a65d4c9653557353d187410f3bf89bd", url = "https://github.com/EpiAware/DistributionsInference.jl"}
+DistributionsInference = {rev = "91a054886f96e6dfba52a63242bae24d7d9d0a91", url = "https://github.com/EpiAware/DistributionsInference.jl"}
 EpiAwareADTools = {rev = "337ecaa1fbef73ecea0d9457cf72721d301d603e", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
-EpiAwarePackageTools = {rev = "01c7b70fa0b509aa931cb5d9050f5a0aa6a3e9f0", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
+EpiAwarePackageTools = {rev = "a65d89b2c562fe9de7da67dc65b12a17297b22f7", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = ".."}
-LoweredDistributions = {rev = "9e6e6b2b991de5583e4d139878198c01c11792f3", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
-ModifiedDistributions = {rev = "70dbef0083ac1e8d724ab41f0495a8786a8b3c03", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
-ReproductionNumber = {rev = "1a143f04d580e9c747c42bcf1fb20460d7e293f8", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
+LoweredDistributions = {rev = "ac27e1550d0c094bb50463f217c97061dcaf244b", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+ModifiedDistributions = {rev = "02ed4952ec181583dbde5a34ca456f36130f3302", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
+ReproductionNumber = {rev = "76867ce79381265c715c679dd43fb333841f604e", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
 ADTypes = "1"

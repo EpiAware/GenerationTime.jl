@@ -1,12 +1,15 @@
 [deps]
+ConvolvedDistributions = "f5b942c9-bc5b-4664-8486-7f531bb06742"
 EpiAwarePackageTools = "7aaea248-0d11-4a0d-a7dc-86da30abb951"
 GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
 JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 
 [sources]
-EpiAwarePackageTools = {rev = "01c7b70fa0b509aa931cb5d9050f5a0aa6a3e9f0", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
+ConvolvedDistributions = {rev = "ed3383cc98b91a8202e4f06fc4e012af143e13c9", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+EpiAwarePackageTools = {rev = "a65d89b2c562fe9de7da67dc65b12a17297b22f7", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = "../.."}
 
 [compat]
+ConvolvedDistributions = "0.5"
 EpiAwarePackageTools = "0.6"
 JET = "0.11, 0.12, 0.13"
