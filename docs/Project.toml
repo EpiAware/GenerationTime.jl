@@ -40,7 +40,7 @@ DistributionsInference = {rev = "8e41530e3a65d4c9653557353d187410f3bf89bd", url 
 EpiAwarePackageTools = {rev = "01c7b70fa0b509aa931cb5d9050f5a0aa6a3e9f0", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = ".."}
 LoweredDistributions = {rev = "9e6e6b2b991de5583e4d139878198c01c11792f3", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
-ModifiedDistributions = {rev = "059aa033d40ba927b5bbd7a06a8e9468b17f9292", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
+ModifiedDistributions = {rev = "70dbef0083ac1e8d724ab41f0495a8786a8b3c03", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
 ReproductionNumber = {rev = "1a143f04d580e9c747c42bcf1fb20460d7e293f8", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
