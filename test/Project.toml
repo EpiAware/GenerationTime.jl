@@ -33,16 +33,16 @@ Turing = "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
 Wren = "bcabdda7-19af-429b-97ac-a6b557ca0f6c"
 
 [sources]
-CensoredDistributions = {rev = "05697871c9bc330020094cd4acb66390560eabc2", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
-ComposableRecurrences = {rev = "16b5e65f65f72495c45ef1c0318c9b1c0a9db114", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
-ComposedDistributions = {rev = "bcc58c66d9d127e4f421ec33e931b59c8874a70e", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
-ConvolvedDistributions = {rev = "d30818cba34aab5cb845719b06dace865350c762", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
-DistributionsInference = {rev = "37c2e3ad61d96473ed21cf2de1ded065f44ca6c2", url = "https://github.com/EpiAware/DistributionsInference.jl"}
+CensoredDistributions = {rev = "7699d38790970b121fcafc8067d717dc11f1ecc0", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
+ComposableRecurrences = {rev = "be552aab97ed51756f4ac425c51c217490b76864", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
+ComposedDistributions = {rev = "0331c429db83054972ffdab4e42fc227e5ab12f6", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
+ConvolvedDistributions = {rev = "d40eee249a097577967c0ed9709eebd136f09220", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+DistributionsInference = {rev = "a9a478f52c87b300ec8d00b078f5dc9d52e233ce", url = "https://github.com/EpiAware/DistributionsInference.jl"}
 EpiAwareADTools = {rev = "36cb2d21755426a0ce0d78cc03fd6e161f3ec8b8", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
-EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "20f02cce20ea1e0e17d9a14b3df576142a8e883e"}
+EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "f53163b326e414a1981373fbdfb5fd68fc5d810e"}
 GenerationTime = {path = ".."}
-LoweredDistributions = {rev = "683d4b3ff7f06250cc9ed06fe4dfca4f648c6796", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
-ReproductionNumber = {rev = "81e5938f9ba95be151d44e2031f301b459d8869e", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
+LoweredDistributions = {rev = "5f5dfbd9fb6fc44f3f98290e2d9c50cf00fc7a62", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+ReproductionNumber = {rev = "11db071517591b7e4ef79676a3c70e0c2b58e896", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
 ADTypes = "1"
