@@ -27,7 +27,7 @@ ConvolvedDistributions = {rev = "d40eee249a097577967c0ed9709eebd136f09220", url 
 EpiAwareADTools = {rev = "36cb2d21755426a0ce0d78cc03fd6e161f3ec8b8", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
 GenerationTime = {path = "../.."}
 LoweredDistributions = {rev = "5f5dfbd9fb6fc44f3f98290e2d9c50cf00fc7a62", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
-ReproductionNumber = {rev = "11db071517591b7e4ef79676a3c70e0c2b58e896", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
+ReproductionNumber = {rev = "8d07afb8b5ec2f4890895cbbf2d85b9eb1574f4d", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
 ADTypes = "1"
