@@ -1,6 +1,7 @@
 [deps]
 ADFixtures = "b5c967c9-51e5-4c97-8da0-36c124cfd412"
 ADTypes = "47edcb42-4c32-4615-8424-f2b9edc5f35b"
+CensoredDistributions = "b2eeebe4-5992-4301-9193-7ebc9f62c855"
 ComposableRecurrences = "4e7e49c6-d082-4112-9a58-49588f39a74b"
 ComposedDistributions = "2f642b71-32a9-4f47-97c4-6deb7517f7a7"
 ConvolvedDistributions = "f5b942c9-bc5b-4664-8486-7f531bb06742"
@@ -12,7 +13,9 @@ EpiAwarePackageTools = "7aaea248-0d11-4a0d-a7dc-86da30abb951"
 FiniteDifferences = "26cc04aa-876d-5657-8c51-4c34ba976000"
 ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
 GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
+LoweredDistributions = "8539b7eb-0b85-40d0-a8a6-65093c3d0137"
 Mooncake = "da2b9cff-9c12-43a0-ae48-6db2b0edb7d6"
+ReproductionNumber = "97945c65-b3c0-46ba-a2f9-046b627fc8a2"
 ReverseDiff = "37e2e3b7-166d-5795-8a7a-e32c996b4267"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 TestItemRunner = "f8b46487-2199-4994-9208-9a1283c18c0a"
@@ -20,15 +23,19 @@ TestItems = "1c621080-faea-4a02-84b6-bbd5e436b8fe"
 
 [sources]
 ADFixtures = {path = "../ADFixtures"}
+CensoredDistributions = {rev = "440145395f5eaf46718ee23eeeda31156e12a286", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
 ComposableRecurrences = {rev = "b24f486b6285c3c3f5e9656a2b6e478fb396b7f9", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
 ComposedDistributions = {rev = "179705317d2cbd340655a8cc8baa561c6bfc9912", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
 ConvolvedDistributions = {rev = "ed3383cc98b91a8202e4f06fc4e012af143e13c9", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
 EpiAwareADTools = {rev = "337ecaa1fbef73ecea0d9457cf72721d301d603e", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
 EpiAwarePackageTools = {rev = "a65d89b2c562fe9de7da67dc65b12a17297b22f7", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = "../.."}
+LoweredDistributions = {rev = "ac27e1550d0c094bb50463f217c97061dcaf244b", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+ReproductionNumber = {rev = "76867ce79381265c715c679dd43fb333841f604e", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
 ADTypes = "1"
+CensoredDistributions = "0.3"
 ComposableRecurrences = "0.3"
 ComposedDistributions = "0.2"
 ConvolvedDistributions = "0.5"
@@ -39,7 +46,9 @@ EpiAwareADTools = "0.2.5"
 EpiAwarePackageTools = "0.6"
 FiniteDifferences = "0.12"
 ForwardDiff = "0.10, 1"
+LoweredDistributions = "0.2"
 Mooncake = "0.5"
+ReproductionNumber = "0.1"
 ReverseDiff = "1"
 Test = "1"
 TestItemRunner = "1.3"
