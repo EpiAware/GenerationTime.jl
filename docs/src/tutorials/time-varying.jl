@@ -37,24 +37,38 @@ round(median(gt_faster); digits = 2)
 #
 # A change that starts on a calendar day reaches each infected person at a
 # different time since their infection.
-# Someone infected on day `s` meets a change on day 6 at time `6 - s` since
-# infection, and someone infected on or after day 6 runs faster from the start.
+# ModifiedDistributions writes such a change as a piecewise effect on calendar
+# time.
+# Here every stage runs three times faster from day 6.
 
-function cohort_gt(s; start = 6.0, speedup = 3.0)
-    if s < start
-        stages = PiecewiseCTMC(chain, [start - s], [1.0, speedup])
-        return MatrixExponential(
-            initial_distribution(stages), stages, infectiousness
-        )
-    end
-    fast = ctmc(
-        :E => (:I => speedup * σ), :I => (:done => speedup * γ)
+using ModifiedDistributions: piecewise_effect, shift_effect
+speedup = piecewise_effect(; breaks = [6.0], multipliers = [1.0, 3.0])
+
+# Someone infected on day `s` meets the change at time `6 - s` since infection.
+# `shift_effect` moves the breaks back by `s`.
+# A break at or before infection has already passed, so we drop it and its
+# multiplier.
+
+function cohort_gt(s)
+    e = shift_effect(speedup, s)
+    past = count(<=(0), e.breaks)
+    stages = PiecewiseCTMC(
+        chain, e.breaks[(past + 1):end], e.multipliers[(past + 1):end]
     )
-    return generation_time(fast, infectiousness)
+    return MatrixExponential(
+        initial_distribution(stages), stages, infectiousness
+    )
 end
 
+# ComposedDistributions holds the GT for every infection day as one `varying`
+# law.
+# `instantiate` picks out the GT for a given day.
+
+using ComposedDistributions: varying, instantiate, Context
+gt_by_day = varying(cohort_gt)
 days = [0, 2, 4, 6]
-[(day = s, median = round(median(cohort_gt(s)); digits = 2)) for s in days]
+cohorts = Dict(s => instantiate(gt_by_day, Context(time = s)) for s in days)
+[(day = s, median = round(median(cohorts[s]); digits = 2)) for s in days]
 
 # The later someone is infected, the sooner they meet the change, so their GT
 # is shorter.
@@ -64,7 +78,9 @@ days = [0, 2, 4, 6]
 ts = 0:0.1:20
 cohort_df = reduce(
     vcat, [
-        DataFrame(t = ts, density = pdf.(cohort_gt(s), ts), infected_on = "Day $s")
+        DataFrame(
+            t = ts, density = pdf.(cohorts[s], ts), infected_on = "Day $s"
+        )
             for s in days
     ]
 )
