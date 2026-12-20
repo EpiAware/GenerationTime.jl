@@ -17,7 +17,7 @@ GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
 
 [sources]
 ADFixtures = {path = "../ADFixtures"}
-EpiAwareADTools = {rev = "9816bf2ae1bbd007e9e71070c123d9fda13ba29c", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
+EpiAwareADTools = {rev = "337ecaa1fbef73ecea0d9457cf72721d301d603e", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
 EpiAwarePackageTools = {url = "https://github.com/EpiAware/EpiAwarePackageTools.jl", rev = "01c7b70fa0b509aa931cb5d9050f5a0aa6a3e9f0"}
 GenerationTime = {path = "../.."}
 

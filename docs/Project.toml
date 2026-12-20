@@ -17,6 +17,7 @@ DistributionsInference = "205dfa0f-445e-4692-a651-ee32c3bca9ae"
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 DocumenterCitations = "daee34ce-89f3-4625-b898-19384cb65244"
 DocumenterVitepress = "4710194d-e776-4893-9690-8d956a29c365"
+EpiAwareADTools = "908e2895-a690-4874-a954-ca006cb9734d"
 EpiAwarePackageTools = "7aaea248-0d11-4a0d-a7dc-86da30abb951"
 ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
 GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
@@ -37,6 +38,7 @@ ComposableRecurrences = {rev = "e6b9746ae2f89dd82b3070b8cd130fed477292ec", url =
 ComposedDistributions = {rev = "59acf0071e2d4c7364917d9c2873b8510e65f192", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
 ConvolvedDistributions = {rev = "ed3383cc98b91a8202e4f06fc4e012af143e13c9", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
 DistributionsInference = {rev = "8e41530e3a65d4c9653557353d187410f3bf89bd", url = "https://github.com/EpiAware/DistributionsInference.jl"}
+EpiAwareADTools = {rev = "337ecaa1fbef73ecea0d9457cf72721d301d603e", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
 EpiAwarePackageTools = {rev = "01c7b70fa0b509aa931cb5d9050f5a0aa6a3e9f0", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = ".."}
 LoweredDistributions = {rev = "9e6e6b2b991de5583e4d139878198c01c11792f3", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
@@ -61,6 +63,7 @@ DistributionsInference = "0.2"
 Documenter = "1"
 DocumenterCitations = "1"
 DocumenterVitepress = "0.3"
+EpiAwareADTools = "0.2.5"
 EpiAwarePackageTools = "0.6"
 ForwardDiff = "0.10, 1"
 Literate = "2"
