@@ -17,7 +17,7 @@ Generation time and serial interval distributions for infectious disease modelli
 - Turn a generation time into the serial interval it implies for any incubation period, so it can be compared with symptom onset data.
 - Build a generation time from the stages of a compartmental model, such as latent and infectious periods, with `generation_time`, or turn a generation time into compartments with `lower`.
 - Use the result anywhere a Distributions.jl distribution works, with `mean`, `cdf`, `rand` and `logpdf`.
-- Pass a generation time straight to a renewal model or a compartmental model.
+- Use a generation time as a renewal kernel or in a compartmental model.
 
 ## Getting started
 
@@ -25,7 +25,7 @@ The [tutorials](https://github.com/EpiAware/GenerationTime.jl/tree/main/docs/src
 
 Contact tracing records when linked cases show symptoms, not when they were infected.
 The gap between their onsets is the serial interval, which is wider than the generation time and can be negative.
-`serial_interval` turns a generation time and an incubation period into that serial interval, ready to fit to onset data.
+`serial_interval` turns a generation time and an incubation period into that serial interval, which can be fitted to onset data.
 
 ```julia
 using GenerationTime, Distributions
