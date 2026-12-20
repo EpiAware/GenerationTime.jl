@@ -11,7 +11,9 @@
 # (`TUTORIAL_STUBS`, `FORCE_STUB_TUTORIALS`, `TUTORIAL_ENVIRONMENTS`) uses the
 # same relative path. Light tutorials emit `@example` blocks Documenter runs
 # in-process; keep cheap tutorials here.
-const LIGHT_TUTORIALS = String["downstream.jl", "compartmental.jl", "time-varying.jl"]
+const LIGHT_TUTORIALS = String[
+    "downstream.jl", "compartmental.jl", "time-varying.jl",
+]
 
 # Heavy tutorials (live MCMC fits, multi-backend AD, plotting) each run once
 # in a fresh subprocess so native/memory state cannot accumulate. The
