@@ -20,17 +20,17 @@ ReproductionNumber = "97945c65-b3c0-46ba-a2f9-046b627fc8a2"
 ReverseDiff = "37e2e3b7-166d-5795-8a7a-e32c996b4267"
 
 [sources]
-CensoredDistributions = {rev = "5d4c9d56dbbf49dee5d1f28255eb4446cf887fa4", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
-ComposableRecurrences = {rev = "e780614e2eb43de518136723948fb29b0f149e55", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
+CensoredDistributions = {rev = "dfe4c8a4083acadb3aea5a5c66d55e1f1eca9058", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
+ComposableRecurrences = {rev = "e6b9746ae2f89dd82b3070b8cd130fed477292ec", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
 EpiAwareADTools = {rev = "9816bf2ae1bbd007e9e71070c123d9fda13ba29c", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
 GenerationTime = {path = "../.."}
-LoweredDistributions = {rev = "6b906d86c5c4a78f044a79246ebdf4ce54577e7e", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
-ReproductionNumber = {rev = "76665b59053f2fd4b0b0c567d71d39f10d654f65", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
+LoweredDistributions = {rev = "9e6e6b2b991de5583e4d139878198c01c11792f3", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
+ReproductionNumber = {rev = "1a143f04d580e9c747c42bcf1fb20460d7e293f8", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
 ADTypes = "1"
 CensoredDistributions = "0.3"
-ComposableRecurrences = "0.2"
+ComposableRecurrences = "0.3"
 DifferentiationInterface = "0.6, 0.7"
 DifferentiationInterfaceTest = "0.9, 0.10, 0.11"
 Distributions = "0.25"

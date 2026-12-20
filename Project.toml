@@ -21,7 +21,7 @@ GenerationTimeLoweredDistributionsExt = "LoweredDistributions"
 GenerationTimeReproductionNumberExt = "ReproductionNumber"
 
 [sources]
-ConvolvedDistributions = {rev = "39952d3ba8d32f4bb833ec563487130969111a4c", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+ConvolvedDistributions = {rev = "ed3383cc98b91a8202e4f06fc4e012af143e13c9", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
 
 [compat]
 ConvolvedDistributions = "0.5"
