@@ -20,13 +20,24 @@ ReproductionNumber = "97945c65-b3c0-46ba-a2f9-046b627fc8a2"
 GenerationTimeLoweredDistributionsExt = "LoweredDistributions"
 GenerationTimeReproductionNumberExt = "ReproductionNumber"
 
+[extras]
+ComposableRecurrences = "4e7e49c6-d082-4112-9a58-49588f39a74b"
+ComposedDistributions = "2f642b71-32a9-4f47-97c4-6deb7517f7a7"
+EpiAwareADTools = "908e2895-a690-4874-a954-ca006cb9734d"
+
 [sources]
+ComposableRecurrences = {rev = "b24f486b6285c3c3f5e9656a2b6e478fb396b7f9", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
+ComposedDistributions = {rev = "179705317d2cbd340655a8cc8baa561c6bfc9912", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
 ConvolvedDistributions = {rev = "ed3383cc98b91a8202e4f06fc4e012af143e13c9", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+EpiAwareADTools = {rev = "337ecaa1fbef73ecea0d9457cf72721d301d603e", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
 
 [compat]
+ComposableRecurrences = "0.3"
+ComposedDistributions = "0.2"
 ConvolvedDistributions = "0.5"
 Distributions = "0.25"
 DocStringExtensions = "0.9.5"
+EpiAwareADTools = "0.2.5"
 LoweredDistributions = "0.2"
 ReproductionNumber = "0.1"
 julia = "1.12"
