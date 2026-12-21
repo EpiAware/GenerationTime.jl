@@ -22,7 +22,8 @@ using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
 # docstrings are defined (see src/docstrings.jl).
 include("docstrings.jl")
 
-export serial_interval, generation_time, backward, forward
+export serial_interval, generation_time
+public backward, forward
 
 include("serial_interval.jl")
 include("generation_time.jl")

@@ -26,12 +26,14 @@ of `gt` to be finite at `-r`, and otherwise throws a `DomainError`.
 ```jldoctest
 julia> using Distributions
 
-julia> b = backward(Gamma(2.5, 2.0), 0.15);
+julia> gt = Gamma(2.5, 2.0);
+
+julia> b = GenerationTime.backward(gt, 0.15);
 
 julia> (shape(b), round(scale(b); digits = 4))
 (2.5, 1.5385)
 
-julia> mean(backward(Gamma(2.5, 2.0), -0.1)) > mean(Gamma(2.5, 2.0))
+julia> mean(GenerationTime.backward(gt, -0.1)) > mean(gt)
 true
 ```
 """
@@ -64,10 +66,12 @@ A positive `r` needs the moment generating function of `gt` to be finite at
 ```jldoctest
 julia> using Distributions
 
-julia> round(mean(forward(Gamma(2.5, 2.0), -0.1)); digits = 4)
+julia> gt = Gamma(2.5, 2.0);
+
+julia> round(mean(GenerationTime.forward(gt, -0.1)); digits = 4)
 4.1667
 
-julia> mean(forward(Gamma(2.5, 2.0), 0.1)) > mean(Gamma(2.5, 2.0))
+julia> mean(GenerationTime.forward(gt, 0.1)) > mean(gt)
 true
 ```
 """
