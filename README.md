@@ -19,6 +19,20 @@ Generation time and serial interval distributions for infectious disease modelli
 - Use the result anywhere a Distributions.jl distribution works, with `mean`, `cdf`, `rand` and `logpdf`.
 - Use a generation time as a renewal kernel or in a compartmental model.
 
+## Installation
+
+GenerationTime is not yet registered, so install it from GitHub.
+With Julia 1.13 or later, add it by its URL:
+
+```julia
+using Pkg
+Pkg.add(url = "https://github.com/EpiAware/GenerationTime.jl")
+```
+
+Its unregistered EpiAware dependencies are pinned in its `Project.toml` and install with it.
+Julia 1.12 does not follow those pins for a package added by URL.
+On 1.12, clone the repository and run `Pkg.instantiate()` in its environment instead.
+
 ## Getting started
 
 The [tutorials](https://github.com/EpiAware/GenerationTime.jl/tree/main/docs/src/tutorials) walk through each feature.
@@ -41,13 +55,31 @@ loglikelihood(si, [3.0, -1.0, 6.0])  # -8.33, for three observed onset gaps
 ```
 
 The serial interval keeps the mean of the generation time but is two thirds wider.
+[AlgebraOfGraphics](https://aog.makie.org/stable/) plots the two densities side by side:
+
+```julia
+using AlgebraOfGraphics, CairoMakie
+
+ts = -10:0.1:25
+curves = (
+    t = vcat(ts, ts),
+    density = vcat(pdf.(gt, ts), pdf.(si, ts)),
+    delay = repeat(["Generation time", "Serial interval"]; inner = length(ts)),
+)
+draw(
+    data(curves) * mapping(:t, :density; color = :delay) * visual(Lines);
+    axis = (xlabel = "Days", ylabel = "Density"),
+    legend = (position = :bottom,),
+)
+```
+
 Transmission pairs, whose infection times are censored and truncated, are scored with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), and the pair-fitting tutorial in the documentation shows how.
 
 ## Related packages
 
 - [ConvolvedDistributions.jl](https://convolveddistributions.epiaware.org/stable/) builds the serial interval as a sum and difference of delays.
 - [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/) supplies the censoring and truncation of event pairs.
-- [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/) fits a generation time with Turing, Wren or Optim.
+- [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/) fits a generation time to data.
 - [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/) takes a generation time as a renewal kernel.
 - [LoweredDistributions.jl](https://lowereddistributions.epiaware.org/stable/) turns a generation time into a chain of compartments.
 
