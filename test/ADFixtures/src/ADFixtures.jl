@@ -14,7 +14,7 @@ import ForwardDiff, ReverseDiff, Enzyme, Mooncake
 using CensoredDistributions: double_interval_censored
 using ComposableRecurrences: delay_masses
 using Distributions: Gamma, LogNormal, Uniform, logpdf
-using GenerationTime: serial_interval, generation_time, backward
+using GenerationTime: serial_interval, generation_time, backward, realised
 using LoweredDistributions: Coxian
 using ReproductionNumber: ReproductionNumber
 
@@ -154,7 +154,34 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
                 nothing
         )
     )
+
+    # Realised GT under one blocker, in the log Gamma parameters (#7).
+    ζ = [log(2.5), log(2.0)]
+    rlsd = function (ζ, t)
+        gt = Gamma(exp(ζ[1]), exp(ζ[2]))
+        return logpdf(realised(gt, Gamma(3.0, 1.0)), t)
+    end
+    push!(
+        out,
+        DIT.Scenario{:gradient, :out}(
+            rlsd, ζ, Constant(3.0); name = "realised logpdf",
+            res1 = with_reference ? _reference(rlsd, ζ, (Constant(3.0),)) :
+                nothing
+        )
+    )
     return out
+end
+
+@doc raw"""
+    benchmark_scenario_names()
+
+The scenarios the docs AD benchmark page measures: every scenario but
+"realised logpdf".
+That scenario passes the AD suite on every backend, but compiling the
+benchmark harness for it under ReverseDiff did not finish on Julia 1.13.
+"""
+function benchmark_scenario_names()
+    return [s.name for s in scenarios() if s.name != "realised logpdf"]
 end
 
 @doc raw"""
