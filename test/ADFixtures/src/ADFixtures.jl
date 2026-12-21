@@ -173,6 +173,18 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
 end
 
 @doc raw"""
+    benchmark_scenario_names()
+
+The scenarios the docs AD benchmark page measures: every scenario but
+"realised logpdf".
+That scenario passes the AD suite on every backend, but compiling the
+benchmark harness for it under ReverseDiff did not finish on Julia 1.13.
+"""
+function benchmark_scenario_names()
+    return [s.name for s in scenarios() if s.name != "realised logpdf"]
+end
+
+@doc raw"""
     backends()
 
 The AD backends to test, as `(; name, backend)` named tuples. Seeded to match
