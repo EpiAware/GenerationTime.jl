@@ -21,17 +21,26 @@ Generation time and serial interval distributions for infectious disease modelli
 
 ## Installation
 
-GenerationTime is not yet registered, so install it from GitHub.
-With Julia 1.13 or later, add it by its URL:
+With Julia 1.13 or later:
 
 ```julia
 using Pkg
 Pkg.add(url = "https://github.com/EpiAware/GenerationTime.jl")
 ```
 
-Its unregistered EpiAware dependencies are pinned in its `Project.toml` and install with it.
-Julia 1.12 does not follow those pins for a package added by URL.
-On 1.12, clone the repository and run `Pkg.instantiate()` in its environment instead.
+With Julia 1.12, clone the repository:
+
+```sh
+git clone https://github.com/EpiAware/GenerationTime.jl
+```
+
+Then, from the folder that holds the clone, instantiate its environment:
+
+```julia
+using Pkg
+Pkg.activate("GenerationTime.jl")
+Pkg.instantiate()
+```
 
 ## Getting started
 
