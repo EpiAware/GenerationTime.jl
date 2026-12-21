@@ -45,3 +45,42 @@ end
     @test all(isfinite, g)
     @test g ≈ fd rtol = 1.0e-5
 end
+
+@testitem "serial_interval accepts duck-typed distributions" begin
+    using Distributions
+
+    # A wrapper that implements the univariate interface without
+    # subtyping `UnivariateDistribution`.
+    struct Duck{D}
+        d::D
+    end
+    for f in (:pdf, :logpdf, :cdf, :logcdf, :ccdf, :logccdf, :quantile)
+        @eval Distributions.$f(x::Duck, t::Real) = $f(x.d, t)
+    end
+    for f in (:minimum, :maximum, :mean, :var, :std)
+        @eval Distributions.$f(x::Duck) = $f(x.d)
+    end
+    Distributions.insupport(x::Duck, t::Real) = insupport(x.d, t)
+    Base.rand(rng::Distributions.AbstractRNG, x::Duck) = rand(rng, x.d)
+    Base.eltype(x::Duck) = eltype(x.d)
+
+    gt = Gamma(2.5, 2.0)
+    inc = LogNormal(1.6, 0.5)
+    ref = serial_interval(gt, inc)
+    for (g, i) in ((Duck(gt), inc), (gt, Duck(inc)), (Duck(gt), Duck(inc)))
+        si = serial_interval(g, i)
+        for x in (-2.0, 0.0, 3.0, 10.0)
+            @test cdf(si, x) ≈ cdf(ref, x) rtol = 1.0e-6
+        end
+    end
+end
+
+@testitem "serial_interval rejects non-distribution inputs" begin
+    using Distributions
+
+    gt = Gamma(2.5, 2.0)
+    for bad in (1.0, 2, [1.0, 2.0], nothing, missing)
+        @test_throws ArgumentError serial_interval(bad, gt)
+        @test_throws ArgumentError serial_interval(gt, bad)
+    end
+end

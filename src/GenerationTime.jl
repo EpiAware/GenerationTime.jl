@@ -14,7 +14,6 @@ module GenerationTime
 # Module-scope `using` and `import` statements live here, not in the
 # included files.
 using ConvolvedDistributions: convolved, difference
-using Distributions: UnivariateDistribution
 using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
     TYPEDEF, TYPEDFIELDS, TYPEDSIGNATURES
 

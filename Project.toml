@@ -9,7 +9,6 @@ projects = ["test"]
 
 [deps]
 ConvolvedDistributions = "f5b942c9-bc5b-4664-8486-7f531bb06742"
-Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
 DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
 
 [weakdeps]
@@ -25,7 +24,6 @@ ConvolvedDistributions = {rev = "4c9d407dd5c95897d2c3a507f6cb86488a5116f4", url 
 
 [compat]
 ConvolvedDistributions = "0.5"
-Distributions = "0.25"
 DocStringExtensions = "0.9.5"
 LoweredDistributions = "0.2"
 ReproductionNumber = "0.1"
