@@ -2,10 +2,6 @@
 
 This page gives a first example and lists the tutorials.
 
-```julia
-using GenerationTime
-```
-
 ## A first example
 
 A serial interval is the generation time plus the difference of two independent incubation periods.

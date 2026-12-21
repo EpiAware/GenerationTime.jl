@@ -3,8 +3,7 @@
 # The rates of a compartmental model can change over time, for example when
 # detection gets faster or conditions change.
 # The generation time (GT) then depends on when someone was infected.
-# This page builds such GTs from LoweredDistributions, with no new code in
-# GenerationTime.
+# This page builds such GTs from LoweredDistributions.
 #
 # ## A change in time since infection
 #

@@ -1,8 +1,8 @@
 # # [Using a generation time downstream](@id downstream)
 #
-# A generation time (GT) from this package is a plain distribution.
-# It can be used in renewal kernels in ComposableRecurrences and compartmental
-# chains in LoweredDistributions without conversion.
+# A generation time (GT) from this package is a Distributions.jl distribution.
+# ComposableRecurrences takes it as a renewal kernel and LoweredDistributions
+# turns it into compartments, with no conversion step.
 #
 # ## Daily masses for a renewal kernel
 #
