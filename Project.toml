@@ -29,7 +29,7 @@ ModifiedDistributions = {rev = "74fb5a0ad333942bae904172897e0b6f9f84cb59", url =
 [compat]
 ComposedDistributions = "0.2"
 ConvolvedDistributions = "0.5"
-DocStringExtensions = "0.9.5"
+DocStringExtensions = "0.9.5, 0.10"
 LoweredDistributions = "0.2"
 ModifiedDistributions = "0.2"
 ReproductionNumber = "0.1"
