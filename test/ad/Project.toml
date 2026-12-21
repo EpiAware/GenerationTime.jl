@@ -18,7 +18,7 @@ TestItems = "1c621080-faea-4a02-84b6-bbd5e436b8fe"
 
 [sources]
 ADFixtures = {path = "../ADFixtures"}
-ConvolvedDistributions = {rev = "2503d2908adf43cf8a520490d9466ee0ca213c10", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+ConvolvedDistributions = {rev = "04d394132e301e66549b4786d29f1f9f543fc8c5", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
 EpiAwareADTools = {rev = "674d90f08f16b30087e61aa593857871e905aa86", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
 EpiAwarePackageTools = {rev = "5e7c274931ebc9c36030ad89f8c030a487f283d6", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = "../.."}
