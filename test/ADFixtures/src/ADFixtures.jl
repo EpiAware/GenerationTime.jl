@@ -14,7 +14,7 @@ import ForwardDiff, ReverseDiff, Enzyme, Mooncake
 using CensoredDistributions: double_interval_censored
 using ComposableRecurrences: delay_masses
 using Distributions: Gamma, LogNormal, Uniform, logpdf
-using GenerationTime: serial_interval, generation_time, backward
+using GenerationTime: serial_interval, generation_time, backward, realised
 using LoweredDistributions: Coxian
 using ReproductionNumber: ReproductionNumber
 
@@ -151,6 +151,21 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
         DIT.Scenario{:gradient, :out}(
             bwd, η, Constant(3.0); name = "backward logpdf",
             res1 = with_reference ? _reference(bwd, η, (Constant(3.0),)) :
+                nothing
+        )
+    )
+
+    # Realised GT under one blocker, in the log Gamma parameters (#7).
+    ζ = [log(2.5), log(2.0)]
+    rlsd = function (ζ, t)
+        gt = Gamma(exp(ζ[1]), exp(ζ[2]))
+        return logpdf(realised(gt, Gamma(3.0, 1.0)), t)
+    end
+    push!(
+        out,
+        DIT.Scenario{:gradient, :out}(
+            rlsd, ζ, Constant(3.0); name = "realised logpdf",
+            res1 = with_reference ? _reference(rlsd, ζ, (Constant(3.0),)) :
                 nothing
         )
     )
