@@ -39,7 +39,8 @@ true
 function realised(gt, blockers...)
     isempty(blockers) &&
         throw(ArgumentError("realised needs at least one blocker"))
-    race = Compete{_race_names(Val(length(blockers)))}((gt, blockers...))
+    names = _race_names(Val(length(blockers)))
+    race = compete(NamedTuple{names}((gt, blockers...)))
     return outcome_time(race, :transmit)
 end
 
