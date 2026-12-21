@@ -1,6 +1,6 @@
 # Time-varying generation times
 
-The rates of a compartmental model can change over time, for example when detection gets faster or conditions change. The generation time (GT) then depends on when someone was infected. This page builds such GTs from LoweredDistributions, with no new code in GenerationTime.
+The rates of a compartmental model can change over time, for example when detection gets faster or conditions change. The generation time (GT) then depends on when someone was infected. This page builds such GTs from LoweredDistributions.
 
 ## A change in time since infection
 
@@ -38,26 +38,23 @@ round(median(gt_faster); digits = 2)
 
 ## A change in calendar time
 
-A change that starts on a calendar day reaches each infected person at a different time since their infection. ModifiedDistributions writes such a change as a piecewise effect on calendar time. Here every stage runs three times faster from day 6.
+A change that starts on a calendar day reaches each infected person at a different time since their infection. Here every stage runs three times faster from day 6, so the chain is the same `PiecewiseCTMC` as above, with its break on calendar time.
 
 ```julia
-using ModifiedDistributions: piecewise_effect, shift_effect
-speedup = piecewise_effect(; breaks = [6.0], multipliers = [1.0, 3.0])
+calendar = PiecewiseCTMC(chain, [6.0], [1.0, 3.0])
 ```
 
 ```ansi
-ModifiedDistributions.PiecewiseEffect{Vector{Float64}, Vector{Float64}}([6.0], [1.0, 3.0])
+PiecewiseCTMC(3 states, 2 intervals)
 ```
 
-Someone infected on day `s` meets the change at time `6 - s` since infection. `shift_effect` moves the breaks back by `s`. A break at or before infection has already passed, so we drop it and its multiplier.
+Someone infected on day `s` meets the change at time `6 - s` since infection. `shift_effect` moves the chain to time since infection for that cohort. It moves the breaks back by `s` and drops any that have already passed.
 
 ```julia
+using ModifiedDistributions: shift_effect
+
 function cohort_gt(s)
-    e = shift_effect(speedup, s)
-    past = count(<=(0), e.breaks)
-    stages = PiecewiseCTMC(
-        chain, e.breaks[(past + 1):end], e.multipliers[(past + 1):end]
-    )
+    stages = shift_effect(calendar, s)
     return MatrixExponential(
         initial_distribution(stages), stages, infectiousness
     )
@@ -107,4 +104,4 @@ draw(
 )
 ```
 
-![](tezvwes.png){width=600px height=450px}
+![](hujyita.png){width=600px height=450px}

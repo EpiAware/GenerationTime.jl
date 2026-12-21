@@ -6,7 +6,8 @@ modelling, built from Distributions.jl objects.
 # Examples
 
 ```julia
-using GenerationTime
+using GenerationTime, Distributions
+si = serial_interval(Gamma(2.5, 2.0), LogNormal(1.6, 0.5))
 ```
 
 ## `generation_time`

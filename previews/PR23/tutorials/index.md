@@ -2,10 +2,6 @@
 
 This page gives a first example and lists the tutorials.
 
-```julia
-using GenerationTime
-```
-
 ## A first example
 
 A serial interval is the generation time plus the difference of two independent incubation periods. `serial_interval` builds it from any two distributions.
@@ -64,7 +60,7 @@ draw(
 )
 ```
 
-![](lxsnxhu.png){width=600px height=450px}
+![](pztsbyl.png){width=600px height=450px}
 
 ## Where to go next
 - Full interface: [Public API](/lib/public#public-api).

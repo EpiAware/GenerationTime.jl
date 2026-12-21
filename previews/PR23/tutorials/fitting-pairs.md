@@ -48,7 +48,7 @@ pair_loglik(truth, pairs)
 ```
 
 ```
--1067.299580266034
+-1067.2995802660337
 ```
 
 ## Fitting with censoring and truncation
@@ -76,8 +76,8 @@ fit = fit_pairs(template, pairs, pair_loglik)
 ```
 Gamma distribution
 Parameters:
-  α = 2.3884737559227323
-  θ = 2.1583209969190364
+  α = 2.388473755922726
+  θ = 2.1583209969190493
 ```
 
 ## Ignoring truncation
@@ -96,8 +96,8 @@ naive = fit_pairs(template, pairs, no_truncation)
 ```
 Gamma distribution
 Parameters:
-  α = 2.86916375749627
-  θ = 1.4827823030751728
+  α = 2.869163757496395
+  θ = 1.4827823030751126
 ```
 
 The truncation-aware fit recovers the mean generation time. The naive fit underestimates it.
@@ -107,7 +107,7 @@ The truncation-aware fit recovers the mean generation time. The naive fit undere
 ```
 
 ```
-(truth = 5.0, fit = 5.155093057998107, naive = 4.2543452442401355)
+(truth = 5.0, fit = 5.1550930579981245, naive = 4.254345244240148)
 ```
 
 The naive fit puts too much weight on short delays, because the long delays it never sees are missing from the data.
@@ -144,8 +144,8 @@ inference_to_distribution(template, chain, mean)
 ```
 Gamma distribution
 Parameters:
-  α = 2.403551353202201
-  θ = 2.164984498781308
+  α = 2.410129509426162
+  θ = 2.165215660121957
 ```
 
 `each = true` gives one generation time per posterior draw. Their densities give a 90% credible band, which covers the truth. The band is the 90% interval, the solid line the posterior median and the dashed line the true GT.

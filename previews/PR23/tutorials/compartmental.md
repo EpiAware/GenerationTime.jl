@@ -54,7 +54,7 @@ draw(
 )
 ```
 
-![](yassdud.png){width=600px height=450px}
+![](vgzuibm.png){width=600px height=450px}
 
 ## Growth rate and R
 
@@ -77,7 +77,7 @@ draw(
 )
 ```
 
-![](ruflfzu.png){width=600px height=450px}
+![](ogkqwpk.png){width=600px height=450px}
 
 ## From a GT to compartments
 
@@ -121,7 +121,7 @@ draw(
 )
 ```
 
-![](deucyve.png){width=600px height=450px}
+![](thqtxza.png){width=600px height=450px}
 
 ## From next-generation matrices
 
@@ -167,7 +167,7 @@ draw(
 )
 ```
 
-![](syqwvkt.png){width=600px height=450px}
+![](grjlwpk.png){width=600px height=450px}
 
 ## From a Catalyst model
 
@@ -221,7 +221,7 @@ R0 = reproduction_number(ReproductionNumber.NextGeneration(V2), F2)
 2.3660254037844384
 ```
 
-At `r = 0` the groups are weighted as in a cohort at $R_0$. At the epidemic's growth rate they are weighted as new infections are actually distributed while the epidemic grows, which gives the intrinsic generation interval.
+At `r = 0` the groups are weighted as in a cohort at $R_0$. At the epidemic's growth rate they are weighted as new infections are distributed during growth, which gives the intrinsic generation interval.
 
 ```julia
 r_growth = maximum(real, eigvals(F2 - V2))
@@ -265,4 +265,4 @@ draw(
 )
 ```
 
-![](lfqofzb.png){width=600px height=450px}
+![](jphquqb.png){width=600px height=450px}
