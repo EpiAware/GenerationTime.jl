@@ -5,7 +5,7 @@ GenerationTime = "f8b1f485-f988-42a9-b2c2-a7033dd19341"
 JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 
 [sources]
-ConvolvedDistributions = {rev = "4c9d407dd5c95897d2c3a507f6cb86488a5116f4", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+ConvolvedDistributions = {rev = "2503d2908adf43cf8a520490d9466ee0ca213c10", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
 EpiAwarePackageTools = {rev = "5e7c274931ebc9c36030ad89f8c030a487f283d6", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = "../.."}
 
