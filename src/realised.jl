@@ -39,7 +39,12 @@ true
 function realised(gt, blockers...)
     isempty(blockers) &&
         throw(ArgumentError("realised needs at least one blocker"))
-    names = ntuple(i -> Symbol(:block, i), length(blockers))
-    race = compete(:transmit => gt, map(Pair, names, blockers)...)
+    race = Compete{_race_names(Val(length(blockers)))}((gt, blockers...))
     return outcome_time(race, :transmit)
+end
+
+# The outcome names `(:transmit, :block1, ..., :blockN)` as a compile-time
+# constant, so the race type, which carries the names, is inferred.
+@generated function _race_names(::Val{N}) where {N}
+    return QuoteNode((:transmit, ntuple(i -> Symbol(:block, i), N)...))
 end

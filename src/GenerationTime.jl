@@ -13,7 +13,7 @@ module GenerationTime
 
 # Module-scope `using` and `import` statements live here, not in the
 # included files.
-using ComposedDistributions: compete, outcome_time
+using ComposedDistributions: Compete, outcome_time
 using ConvolvedDistributions: convolved, difference
 using ModifiedDistributions: tilt
 using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
