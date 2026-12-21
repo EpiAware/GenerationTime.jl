@@ -21,6 +21,14 @@ using ReproductionNumber: ReproductionNumber
 export scenarios, backends, broken_scenario_names,
     backend_broken_scenarios, backend_skip_scenarios
 
+# A 2x2 matrix from its entries, row by row. It is built with `reshape`
+# rather than a matrix literal: under Enzyme forward mode the literal's
+# `hvcat` path intermittently corrupts the heap (GT #58), while `reshape` of a
+# vector does not.
+function _matrix2x2(a11, a12, a21, a22)
+    return reshape([a11, a21, a12, a22], 2, 2)
+end
+
 # ForwardDiff reference gradient for a scenario function.
 function _reference(f, θ, contexts)
     return DifferentiationInterface.gradient(
@@ -108,8 +116,8 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     ψ = log.([0.2, 0.1, 0.25, 0.5])
     fv = function (ψ, t)
         σ, μ, γ, β = exp.(ψ)
-        F = [0.0 β; 0.0 0.0]
-        V = [σ + μ 0.0; -σ γ]
+        F = _matrix2x2(0.0, β, 0.0, 0.0)
+        V = _matrix2x2(σ + μ, 0.0, -σ, γ)
         return logpdf(generation_time(F, V), t)
     end
     push!(
@@ -126,8 +134,8 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     ϕ2 = log.([0.4, 0.1, 0.2, 0.3, 0.25])
     multi = function (ϕ, t)
         x = exp.(ϕ)
-        F = [x[1] x[2]; x[3] x[4]]
-        V = [x[5] zero(x[5]); -0.05 x[5] + 0.1]
+        F = _matrix2x2(x[1], x[2], x[3], x[4])
+        V = _matrix2x2(x[5], zero(x[5]), -0.05, x[5] + 0.1)
         return logpdf(generation_time(F, V; r = 0.05), t)
     end
     push!(
