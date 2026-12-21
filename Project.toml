@@ -10,6 +10,7 @@ projects = ["test"]
 [deps]
 ConvolvedDistributions = "f5b942c9-bc5b-4664-8486-7f531bb06742"
 DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
+ModifiedDistributions = "664e6f8c-d74f-44d3-9f37-f82699103046"
 
 [weakdeps]
 LoweredDistributions = "8539b7eb-0b85-40d0-a8a6-65093c3d0137"
@@ -21,10 +22,12 @@ GenerationTimeReproductionNumberExt = "ReproductionNumber"
 
 [sources]
 ConvolvedDistributions = {rev = "4c9d407dd5c95897d2c3a507f6cb86488a5116f4", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+ModifiedDistributions = {rev = "74fb5a0ad333942bae904172897e0b6f9f84cb59", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
 
 [compat]
 ConvolvedDistributions = "0.5"
 DocStringExtensions = "0.9.5"
 LoweredDistributions = "0.2"
+ModifiedDistributions = "0.2"
 ReproductionNumber = "0.1"
 julia = "1.12"

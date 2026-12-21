@@ -14,6 +14,7 @@ module GenerationTime
 # Module-scope `using` and `import` statements live here, not in the
 # included files.
 using ConvolvedDistributions: convolved, difference
+using ModifiedDistributions: tilt
 using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
     TYPEDEF, TYPEDFIELDS, TYPEDSIGNATURES
 
@@ -22,9 +23,11 @@ using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
 include("docstrings.jl")
 
 export serial_interval, generation_time
+public backward, forward
 
 include("serial_interval.jl")
 include("generation_time.jl")
+include("growth.jl")
 
 # Point a `generation_time` MethodError at the extension that defines it.
 function __init__()
