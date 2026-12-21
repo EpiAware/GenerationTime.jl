@@ -22,7 +22,10 @@ negative.
 - `incubation`: the incubation period, used for both the infector and the
   infectee, with the same options as `gt`.
 
-A number, an array, `nothing` or `missing` is an `ArgumentError`.
+A duck-typed `gt` must be continuous, and under AD a duck-typed law also
+needs `EpiAwareADTools.primal_distribution`.
+ConvolvedDistributions refuses a value that is not a law, such as a number or
+an array, with an `ArgumentError`.
 
 # Examples
 
@@ -39,16 +42,5 @@ julia> round(cdf(si, 0.0); digits = 3)
 ```
 """
 function serial_interval(gt, incubation)
-    _check_delay(gt, "gt")
-    _check_delay(incubation, "incubation")
     return convolved(gt, difference(incubation, incubation))
-end
-
-# Reject inputs that are not distributions but could pass through the
-# convolution unnoticed.
-function _check_delay(d, name)
-    d isa Union{Number, AbstractArray, Nothing, Missing} && throw(
-        ArgumentError("`$name` must be a distribution; got $(typeof(d))")
-    )
-    return nothing
 end

@@ -78,9 +78,34 @@ end
 @testitem "serial_interval rejects non-distribution inputs" begin
     using Distributions
 
+    struct BareStruct end
     gt = Gamma(2.5, 2.0)
-    for bad in (1.0, 2, [1.0, 2.0], nothing, missing)
+    for bad in (1.0, 2, [1.0, 2.0], nothing, missing, BareStruct())
         @test_throws ArgumentError serial_interval(bad, gt)
         @test_throws ArgumentError serial_interval(gt, bad)
+    end
+end
+
+@testitem "serial_interval with a duck-typed discrete law" begin
+    using Distributions
+
+    struct DiscreteDuck end
+    for f in (:pdf, :logpdf, :cdf, :logcdf, :ccdf, :logccdf, :quantile)
+        @eval Distributions.$f(::DiscreteDuck, x::Real) = $f(Poisson(3.0), x)
+    end
+    Distributions.minimum(::DiscreteDuck) = 0
+    Distributions.maximum(::DiscreteDuck) = Inf
+    Distributions.insupport(::DiscreteDuck, x::Real) =
+        insupport(Poisson(3.0), x)
+    Base.eltype(::Type{DiscreteDuck}) = Int
+
+    gt = Gamma(2.5, 2.0)
+    # As the generation time it would be integrated as a density.
+    @test_throws ArgumentError serial_interval(DiscreteDuck(), gt)
+    # As the incubation period its difference is an exact lattice fold.
+    si = serial_interval(gt, DiscreteDuck())
+    ref = serial_interval(gt, Poisson(3.0))
+    for x in (-2.0, 0.0, 3.0, 10.0)
+        @test cdf(si, x) ≈ cdf(ref, x) rtol = 1.0e-10
     end
 end
