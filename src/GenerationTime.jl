@@ -5,13 +5,14 @@ modelling, built from Distributions.jl objects.
 # Examples
 
 ```julia
-using GenerationTime
+using GenerationTime, Distributions
+si = serial_interval(Gamma(2.5, 2.0), LogNormal(1.6, 0.5))
 ```
 """
 module GenerationTime
 
-# All genuine module-scope `using`/`import` statements live here, in
-# the main module file, rather than scattered across included files.
+# Module-scope `using` and `import` statements live here, not in the
+# included files.
 using ConvolvedDistributions: convolved, difference
 using Distributions: UnivariateDistribution
 using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,

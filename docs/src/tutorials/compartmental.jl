@@ -171,7 +171,7 @@ V2 = [0.4 0.0; 0.0 0.2]
 R0 = reproduction_number(ReproductionNumber.NextGeneration(V2), F2)
 
 # At `r = 0` the groups are weighted as in a cohort at ``R_0``.
-# At the epidemic's growth rate they are weighted as new infections are actually distributed while the epidemic grows, which gives the intrinsic generation interval.
+# At the epidemic's growth rate they are weighted as new infections are distributed during growth, which gives the intrinsic generation interval.
 
 r_growth = maximum(real, eigvals(F2 - V2))
 gt_R0 = generation_time(F2, V2)
