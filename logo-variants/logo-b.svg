@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="GenerationTime.jl logo">
+  <title>GenerationTime.jl logo</title>
+  <desc>An infector and an infectee on stacked timelines. A dashed arrow from the infector's timeline lands on the infectee's infection, the generation time distribution sits on the infectee's timeline, and a double arrow measures the span between the two infections.</desc>
+  <polygon points="200,30 364.5,125 364.5,315 200,410 35.5,315 35.5,125" fill="none" stroke="#71809a" stroke-width="3" stroke-linejoin="round" opacity="0.7"/>
+  <path d="M 120,128 H 322" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 120,270 H 322" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="82" cy="111.1" r="13.0" fill="#0ea5e9"/><path d="M 59.9,150.1 a 22.1,22.1 0 0 1 44.2,0 Z" fill="#0ea5e9"/>
+  <circle cx="82" cy="253.1" r="13.0" fill="#10b981"/><path d="M 59.9,292.1 a 22.1,22.1 0 0 1 44.2,0 Z" fill="#10b981"/>
+  <path d="M 140,144 V 300" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.8"/>
+  <path d="M 140,270 C 168.22,270 176.51999999999998,178 203.07999999999998,178 C 239.6,178 269.48,266 306,270 Z" fill="#db2777" fill-opacity="0.3"/><path d="M 140,270 C 168.22,270 176.51999999999998,178 203.07999999999998,178 C 239.6,178 269.48,266 306,270" fill="none" stroke="#db2777" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 262,128 V 240" stroke="#8b5cf6" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 7"/><path d="M 262,252 l -12,-17 h 24 Z" fill="#8b5cf6"/>
+  <g opacity="1.0"><path d="M 152,300 H 250" stroke="#db2777" stroke-width="6" stroke-linecap="round"/><path d="M 140,300 l 15,-9.600000000000001 v 19.200000000000003 Z" fill="#db2777"/><path d="M 262,300 l -15,-9.600000000000001 v 19.200000000000003 Z" fill="#db2777"/></g>
+  <path d="M 140,108 V 148" stroke="#0ea5e9" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 262,250 V 290" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+  <text x="200" y="345" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#71809a" text-anchor="middle">Generation</text>
+  <text x="200" y="370" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#8090a6" text-anchor="middle">Time.jl</text>
+</svg>

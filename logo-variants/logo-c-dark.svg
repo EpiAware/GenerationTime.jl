@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="GenerationTime.jl logo">
+  <title>GenerationTime.jl logo</title>
+  <desc>An infector and an infectee on stacked timelines with infection ticks, a transmission arrow, and the generation time span with its distribution shaded on it. Fainter symptom onset ticks mark the serial interval below.</desc>
+  <polygon points="200,30 364.5,125 364.5,315 200,410 35.5,315 35.5,125" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linejoin="round" opacity="0.7"/>
+  <path d="M 120,128 H 322" stroke="#7c8aa0" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 120,270 H 322" stroke="#7c8aa0" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="82" cy="111.1" r="13.0" fill="#0ea5e9"/><path d="M 59.9,150.1 a 22.1,22.1 0 0 1 44.2,0 Z" fill="#0ea5e9"/>
+  <circle cx="82" cy="253.1" r="13.0" fill="#10b981"/><path d="M 59.9,292.1 a 22.1,22.1 0 0 1 44.2,0 Z" fill="#10b981"/>
+  <path d="M 140,144 V 222" stroke="#7c8aa0" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.8"/>
+  <path d="M 140,210 C 166.86,210 174.76,162 200.04,162 C 234.79999999999998,162 263.24,206 298,210 Z" fill="#db2777" fill-opacity="0.3"/><path d="M 140,210 C 166.86,210 174.76,162 200.04,162 C 234.79999999999998,162 263.24,206 298,210" fill="none" stroke="#db2777" stroke-width="7" stroke-linecap="round"/>
+  <g opacity="1.0"><path d="M 152,222 H 250" stroke="#db2777" stroke-width="6" stroke-linecap="round"/><path d="M 140,222 l 15,-9.600000000000001 v 19.200000000000003 Z" fill="#db2777"/><path d="M 262,222 l -15,-9.600000000000001 v 19.200000000000003 Z" fill="#db2777"/></g>
+  <path d="M 262,128 V 240" stroke="#8b5cf6" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 7"/><path d="M 262,252 l -12,-17 h 24 Z" fill="#8b5cf6"/>
+  <path d="M 196,140 V 304" stroke="#7c8aa0" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.8"/>
+  <g opacity="0.75"><path d="M 205,304 H 291" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/><path d="M 196,304 l 12,-7.2 v 14.4 Z" fill="#cbd5e1"/><path d="M 300,304 l -12,-7.2 v 14.4 Z" fill="#cbd5e1"/></g>
+  <path d="M 196,115 V 141" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 300,257 V 283" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 140,108 V 148" stroke="#0ea5e9" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 262,250 V 290" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+  <text x="200" y="345" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#cbd5e1" text-anchor="middle">Generation</text>
+  <text x="200" y="370" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#a8b3c4" text-anchor="middle">Time.jl</text>
+</svg>
