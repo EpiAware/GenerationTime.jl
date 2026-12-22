@@ -192,6 +192,8 @@ end
 
     @test_throws ArgumentError generation_time(zeros(2, 2), [0.2 0.0; 0.0 0.25])
     @test_throws DimensionMismatch generation_time(ones(2, 2), ones(1, 1))
+    F, V = [0.6 -0.1; 0.3 0.3], [0.4 0.0; 0.0 0.4]
+    @test_throws "F[1, 2] = -0.1" generation_time(F, V)
 end
 
 @testitem "Several entry stages need ReproductionNumber" begin

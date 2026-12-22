@@ -25,6 +25,13 @@ function GenerationTime.generation_time(
         )
     )
     isfinite(r) || throw(ArgumentError("r must be finite; got r = $r"))
+    k = findfirst(<(0), F)
+    isnothing(k) || throw(
+        ArgumentError(
+            "F holds rates of new infections, so no entry can be " *
+                "negative; got F[$(k[1]), $(k[2])] = $(F[k])"
+        )
+    )
     rows = [i for i in axes(F, 1) if any(!iszero, view(F, i, :))]
     isempty(rows) && throw(ArgumentError("F has no non-zero row"))
     S = -permutedims(V)
