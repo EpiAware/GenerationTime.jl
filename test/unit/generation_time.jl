@@ -336,12 +336,14 @@ end
     using ForwardDiff: ForwardDiff
 
     # A second entry rate p at exactly zero: new infections enter one stage,
-    # but the gradient in p is that of the two-entry GT. The AD suite checks
-    # the other backends against ForwardDiff.
+    # but the gradient in p is that of the two-entry GT. A rate cannot be
+    # negative, so the difference is one-sided. With ReproductionNumber
+    # loaded the eigenvector path is taken whatever the values of F, which
+    # the growth-rate test above also shows, so every backend sees it.
     V = [0.4 0.0; -0.1 0.2]
     f(p) = logpdf(generation_time([0.0 0.5; p[1] 0.0], V), 3.0)
     h = 1.0e-7
     fd = (f([h]) - f([0.0])) / h
-    @test ForwardDiff.gradient(f, [0.0])[1] ≈ fd rtol = 1.0e-4
     @test abs(fd) > 1
+    @test ForwardDiff.gradient(f, [0.0])[1] ≈ fd rtol = 1.0e-4
 end
