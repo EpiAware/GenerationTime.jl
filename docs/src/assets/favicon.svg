@@ -1,11 +1,15 @@
-<!-- GenerationTime.jl favicon: an infector and an infectee with the rose
-     generation time curve between them, drawn for 16 to 48 px.
+<!-- GenerationTime.jl favicon: the infector (sky) and infectee (emerald) on
+     stacked timelines, with the rose generation time density on the
+     infectee's timeline, drawn for 16 to 48 px.
      Regenerate favicon.ico after editing:
        for s in 16 32 48; do convert -background none -density 384 favicon.svg -resize ${s}x${s} $s.png; done
        convert 16.png 32.png 48.png favicon.ico && rm 16.png 32.png 48.png -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="GenerationTime.jl favicon">
   <title>GenerationTime.jl favicon</title>
-  <path d="M 5,26 C 9,26 10,9 14.5,9 C 19,9 21,25.5 27,26" fill="none" stroke="#db2777" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="5" cy="26" r="3.5" fill="#0ea5e9"/>
-  <circle cx="27" cy="26" r="3.5" fill="#10b981"/>
+  <path d="M 10,7 H 30" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 10,25 H 30" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 11,25 C 14,25 15,11 18.5,11 C 22,11 25,24 30,25 Z" fill="#db2777" fill-opacity="0.3"/>
+  <path d="M 11,25 C 14,25 15,11 18.5,11 C 22,11 25,24 30,25" fill="none" stroke="#db2777" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="4.5" cy="7" r="3.5" fill="#0ea5e9"/>
+  <circle cx="4.5" cy="25" r="3.5" fill="#10b981"/>
 </svg>
