@@ -2,7 +2,7 @@
 
 > Generation time and serial interval distributions for infectious disease modelling, built from Distributions.jl objects.
 
-Base URL: https://epiaware.org/GenerationTime.jl/previews/PR21/
+Base URL: https://generationtime.epiaware.org/previews/PR21/
 
 Repository: https://github.com/EpiAware/GenerationTime.jl. Load only the individual `.md` pages needed for your task, or query live installed docstrings with `@doc GenerationTime.<symbol>`.
 
@@ -10,7 +10,10 @@ Repository: https://github.com/EpiAware/GenerationTime.jl. Load only the individ
 
 Full signatures and docstrings live in [Public API](lib/public.md) or via `@doc GenerationTime.<symbol>`.
 
+- `backward`: Build the backward generation time during exponential growth at rate `r`.
+- `forward`: Build the forward generation time during exponential growth at rate `r`.
 - `generation_time`: Build the generation time implied by a compartmental model.
+- `realised`: Build the realised generation time when interventions can block transmission.
 - `serial_interval`: Build the serial interval from a generation time and an incubation period.
 
 ## Overview

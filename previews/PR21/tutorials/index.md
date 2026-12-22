@@ -60,7 +60,7 @@ draw(
 )
 ```
 
-![](otqdmti.png){width=600px height=450px}
+![](wiozudv.png){width=600px height=450px}
 
 ## Where to go next
 - Full interface: [Public API](/lib/public#public-api).

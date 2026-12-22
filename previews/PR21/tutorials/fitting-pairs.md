@@ -144,7 +144,7 @@ inference_to_distribution(template, chain, mean)
 ```
 Gamma distribution
 Parameters:
-  α = 2.410129509426162
+  α = 2.4101295094261626
   θ = 2.165215660121957
 ```
 

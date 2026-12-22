@@ -34,7 +34,7 @@ draw(
 )
 ```
 
-![](fwvkniv.png){width=600px height=450px}
+![](hbqstpi.png){width=600px height=450px}
 
 ## A renewal recurrence
 
@@ -78,7 +78,7 @@ draw(
 )
 ```
 
-![](dsecrnm.png){width=600px height=450px}
+![](unsqews.png){width=600px height=450px}
 
 ## A compartmental chain
 
