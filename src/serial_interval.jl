@@ -13,6 +13,12 @@ convolved(gt, difference(incubation, incubation))
 
 so the result is a `UnivariateDistribution` on the real line and can be
 negative.
+Both incubation periods are also taken as independent of the generation
+time.
+When infectiousness is tied to symptom onset, people who transmit early also
+tend to show symptoms early, so ``G`` and ``I_1`` are positively correlated
+and the true serial interval has the same mean but a smaller variance than
+this one.
 
 # Arguments
 
