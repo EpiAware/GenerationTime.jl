@@ -8,7 +8,7 @@ infections at ``t`` whose infector was infected ``\tau`` earlier is
 proportional to ``i(t - \tau) g(\tau)``, so the backward generation time has
 density proportional to ``g(\tau) e^{-r \tau}``, where ``g`` is the density
 of `gt`.
-This function is exactly
+This is
 
 ```julia
 tilt(gt, -r)

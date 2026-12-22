@@ -5,7 +5,7 @@ The serial interval is the time from symptom onset in an infector to symptom
 onset in their infectee.
 With generation time ``G`` and independent incubation periods ``I_1`` for
 the infector and ``I_2`` for the infectee, it is ``S = G + I_2 - I_1``.
-This function is exactly
+This is
 
 ```julia
 convolved(gt, difference(incubation, incubation))
@@ -22,10 +22,8 @@ negative.
 - `incubation`: the incubation period, used for both the infector and the
   infectee, with the same options as `gt`.
 
-A duck-typed `gt` must be continuous, and under AD a duck-typed law also
-needs `EpiAwareADTools.primal_distribution`.
-ConvolvedDistributions refuses a value that is not a law, such as a number or
-an array, with an `ArgumentError`.
+A duck-typed `gt` must be continuous and, under AD, define
+`EpiAwareADTools.primal_distribution`.
 
 # Examples
 

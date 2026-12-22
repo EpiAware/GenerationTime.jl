@@ -44,7 +44,7 @@ Pkg.instantiate()
 
 ## Getting started
 
-The [tutorials](https://github.com/EpiAware/GenerationTime.jl/tree/main/docs/src/tutorials) walk through each feature.
+The [tutorials](https://generationtime.epiaware.org/dev/tutorials/) walk through each feature.
 
 Contact tracing records when linked cases show symptoms, not when they were infected.
 The gap between their onsets is the serial interval, which is wider than the generation time and can be negative.
@@ -87,6 +87,8 @@ Transmission pairs, whose infection times are censored and truncated, are scored
 ## Related packages
 
 - [ConvolvedDistributions.jl](https://convolveddistributions.epiaware.org/stable/) builds the serial interval as a sum and difference of delays.
+- [ComposedDistributions.jl](https://composeddistributions.epiaware.org/dev/) races a generation time against blockers such as isolation, for the realised generation time.
+- [ModifiedDistributions.jl](https://modifieddistributions.epiaware.org/dev/) tilts a generation time by the growth rate, for the backward generation time.
 - [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/) supplies the censoring and truncation of event pairs.
 - [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/) fits a generation time to data.
 - [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/) takes a generation time as a renewal kernel.

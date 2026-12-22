@@ -7,7 +7,7 @@ The realised generation time is the law of the transmission time given that it
 happens before every blocker, with density proportional to
 ``g(t) \prod_k S_k(t)``, where ``g`` is the density of `gt` and ``S_k`` the
 survival function of blocker ``k``.
-This function is exactly
+This is
 
 ```julia
 outcome_time(compete(:transmit => gt, :block1 => b1, ...), :transmit)

@@ -75,7 +75,7 @@ draw(
 stages = lower(Gamma(3.0, 1.5))
 
 # Reading the chain back with constant infectiousness gives the GT of an SIR model whose infectious period is that gamma.
-# It is the equilibrium residual of the infectious period, not the gamma itself, because infection can happen at any point in the infectious period.
+# It is the equilibrium residual of the infectious period, because infection can happen at any point in the infectious period.
 
 back = generation_time(stages, ones(3))
 (mean(back), mean(Gamma(3.0, 1.5)))
@@ -151,7 +151,7 @@ dfe = Dict(
 )
 F_rs, V_rs = next_generation_matrices(seir_rs, [seir_rs.E, seir_rs.I], dfe)
 
-# These are the matrices of the plain SEIR model from the first section, without the early exit, so the GT is the SEIR GT from there.
+# The GT matches the SEIR GT from the first section.
 
 gt_rs = generation_time(F_rs, V_rs)
 (mean(gt_rs), mean(gt))
