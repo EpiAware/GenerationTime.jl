@@ -45,3 +45,20 @@ end
 
     @test_throws ArgumentError GenerationTime.realised(Gamma(2.5, 2.0))
 end
+
+@testitem "a GT from contact data is latent plus a cut-short contact" begin
+    using Distributions, QuadGK
+    using ConvolvedDistributions: convolved
+
+    latent = Gamma(3.0, 1.0)
+    contact = Exponential(2.0)
+    infectious = Gamma(4.0, 1.0)
+    gt = convolved(latent, GenerationTime.realised(contact, infectious))
+    # The contact interval given that it ends before the infectious period.
+    Z = quadgk(c -> pdf(contact, c) * ccdf(infectious, c), 0, Inf)[1]
+    f(c) = pdf(contact, c) * ccdf(infectious, c) / Z
+    for t in (1.0, 3.0, 6.0, 10.0)
+        expected = quadgk(c -> f(c) * pdf(latent, t - c), 0, t)[1]
+        @test pdf(gt, t) ≈ expected rtol = 1.0e-6
+    end
+end

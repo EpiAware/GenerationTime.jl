@@ -35,6 +35,7 @@ pages = [
         "Using a GT downstream" => "tutorials/downstream.md",
         "Compartmental models" => "tutorials/compartmental.md",
         "Time-varying generation times" => "tutorials/time-varying.md",
+        "Interventions and the realised GT" => "tutorials/realised.md",
     ],
     "Reference" => [
         "Public API" => "lib/public.md",

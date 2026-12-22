@@ -12,7 +12,7 @@
 # same relative path. Light tutorials emit `@example` blocks Documenter runs
 # in-process; keep cheap tutorials here.
 const LIGHT_TUTORIALS = String[
-    "downstream.jl", "compartmental.jl", "time-varying.jl",
+    "downstream.jl", "compartmental.jl", "time-varying.jl", "realised.jl",
 ]
 
 # Heavy tutorials (live MCMC fits, multi-backend AD, plotting) each run once
@@ -216,6 +216,7 @@ const TUTORIALS = Pair{String, Any}[
     "Using a GT downstream" => "downstream.md",
     "Compartmental models" => "compartmental.md",
     "Time-varying generation times" => "time-varying.md",
+    "Interventions and the realised GT" => "realised.md",
 ]
 
 # How-to guides: task pages and the FAQ, under `docs/src/how-to/`.
