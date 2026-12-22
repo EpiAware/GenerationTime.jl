@@ -31,6 +31,16 @@ end
     @test_throws DomainError GenerationTime.backward(Gamma(2.5, 2.0), -1.0)
 end
 
+@testitem "backward in decline needs a heavy-tailed GT truncated" begin
+    using Distributions
+
+    gt = LogNormal(1.5, 0.5)
+    @test_throws DomainError GenerationTime.backward(gt, -0.1)
+    capped = truncated(gt; upper = 60)
+    b = GenerationTime.backward(capped, -0.1)
+    @test cdf(b, 5.0) < cdf(capped, 5.0)
+end
+
 @testitem "backward at -r recovers the GT from a backward GT" begin
     using Distributions, QuadGK
 

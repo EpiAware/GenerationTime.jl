@@ -26,7 +26,7 @@ GenerationTimeReproductionNumberExt = "ReproductionNumber"
 [sources]
 ComposedDistributions = {rev = "17875f546cbed5a6e1a37b163beb349b577004e2", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
 ConvolvedDistributions = {rev = "04d394132e301e66549b4786d29f1f9f543fc8c5", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
-ModifiedDistributions = {rev = "74fb5a0ad333942bae904172897e0b6f9f84cb59", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
+ModifiedDistributions = {rev = "cdff7f295dfa29167a20a61ef255b607329c5d99", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
 
 [compat]
 ComposedDistributions = "0.2"
