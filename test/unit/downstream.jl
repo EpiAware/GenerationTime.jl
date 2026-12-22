@@ -4,7 +4,7 @@
     using Distributions, DistributionsInference, Optim
     using ForwardDiff: ForwardDiff
 
-    # GT expressions a user can build today: a plain family, a sum of
+    # GT expressions a user can build: a plain family, a sum of
     # stages and a GT fitted from censored, truncated pairs.
     pairs = [
         (delay = 4, upper = 12),
