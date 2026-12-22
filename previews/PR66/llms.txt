@@ -1,0 +1,48 @@
+# GenerationTime.jl
+
+> Generation time and serial interval distributions for infectious disease modelling, built from Distributions.jl objects.
+
+Base URL: https://generationtime.epiaware.org/previews/PR66/
+
+Repository: https://github.com/EpiAware/GenerationTime.jl. Load only the individual `.md` pages needed for your task, or query live installed docstrings with `@doc GenerationTime.<symbol>`.
+
+### Public API
+
+Full signatures and docstrings live in [Public API](lib/public.md) or via `@doc GenerationTime.<symbol>`.
+
+- `backward`: Build the backward generation time during exponential growth at rate `r`.
+- `forward`: Build the forward generation time during exponential growth at rate `r`.
+- `generation_time`: Build the generation time implied by a compartmental model.
+- `realised`: Build the realised generation time when interventions can block transmission.
+- `serial_interval`: Build the serial interval from a generation time and an incubation period.
+
+## Overview
+
+- [Home](index.md): Generation time and serial interval distributions for infectious disease modelling, built from Distributions.jl objects.
+- [Release notes](release-notes.md): Every release of this package is published as a GitHub release.
+
+## Tutorials
+
+- [Overview](tutorials/index.md): This page gives a first example and lists the tutorials.
+- [Fitting a GT from pairs](tutorials/fitting-pairs.md): Transmission pairs give the time from infection of an infector to infection of their infectee.
+- [Using a GT downstream](tutorials/downstream.md): A generation time (GT) from this package is a Distributions.jl distribution.
+- [Compartmental models](tutorials/compartmental.md): A compartmental model moves each infected individual through stages, such as latent then infectious.
+- [Time-varying generation times](tutorials/time-varying.md): The rates of a compartmental model can change over time, for example when detection gets faster or conditions change.
+
+## Reference
+
+- [Public API](lib/public.md): Full public API reference for GenerationTime.jl.
+- [Internal API](lib/internals.md): Internal implementation documentation for GenerationTime.jl.
+- [LoweredDistributions](extensions/lowered-distributions.md): `GenerationTimeLoweredDistributionsExt` is loaded automatically when LoweredDistributions is available alongside GenerationTime.
+- [ReproductionNumber](extensions/reproduction-number.md): `GenerationTimeReproductionNumberExt` is loaded automatically when ReproductionNumber is available alongside GenerationTime.
+
+## Benchmarks
+
+- [AD comparison](benchmarks/ad-comparison.md): What each AD backend costs on GenerationTime.jl's shared AD scenario set.
+
+## Development
+
+- [Overview](developer/index.md): This page is for anyone working on `GenerationTime` itself.
+- [Contributing](developer/contributing.md): This page is for anyone opening an issue or pull request on `GenerationTime`.
+- [Release process](developer/release-process.md): This page is for maintainers releasing a new version of `GenerationTime`.
+
