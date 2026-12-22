@@ -2,10 +2,12 @@
 
 `GenerationTimeLoweredDistributionsExt` is loaded automatically when LoweredDistributions is available alongside GenerationTime.
 
-## Public API
+It adds the methods of [`generation_time`](@ref): from the infected stages of a lowering and their infectiousness, and from the matrices `F` and `V` of a next-generation calculation.
+Both return LoweredDistributions' `MatrixExponential`.
 
-The extension's docstrings render here.
+```@example lowered
+using GenerationTime, LoweredDistributions, Distributions
 
-```@autodocs
-Modules = [Base.get_extension(GenerationTime, :GenerationTimeLoweredDistributionsExt)]
+gt = generation_time(Coxian([0.2, 0.25], [1.0, 1.0]), [0.0, 0.5])
+mean(gt)
 ```

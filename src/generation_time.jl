@@ -10,7 +10,7 @@ g(t) = \frac{\alpha^\top e^{S t} v}{\alpha^\top (-S)^{-1} v},
 
 where ``S`` is the sub-generator of the stages and ``\alpha`` their initial distribution.
 The normalising constant ``\alpha^\top (-S)^{-1} v`` is ``R_0`` for the same model.
-This function is exactly
+This is
 
 ```julia
 MatrixExponential(initial_distribution(stages), subgenerator(stages), infectiousness)
@@ -36,10 +36,10 @@ g(t) \propto u^\top F e^{-V t} w,
 
 with ``w`` the right eigenvector, the mix of new infections across stages, and ``u`` the left eigenvector, their reproductive values.
 At `r = 0` this is the generation time of a cohort weighted by ``R_0``.
-At the epidemic's growth rate `r` it is the intrinsic generation interval, and Euler-Lotka holds exactly in the form ``R_r \int_0^\infty e^{-r t} g(t) \, dt = 1``, with ``R_r = u^\top F V^{-1} w`` the normalising constant at that `r`.
+At the epidemic's growth rate `r` it is the intrinsic generation interval, and Euler-Lotka is ``R_r \int_0^\infty e^{-r t} g(t) \, dt = 1``, with ``R_r = u^\top F V^{-1} w`` the normalising constant at that `r`.
 ``R_r`` is not ``R_0`` when new infections enter several stages, because ``u`` and ``w`` depend on `r`.
-`r` may be negative, for a declining epidemic, but must exceed minus the slowest exit rate of the stages, the smallest real part of an eigenvalue of `V`, so that ``(rI + V)^{-1}`` exists; ReproductionNumber checks this.
-This case needs ReproductionNumber loaded, which supplies the eigenvectors with exact derivatives.
+`r` may be negative but must exceed minus the slowest exit rate of the stages, the smallest real part of an eigenvalue of `V`, so that ``(rI + V)^{-1}`` exists; ReproductionNumber checks this.
+This case needs ReproductionNumber loaded, which supplies the eigenvectors and their derivatives.
 
 # Arguments
 
