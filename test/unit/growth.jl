@@ -56,3 +56,17 @@ end
         @test pdf(b, t) ≈ pdf(gt, t) * exp(-r * t) / M rtol = 1.0e-6
     end
 end
+
+@testitem "a backward GT gives too small an R, and inverting it fixes R" begin
+    using Distributions, ReproductionNumber
+    using ReproductionNumber: GrowthRate
+
+    gt = Gamma(2.5, 2.0)
+    r = 0.1
+    b = GenerationTime.backward(gt, r)
+    R = reproduction_number(GrowthRate(gt), r)
+    @test reproduction_number(GrowthRate(b), r) < R
+    @test reproduction_number(
+        GrowthRate(GenerationTime.backward(b, -r)), r
+    ) ≈ R
+end

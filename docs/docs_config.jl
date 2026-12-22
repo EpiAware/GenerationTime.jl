@@ -13,6 +13,7 @@
 # in-process; keep cheap tutorials here.
 const LIGHT_TUTORIALS = String[
     "downstream.jl", "compartmental.jl", "time-varying.jl", "realised.jl",
+    "growth.jl",
 ]
 
 # Heavy tutorials (live MCMC fits, multi-backend AD, plotting) each run once
@@ -217,6 +218,7 @@ const TUTORIALS = Pair{String, Any}[
     "Compartmental models" => "compartmental.md",
     "Time-varying generation times" => "time-varying.md",
     "Interventions and the realised GT" => "realised.md",
+    "Growth and the backward GT" => "growth.md",
 ]
 
 # How-to guides: task pages and the FAQ, under `docs/src/how-to/`.
