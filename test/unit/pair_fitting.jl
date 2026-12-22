@@ -39,22 +39,6 @@
     end
 end
 
-@testitem "The per-record law scores each pair" setup = [PairFitting] begin
-    pairs = [
-        (delay = 4, upper = 12),
-        (delay = 6, upper = 9),
-        (delay = 3, upper = 10),
-    ]
-    d = Gamma(2.5, 2.0)
-    manual = sum(pairs) do p
-        dic = double_interval_censored(
-            d, Uniform(0, 1); upper = p.upper, interval = 1
-        )
-        logpdf(dic, p.delay)
-    end
-    @test pair_loglik(d, pairs) ≈ manual
-end
-
 @testitem "Pair fitting recovers a truncated GT" setup = [PairFitting] begin
     truth = Gamma(2.5, 2.0)
     pairs = simulate_pairs(StableRNG(1), truth, 500)

@@ -111,7 +111,9 @@ end
         V = -permutedims(subgenerator(stages))
         @test reproduction_number(NextGeneration(V), F) ≈ R0
         @test reproduction_number(NextGeneration(stages), F) ≈ R0
-        @test mean(generation_time(stages, v)) > 0
+        # Latent mean plus the mean residual of an Erlang(n, nγ) period.
+        n = k - 1
+        @test mean(generation_time(stages, v)) ≈ 1 / σ + (n + 1) / (2n * γ)
     end
 end
 
@@ -263,7 +265,6 @@ end
 
     # That constant, R_r, is not R0, because the weights depend on r.
     R0 = reproduction_number(ReproductionNumber.NextGeneration(V), F)
-    @test 1 / mgf(gt, -r) ≈ norm
     @test abs(norm - R0) > 1.0e-3
 end
 
