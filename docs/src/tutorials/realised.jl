@@ -7,7 +7,7 @@
 # ## Isolation shortens the GT
 #
 # An infector transmits after a GT, and is isolated after a delay from their own infection.
-# A transmission happens only if it comes before isolation.
+# A transmission happens only if it comes before isolation, so the later ones are lost.
 
 using GenerationTime, Distributions
 using ComposedDistributions: compete, probs
@@ -16,9 +16,6 @@ using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 gt = Gamma(2.5, 2.0)
 isolation = Gamma(3.0, 1.0)
 realised = GenerationTime.realised(gt, isolation)
-(mean(gt), mean(realised))
-
-# Isolation removes the later transmissions, so the realised GT is shorter.
 
 ts = 0:0.1:20
 gt_df = vcat(
@@ -26,7 +23,7 @@ gt_df = vcat(
     DataFrame(t = ts, density = pdf.(realised, ts), gt = "With isolation")
 )
 draw(
-    data(gt_df) * mapping(:t, :density, color = :gt) *
+    data(gt_df) * mapping(:t, :density, color = :gt => "Distribution") *
         visual(Lines, linewidth = 2);
     axis = (xlabel = "Generation time (days)", ylabel = "Density"),
     legend = (position = :bottom,)

@@ -12,7 +12,7 @@
 # `upper` is the time from the start of the primary interval to the end of follow-up.
 
 using CensoredDistributions, Distributions
-using DistributionsInference, Optim, Bijectors
+using DistributionsInference
 using StableRNGs: StableRNG
 using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 
@@ -24,7 +24,11 @@ while length(pairs) < 500
     delay = floor(Int, rand(rng) + rand(rng, truth))
     delay < upper && push!(pairs, (delay = delay, upper = upper))
 end
-first(pairs, 3)
+
+draw(
+    data(DataFrame(pairs)) * mapping(:delay) * frequency();
+    axis = (xlabel = "Delay (days)", ylabel = "Pairs")
+)
 
 # ## The pair likelihood
 #
@@ -40,78 +44,28 @@ function pair_loglik(d, pairs)
     return logpdf(dic, delays)
 end
 
-pair_loglik(truth, pairs)
-
-# ## Fitting with censoring and truncation
+# ## Fitting
 #
-# `pair_loglik` is passed to DistributionsInference as `loglik`.
-# `distribution_to_logdensity` builds the log density over the template's parameters, and `logdensity_to_objective` turns it into an objective on the unconstrained scale for Optim.
-
-using ForwardDiff: ForwardDiff
-using ADTypes: AutoForwardDiff
-
-function fit_pairs(template, pairs, loglik)
-    prob = distribution_to_logdensity(template, pairs; loglik)
-    z0 = zeros(DistributionsInference.flat_dimension(template))
-    res = Optim.optimize(
-        logdensity_to_objective(prob), z0, LBFGS();
-        autodiff = AutoForwardDiff()
-    )
-    return objective_to_distribution(prob, Optim.minimizer(res))
-end
-
-template = Gamma(2.0, 2.0)
-fit = fit_pairs(template, pairs, pair_loglik)
-
-# ## Ignoring truncation
-#
-# Scoring the same pairs without the follow-up bound treats the missing long delays as if they never happen.
-
-function no_truncation(d, pairs)
-    dic = double_interval_censored(d, Uniform(0, 1); interval = 1)
-    return sum(p -> logpdf(dic, p.delay), pairs)
-end
-
-naive = fit_pairs(template, pairs, no_truncation)
-
-# The truncation-aware fit recovers the mean generation time.
-# The naive fit underestimates it.
-
-(truth = mean(truth), fit = mean(fit), naive = mean(naive))
-
-# The naive fit puts too much weight on short delays, because the long delays it never sees are missing from the data.
-
-ts = 0:0.1:20
-fit_df = vcat(
-    DataFrame(t = ts, density = pdf.(truth, ts), fit = "Truth"),
-    DataFrame(t = ts, density = pdf.(fit, ts), fit = "With truncation"),
-    DataFrame(t = ts, density = pdf.(naive, ts), fit = "Ignoring truncation")
-)
-draw(
-    data(fit_df) *
-        mapping(:t, :density, color = :fit, linestyle = :fit) *
-        visual(Lines, linewidth = 2);
-    axis = (xlabel = "Generation time (days)", ylabel = "Density"),
-    legend = (position = :bottom,)
-)
-
-# ## Sampling instead
-#
-# The same template and `loglik` go to a probabilistic programming language.
-# `distribution_to_wren` builds a Wren model, sampled with Wren's own NUTS, and `inference_to_distribution` reads the chain back onto the template.
-# `distribution_to_turing` builds the equivalent Turing model in the same way.
+# `distribution_to_wren` builds a Wren model from a template distribution, the pairs and the likelihood.
+# The template says which family to fit, and Wren's NUTS samples its parameters.
 
 using Wren
+using ForwardDiff: ForwardDiff
+using ADTypes: AutoForwardDiff
 using Random: Xoshiro
 
+template = Gamma(2.0, 2.0)
 model = distribution_to_wren(template, pairs; loglik = pair_loglik)
 chain = Wren.nuts(Xoshiro(1), model, 200; adtype = AutoForwardDiff())
+
+# `inference_to_distribution` reads the chain back as a generation time, here at the posterior mean.
+
 inference_to_distribution(template, chain, mean)
 
-# `each = true` gives one generation time per posterior draw.
-# Their densities give a 90% credible band, which covers the truth.
-# The band is the 90% interval, the solid line the posterior median and the dashed line the true GT.
+# With `each = true` it gives one generation time per posterior draw.
+# The band is their 90% interval, the solid line the posterior median and the dashed line the generation time used in the simulation.
 
+ts = 0:0.1:20
 posterior = inference_to_distribution(template, chain; each = true)
 dens = [pdf(d, t) for t in ts, d in posterior]
 band_df = DataFrame(
@@ -130,3 +84,5 @@ draw(
     );
     axis = (xlabel = "Generation time (days)", ylabel = "Density")
 )
+
+# `distribution_to_turing` builds the same model for Turing.

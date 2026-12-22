@@ -15,9 +15,6 @@ using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 gt = Gamma(2.5, 2.0)
 r = 0.1
 b = GenerationTime.backward(gt, r)
-(mean(gt), mean(b))
-
-# The backward GT puts more weight on short intervals.
 
 ts = 0:0.1:20
 growth_df = vcat(
@@ -25,34 +22,40 @@ growth_df = vcat(
     DataFrame(t = ts, density = pdf.(b, ts), gt = "Backward, r = 0.1")
 )
 draw(
-    data(growth_df) * mapping(:t, :density, color = :gt) *
+    data(growth_df) * mapping(:t, :density, color = :gt => "Distribution") *
         visual(Lines, linewidth = 2);
     axis = (xlabel = "Generation time (days)", ylabel = "Density"),
     legend = (position = :bottom,)
 )
 
-# ## Why it matters for R
-#
-# Transmission pairs traced back from recent cases give backward GTs.
-# The reproduction number from a growth rate uses the GT itself, through ``R = 1 / E[e^{-r T}]``.
-# Using a backward GT in its place gives too small an ``R``, and more so the faster the epidemic grows.
-
-rates = [0.05, 0.1, 0.2]
-R_df = DataFrame(
-    r = rates,
-    R = [reproduction_number(GrowthRate(gt), ρ) for ρ in rates],
-    R_from_backward = [
-        reproduction_number(GrowthRate(GenerationTime.backward(gt, ρ)), ρ)
-            for ρ in rates
-    ]
-)
-
 # ## Recovering the GT
 #
-# The tilt inverts, so `backward(b, -r)` turns a backward GT seen during growth at rate ``r`` back into the GT, and gives the right ``R``.
+# Transmission pairs traced back from recent cases give backward GTs.
+# `backward(b, -r)` turns one seen during growth at rate ``r`` back into the GT.
 
 recovered = GenerationTime.backward(b, -r)
-(reproduction_number(GrowthRate(recovered), r), reproduction_number(GrowthRate(gt), r))
+reproduction_number(GrowthRate(recovered), r)
+
+# ## Why it matters for R
+#
+# The reproduction number comes from a growth rate and the GT, through ``R = 1 / E[e^{-r T}]``.
+# Using a backward GT without turning it back gives too small an ``R``, and more so the faster the epidemic grows.
+
+rates = 0.0:0.01:0.2
+R(gt, r) = reproduction_number(GrowthRate(gt), r)
+R_df = vcat(
+    DataFrame(r = rates, R = R.(Ref(gt), rates), gt = "Generation time"),
+    DataFrame(
+        r = rates, R = [R(GenerationTime.backward(gt, r), r) for r in rates],
+        gt = "Backward"
+    )
+)
+draw(
+    data(R_df) * mapping(:r, :R, color = :gt => "Computed from") *
+        visual(Lines, linewidth = 2);
+    axis = (xlabel = "Growth rate r (per day)", ylabel = "R"),
+    legend = (position = :bottom,)
+)
 
 # ## The forward GT
 #
