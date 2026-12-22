@@ -1,12 +1,13 @@
 @testsnippet DownstreamGTs begin
-    using CensoredDistributions, Distributions
+    using CensoredDistributions, Distributions, LoweredDistributions
 
-    # GTs built by this package: the backward GT during growth and the GT
-    # realised under isolation.
+    # GTs built by this package: the backward GT during growth, the GT
+    # realised under isolation and the GT of a compartmental model.
     gt = Gamma(2.5, 2.0)
     gts = (
         GenerationTime.backward(gt, 0.1),
         GenerationTime.realised(gt, Gamma(3.0, 1.0)),
+        generation_time(Coxian([0.2, 0.25], [1.0, 1.0]), [0.0, 0.5]),
     )
 end
 
