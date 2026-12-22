@@ -39,7 +39,7 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     out = DIT.Scenario{:gradient, :out}[]
     category === :marginal || return out
 
-    # Serial interval log density in the log GT parameters (#5). The log
+    # Serial interval log density in the log GT parameters. The log
     # scale keeps the zeroed input some backends prepare with valid.
     θ = log.([2.5, 2.0])
     contexts = (Constant([1.6, 0.5]), Constant(3.0))
@@ -57,7 +57,7 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     )
 
     # Censored, right-truncated pair log-likelihood in the log GT
-    # parameters (#6): one per-record law from the vector of upper bounds.
+    # parameters: one per-record law from the vector of upper bounds.
     contexts = (Constant([4.0, 6.0, 3.0]), Constant([12.0, 9.0, 10.0]))
     g = function (θ, delays, uppers)
         dic = double_interval_censored(
@@ -74,7 +74,7 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
         )
     )
 
-    # Daily GT masses for a renewal kernel in the log GT parameters (#9).
+    # Daily GT masses for a renewal kernel in the log GT parameters.
     lags = 15
     h = (θ, n) -> sum(delay_masses(Gamma(exp(θ[1]), exp(θ[2])), n))
     push!(
@@ -87,7 +87,7 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     )
 
     # Compartmental GT log density in the log stage rates and the log
-    # infectiousness of the infectious stage (#10), for an SEIR model.
+    # infectiousness of the infectious stage, for an SEIR model.
     ϕ = log.([0.2, 0.25, 0.5])
     k = function (ϕ, t)
         r = exp.(ϕ[1:2])
@@ -122,7 +122,7 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     )
 
     # Two groups that both receive new infections, at a positive growth
-    # rate, in the log transmission rates and log recovery rate (#25).
+    # rate, in the log transmission rates and log recovery rate.
     ϕ2 = log.([0.4, 0.1, 0.2, 0.3, 0.25])
     multi = function (ϕ, t)
         x = exp.(ϕ)
@@ -141,7 +141,7 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     )
 
     # Backward GT during growth, in the log Gamma parameters and the
-    # growth rate (#8).
+    # growth rate.
     η = [log(2.5), log(2.0), 0.15]
     bwd = function (η, t)
         return logpdf(backward(Gamma(exp(η[1]), exp(η[2])), η[3]), t)
@@ -155,7 +155,7 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
         )
     )
 
-    # Realised GT under one blocker, in the log Gamma parameters (#7).
+    # Realised GT under one blocker, in the log Gamma parameters.
     ζ = [log(2.5), log(2.0)]
     rlsd = function (ζ, t)
         gt = Gamma(exp(ζ[1]), exp(ζ[2]))

@@ -39,7 +39,6 @@ At `r = 0` this is the generation time of a cohort weighted by ``R_0``.
 At the epidemic's growth rate `r` it is the intrinsic generation interval, and Euler-Lotka holds exactly in the form ``R_r \int_0^\infty e^{-r t} g(t) \, dt = 1``, with ``R_r = u^\top F V^{-1} w`` the normalising constant at that `r`.
 ``R_r`` is not ``R_0`` when new infections enter several stages, because ``u`` and ``w`` depend on `r`.
 `r` may be negative, for a declining epidemic, but must exceed minus the slowest exit rate of the stages, the smallest real part of an eigenvalue of `V`, so that ``(rI + V)^{-1}`` exists; ReproductionNumber checks this.
-With one entry stage `r` does not change the generation time and only has to be finite.
 This case needs ReproductionNumber loaded, which supplies the eigenvectors with exact derivatives.
 
 # Arguments

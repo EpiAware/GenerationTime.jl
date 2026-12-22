@@ -33,7 +33,6 @@ draw(
 # ## A renewal recurrence
 #
 # `Recurrence` takes the GT directly.
-# A renewal kernel starts at lag 1, so it uses the masses from lag 1 on.
 
 renewal = Recurrence(gt; lags = 15)
 
