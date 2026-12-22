@@ -28,14 +28,22 @@ function GenerationTime.generation_time(
     rows = [i for i in axes(F, 1) if any(!iszero, view(F, i, :))]
     isempty(rows) && throw(ArgumentError("F has no non-zero row"))
     S = -permutedims(V)
-    if length(rows) == 1
-        # One entry stage: the GT does not depend on r.
-        e = only(rows)
-        α = [i == e ? 1.0 : 0.0 for i in axes(F, 1)]
-        return MatrixExponential(α, S, F[e, :])
+    weights = GenerationTime._entry_weights(F, V, r)
+    if !isnothing(weights)
+        w, v = weights
+        return MatrixExponential(w, S, v)
     end
-    w, v = GenerationTime._entry_weights(F, V, r)
-    return MatrixExponential(w, S, v)
+    length(rows) == 1 || throw(
+        ArgumentError(
+            "generation_time(F, V) with several entry stages needs " *
+                "ReproductionNumber; run `using ReproductionNumber`"
+        )
+    )
+    # One entry stage, without ReproductionNumber: the zero rows of F are
+    # taken as fixed, so a gradient does not flow into them.
+    e = only(rows)
+    α = [i == e ? 1.0 : 0.0 for i in axes(F, 1)]
+    return MatrixExponential(α, S, F[e, :])
 end
 
 end
