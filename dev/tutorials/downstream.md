@@ -1,6 +1,6 @@
 # Using a generation time downstream
 
-A generation time (GT) from this package is a plain distribution. It passes straight into renewal kernels in ComposableRecurrences and into compartmental chains in LoweredDistributions, with no conversion step.
+A generation time (GT) from this package is a Distributions.jl distribution. ComposableRecurrences takes it as a renewal kernel and LoweredDistributions turns it into compartments, with no conversion step.
 
 ## Daily masses for a renewal kernel
 
@@ -18,7 +18,7 @@ sum(w)
 ```
 
 ```ansi
-0.9871870134187573
+0.9871870134187568
 ```
 
 The masses track the continuous density, smoothed by the day-level censoring of both event times.
@@ -34,7 +34,7 @@ draw(
 )
 ```
 
-![](zuxokvl.png){width=600px height=450px}
+![](eshlhgx.png){width=600px height=450px}
 
 ## A renewal recurrence
 
@@ -78,7 +78,7 @@ draw(
 )
 ```
 
-![](gkharzu.png){width=600px height=450px}
+![](cucmlii.png){width=600px height=450px}
 
 ## A compartmental chain
 

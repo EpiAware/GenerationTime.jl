@@ -6,7 +6,85 @@ modelling, built from Distributions.jl objects.
 # Examples
 
 ```julia
-using GenerationTime
+using GenerationTime, Distributions
+si = serial_interval(Gamma(2.5, 2.0), LogNormal(1.6, 0.5))
+```
+
+## `backward`
+
+Build the backward generation time during exponential growth at rate `r`.
+
+Looking back from an infectee, recent infectors are over-represented when
+incidence grows, because there were more infections recently.
+The backward generation time has density proportional to
+``g(t) e^{-r t}``, where ``g`` is the density of `gt`.
+This function is exactly
+
+```julia
+tilt(gt, -r)
+```
+
+from ModifiedDistributions, which stays in the family of a `Gamma`,
+`Exponential` or `Normal` generation time.
+A negative `r`, for a declining epidemic, needs the moment generating function
+of `gt` to be finite at `-r`, and otherwise throws a `DomainError`.
+
+# Arguments
+
+- `gt`: the generation time, a non-negative continuous distribution.
+- `r`: the epidemic growth rate.
+
+# Examples
+
+```jldoctest
+julia> using Distributions
+
+julia> gt = Gamma(2.5, 2.0);
+
+julia> b = GenerationTime.backward(gt, 0.15);
+
+julia> (shape(b), round(scale(b); digits = 4))
+(2.5, 1.5385)
+
+julia> mean(GenerationTime.backward(gt, -0.1)) > mean(gt)
+true
+```
+
+## `forward`
+
+Build the forward generation time during exponential growth at rate `r`.
+
+Looking forward from an infector, the infectees in a growing epidemic are
+counted against a growing population, so later infections carry more weight.
+The forward generation time has density proportional to ``g(t) e^{r t}``,
+where ``g`` is the density of `gt`.
+This function is exactly
+
+```julia
+tilt(gt, r)
+```
+
+from ModifiedDistributions.
+A positive `r` needs the moment generating function of `gt` to be finite at
+`r`, and otherwise throws a `DomainError`.
+
+# Arguments
+
+- `gt`: the generation time, a non-negative continuous distribution.
+- `r`: the epidemic growth rate.
+
+# Examples
+
+```jldoctest
+julia> using Distributions
+
+julia> gt = Gamma(2.5, 2.0);
+
+julia> round(mean(GenerationTime.forward(gt, -0.1)); digits = 4)
+4.1667
+
+julia> mean(GenerationTime.forward(gt, 0.1)) > mean(gt)
+true
 ```
 
 ## `generation_time`
@@ -94,6 +172,45 @@ julia> round(mean(generation_time(F, V)); digits = 2)
 3.75
 ```
 
+## `realised`
+
+Build the realised generation time when interventions can block transmission.
+
+Each blocker is a delay from the infector's infection, such as the time to
+isolation, and the earliest blocker stops onward transmission.
+The realised generation time is the law of the transmission time given that it
+happens before every blocker, with density proportional to
+``g(t) \prod_k S_k(t)``, where ``g`` is the density of `gt` and ``S_k`` the
+survival function of blocker ``k``.
+This function is exactly
+
+```julia
+outcome_time(compete(:transmit => gt, :block1 => b1, ...), :transmit)
+```
+
+from ComposedDistributions.
+The share of transmission that is retained is
+`probs(compete(:transmit => gt, :block1 => b1, ...)).transmit`, which a
+reproduction number model can use to thin the offspring distribution, as in
+the `controlled` unit of ReproductionNumber.
+
+# Arguments
+
+- `gt`: the generation time, a non-negative continuous distribution.
+- `blockers`: one or more delays from infection to a blocking event, on the
+  same time origin as `gt`.
+
+# Examples
+
+```jldoctest
+julia> using Distributions
+
+julia> gt = Gamma(2.5, 2.0); isolation = Gamma(3.0, 1.0);
+
+julia> mean(GenerationTime.realised(gt, isolation)) < mean(gt)
+true
+```
+
 ## `serial_interval`
 
 Build the serial interval from a generation time and an incubation period.
@@ -114,9 +231,15 @@ negative.
 # Arguments
 
 - `gt`: the generation time, any `UnivariateDistribution`, including
-  censored, convolved or composed laws.
+  censored, convolved or composed laws, or a duck-typed distribution that
+  implements the Distributions.jl univariate interface.
 - `incubation`: the incubation period, used for both the infector and the
-  infectee.
+  infectee, with the same options as `gt`.
+
+A duck-typed `gt` must be continuous, and under AD a duck-typed law also
+needs `EpiAwareADTools.primal_distribution`.
+ConvolvedDistributions refuses a value that is not a law, such as a number or
+an array, with an `ArgumentError`.
 
 # Examples
 

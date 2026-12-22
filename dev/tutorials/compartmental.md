@@ -54,7 +54,7 @@ draw(
 )
 ```
 
-![](lrzubsy.png){width=600px height=450px}
+![](japdbvt.png){width=600px height=450px}
 
 ## Growth rate and R
 
@@ -77,7 +77,7 @@ draw(
 )
 ```
 
-![](hqjwgzi.png){width=600px height=450px}
+![](lmszkcm.png){width=600px height=450px}
 
 ## From a GT to compartments
 
@@ -121,11 +121,11 @@ draw(
 )
 ```
 
-![](izkcloz.png){width=600px height=450px}
+![](bbqvetu.png){width=600px height=450px}
 
 ## From next-generation matrices
 
-Models are often written as the matrices of a next-generation calculation, as for `reproduction_number(NextGeneration(V), F)` in ReproductionNumber. `F` holds the rates of new infections into the infected stages and `V` the transitions between and out of them. `generation_time(F, V)` gives the same GT from those matrices when new infections all enter one stage. Here the latent stage also has an exit at rate μ that never becomes infectious.
+Models are often written as the matrices of a next-generation calculation, as for `reproduction_number(NextGeneration(V), F)` in ReproductionNumber. The matrix `F` holds the rates of new infections into the infected stages, and `V` holds the transitions between and out of them. From those matrices, `generation_time(F, V)` gives the same GT when new infections all enter one stage. Here the latent stage also has an exit at rate μ that never becomes infectious.
 
 ```julia
 μ = 0.1
@@ -154,7 +154,9 @@ The early exit removes people before they become infectious and shortens the lat
 ```julia
 exit_df = vcat(
     DataFrame(t = ts, density = pdf.(gt, ts), model = "No early exit"),
-    DataFrame(t = ts, density = pdf.(gt_exit, ts), model = "Early exit at rate μ")
+    DataFrame(
+        t = ts, density = pdf.(gt_exit, ts), model = "Early exit at rate μ"
+    )
 )
 draw(
     data(exit_df) *
@@ -165,7 +167,7 @@ draw(
 )
 ```
 
-![](oddtoyl.png){width=600px height=450px}
+![](rscejzq.png){width=600px height=450px}
 
 ## From a Catalyst model
 
@@ -219,7 +221,7 @@ R0 = reproduction_number(ReproductionNumber.NextGeneration(V2), F2)
 2.3660254037844384
 ```
 
-At `r = 0` the groups are weighted as in a cohort at $R_0$. At the epidemic's growth rate they are weighted as new infections are actually distributed while the epidemic grows, which gives the intrinsic generation interval.
+At `r = 0` the groups are weighted as in a cohort at $R_0$. At the epidemic's growth rate they are weighted as new infections are distributed during growth, which gives the intrinsic generation interval.
 
 ```julia
 r_growth = maximum(real, eigvals(F2 - V2))
@@ -250,7 +252,9 @@ Growth shifts new infections towards the group that transmits sooner, so the int
 ```julia
 entry_df = vcat(
     DataFrame(t = ts, density = pdf.(gt_R0, ts), weighting = "At r = 0"),
-    DataFrame(t = ts, density = pdf.(gt_r, ts), weighting = "At the growth rate")
+    DataFrame(
+        t = ts, density = pdf.(gt_r, ts), weighting = "At the growth rate"
+    )
 )
 draw(
     data(entry_df) *
@@ -261,4 +265,4 @@ draw(
 )
 ```
 
-![](wmtpqjt.png){width=600px height=450px}
+![](vkvzhbe.png){width=600px height=450px}
