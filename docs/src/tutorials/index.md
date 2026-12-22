@@ -13,19 +13,7 @@ incubation = LogNormal(1.6, 0.5)
 si = serial_interval(gt, incubation)
 ```
 
-The serial interval has the same mean as the generation time but a larger variance.
-
-```@example first
-(mean(si), mean(gt), var(si), var(gt))
-```
-
-It can be negative when the infectee shows symptoms before the infector.
-
-```@example first
-cdf(si, 0.0)
-```
-
-Plotted together, the serial interval is the generation time spread out in both directions.
+The serial interval has the same mean as the generation time, spread out in both directions.
 
 ```@example first
 using CairoMakie, AlgebraOfGraphics, DataFramesMeta
@@ -37,11 +25,17 @@ si_df = vcat(
 )
 draw(
     data(si_df) *
-        mapping(:t, :density, color = :delay) *
+        mapping(:t, :density, color = :delay => "Delay") *
         visual(Lines, linewidth = 2);
     axis = (xlabel = "Days", ylabel = "Density"),
     legend = (position = :bottom,)
 )
+```
+
+It is negative when the infectee shows symptoms before the infector, which happens with probability
+
+```@example first
+cdf(si, 0.0)
 ```
 
 ## Where to go next

@@ -12,16 +12,12 @@
 
 using GenerationTime, ComposableRecurrences, CensoredDistributions
 using LoweredDistributions, Distributions
-using LoweredDistributions: lowering_to_distribution
 using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 
 gt = Gamma(2.5, 2.0)
-w = ComposableRecurrences.delay_masses(gt, 15)
-sum(w)
+masses = ComposableRecurrences.delay_masses(gt, 15)
 
-# The masses track the continuous density, smoothed by the day-level censoring of both event times.
-
-mass_df = DataFrame(lag = 0:14, mass = w)
+mass_df = DataFrame(lag = 0:14, mass = masses)
 density_df = DataFrame(lag = 0:0.1:14, mass = pdf.(gt, 0:0.1:14))
 draw(
     data(mass_df) * mapping(:lag, :mass) * visual(BarPlot, alpha = 0.6) +
@@ -40,33 +36,23 @@ renewal = Recurrence(gt; lags = 15)
 
 R = [1.5 - 0.02t for t in 1:30]
 infections = renewal(R; history = fill(10.0, 14))
-round.(infections[[1, 10, 20, 30]]; digits = 1)
-
-# Infections peak while ``R`` is still above one.
-# Each day's infections are ``R`` times a GT-weighted sum of earlier infections, and while infections grow that sum is smaller than the previous day's infections, so growth stops before ``R`` reaches one.
-
-peak = argmax(infections)
-(peak_day = peak, R_at_peak = round(R[peak]; digits = 2))
 
 renewal_df = DataFrame(day = 1:30, infections = infections)
 draw(
     data(renewal_df) * mapping(:day, :infections) *
-        visual(Lines, linewidth = 2);
+        visual(Lines, linewidth = 2) +
+        data((day = [25],)) * mapping(:day) *
+        visual(VLines, linestyle = :dash, color = :grey);
     axis = (xlabel = "Day", ylabel = "Infections")
 )
 
+# The dashed line marks the day ``R`` reaches one.
+
 # ## A compartmental chain
 #
-# `lower` turns the GT into a chain of compartments with the same mean.
+# `lower` turns the GT into a chain of compartments with the same mean, for use in a differential equation model.
 
 chain = lower(gt)
-(chain, mean(lowering_to_distribution(chain)), mean(gt))
 
-# `lower` refuses a truncated GT, because truncation is a change of measure rather than a dwell time.
-# Lower the untruncated GT instead.
-
-try
-    lower(truncated(gt; upper = 20))
-catch err
-    sprint(showerror, err)
-end
+# See [Generation times of compartmental models](@ref compartmental) for more on stages and GTs.
+# `lower` does not take a truncated GT, so pass it the GT without truncation.
