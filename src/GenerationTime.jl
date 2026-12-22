@@ -24,7 +24,7 @@ using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
 include("docstrings.jl")
 
 export serial_interval, generation_time
-public backward, forward, realised
+public backward, realised
 
 include("serial_interval.jl")
 include("generation_time.jl")
