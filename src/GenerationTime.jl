@@ -16,6 +16,8 @@ module GenerationTime
 using ComposedDistributions: compete, outcome_time
 using ConvolvedDistributions: convolved, difference
 using ModifiedDistributions: tilt
+using Distributions: Gamma, LogNormal, cdf, loglikelihood, mean, std
+using PrecompileTools: @compile_workload, @setup_workload
 using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
     TYPEDEF, TYPEDFIELDS, TYPEDSIGNATURES
 
@@ -30,6 +32,7 @@ include("serial_interval.jl")
 include("generation_time.jl")
 include("growth.jl")
 include("realised.jl")
+include("precompile.jl")
 
 # Point a `generation_time` MethodError at the extension that defines it.
 function __init__()
