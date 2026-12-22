@@ -140,6 +140,24 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
         )
     )
 
+    # Compartmental GT from next-generation matrices with a second entry
+    # rate at exactly zero: the gradient in that rate must still flow.
+    p0 = [0.0]
+    zero_entry = function (p, t)
+        F = [0.0 0.5; p[1] 0.0]
+        V = [0.4 0.0; -0.1 0.2]
+        return logpdf(generation_time(F, V), t)
+    end
+    push!(
+        out,
+        DIT.Scenario{:gradient, :out}(
+            zero_entry, p0, Constant(3.0);
+            name = "generation_time(F, V) zero entry logpdf",
+            res1 = with_reference ?
+                _reference(zero_entry, p0, (Constant(3.0),)) : nothing
+        )
+    )
+
     # Backward GT during growth, in the log Gamma parameters and the
     # growth rate.
     η = [log(2.5), log(2.0), 0.15]

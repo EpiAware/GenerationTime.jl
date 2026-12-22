@@ -27,6 +27,8 @@ The same law from the matrices of a next-generation calculation, as for `reprodu
 
 When new infections all enter one stage `e`, the single non-zero row of `F`, ``\alpha`` is the indicator of stage `e` and ``v`` is `F[e, :]`.
 This covers every model where infection starts in one compartment, whatever the stage topology, and the result does not depend on `r`.
+Without ReproductionNumber this is computed directly, with the zero rows of `F` held fixed, so a gradient does not flow into an entry of `F` that is zero.
+With ReproductionNumber loaded every `F` goes through the eigenvectors below, which carry that gradient and ask the same of `r` as for several entry stages.
 
 When new infections enter several stages, the entry mix and the stage weights come from the dominant eigenvectors of ``K = F (rI + V)^{-1}``,
 
@@ -96,13 +98,7 @@ function _generation_time_hint(io, exc, argtypes, kwargs)
     return nothing
 end
 
-# The entry mix and stage infectiousness for several entry stages, defined by
-# the ReproductionNumber extension.
-function _entry_weights(F, V, r)
-    throw(
-        ArgumentError(
-            "generation_time(F, V) with several entry stages needs " *
-                "ReproductionNumber; run `using ReproductionNumber`"
-        )
-    )
-end
+# The entry mix and stage infectiousness from the dominant eigenvectors of
+# the next-generation matrix. The ReproductionNumber extension defines them;
+# without it there are none.
+_entry_weights(F, V, r) = nothing

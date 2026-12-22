@@ -321,9 +321,27 @@ end
     end
     @test mean(generation_time(F, V; r = -0.1)) > 0
 
-    # One entry stage: r does not change the GT and only has to be finite.
+    # One entry stage: r does not change the GT, and with ReproductionNumber
+    # loaded it has the same lower bound, here minus 0.2.
     F1 = [0.0 0.5; 0.0 0.0]
     V1 = [0.2 0.0; -0.2 0.25]
-    @test mean(generation_time(F1, V1; r = -0.3)) ≈ 9.0
+    @test mean(generation_time(F1, V1; r = -0.1)) ≈ 9.0
+    @test mean(generation_time(F1, V1; r = 0.3)) ≈ 9.0
+    @test_throws ArgumentError generation_time(F1, V1; r = -0.3)
     @test_throws ArgumentError generation_time(F1, V1; r = Inf)
+end
+
+@testitem "generation_time(F, V) differentiates through a zero entry of F" begin
+    using Distributions, LoweredDistributions, ReproductionNumber
+    using ForwardDiff: ForwardDiff
+
+    # A second entry rate p at exactly zero: new infections enter one stage,
+    # but the gradient in p is that of the two-entry GT. The AD suite checks
+    # the other backends against ForwardDiff.
+    V = [0.4 0.0; -0.1 0.2]
+    f(p) = logpdf(generation_time([0.0 0.5; p[1] 0.0], V), 3.0)
+    h = 1.0e-7
+    fd = (f([h]) - f([0.0])) / h
+    @test ForwardDiff.gradient(f, [0.0])[1] ≈ fd rtol = 1.0e-4
+    @test abs(fd) > 1
 end
