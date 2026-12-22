@@ -60,7 +60,7 @@ draw(
 )
 ```
 
-![](ynnhznp.png){width=600px height=450px}
+![](gszxwhm.png){width=600px height=450px}
 
 ## Where to go next
 - Full interface: [Public API](/lib/public#public-api).
