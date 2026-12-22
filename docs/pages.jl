@@ -36,6 +36,7 @@ pages = [
         "Compartmental models" => "tutorials/compartmental.md",
         "Time-varying generation times" => "tutorials/time-varying.md",
         "Interventions and the realised GT" => "tutorials/realised.md",
+        "Growth and the backward GT" => "tutorials/growth.md",
     ],
     "Reference" => [
         "Public API" => "lib/public.md",
