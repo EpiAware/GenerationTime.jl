@@ -1,33 +1,13 @@
 @testsnippet DownstreamGTs begin
-    using ADTypes: AutoForwardDiff
-    using Bijectors, CensoredDistributions, ConvolvedDistributions
-    using Distributions, DistributionsInference, Optim
-    using ForwardDiff: ForwardDiff
+    using CensoredDistributions, Distributions
 
-    # GT expressions a user can build: a plain family, a sum of
-    # stages and a GT fitted from censored, truncated pairs.
-    pairs = [
-        (delay = 4, upper = 12),
-        (delay = 6, upper = 9),
-        (delay = 3, upper = 10),
-        (delay = 5, upper = 14),
-    ]
-    function pair_loglik(d, pairs)
-        dic = double_interval_censored(
-            d, Uniform(0, 1); upper = [p.upper for p in pairs], interval = 1
-        )
-        return logpdf(dic, [p.delay for p in pairs])
-    end
-    prob = distribution_to_logdensity(
-        Gamma(2.0, 2.0), pairs; loglik = pair_loglik
+    # GTs built by this package: the backward GT during growth and the GT
+    # realised under isolation.
+    gt = Gamma(2.5, 2.0)
+    gts = (
+        GenerationTime.backward(gt, 0.1),
+        GenerationTime.realised(gt, Gamma(3.0, 1.0)),
     )
-    res = Optim.optimize(
-        logdensity_to_objective(prob), zeros(2), Optim.LBFGS();
-        autodiff = AutoForwardDiff()
-    )
-    fitted = objective_to_distribution(prob, Optim.minimizer(res))
-    stages = convolved(Gamma(1.5, 1.0), Exponential(2.0))
-    gts = (Gamma(2.5, 2.0), stages, fitted)
 end
 
 @testitem "delay_masses covers lags 0 to L - 1" setup = [DownstreamGTs] begin
@@ -62,10 +42,12 @@ end
     using Distributions, LoweredDistributions
     using LoweredDistributions: lowering_to_distribution
 
-    chain = lower(Gamma(3.0, 1.5))
+    # The backward GT of a Gamma GT is a Gamma, which lowers to stages.
+    b = GenerationTime.backward(Gamma(3.0, 1.5), 0.1)
+    chain = lower(b)
     @test chain isa ErlangChain
     @test only(chain.stages).stages == 3
-    @test mean(lowering_to_distribution(chain)) ≈ mean(Gamma(3.0, 1.5))
+    @test mean(lowering_to_distribution(chain)) ≈ mean(b)
 
     # Truncation is a change of measure, not a dwell time, so it is refused.
     gt = Gamma(2.5, 2.0)
