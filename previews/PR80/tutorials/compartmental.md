@@ -45,7 +45,7 @@ draw(
 )
 ```
 
-![](egrqcri.png){width=600px height=450px}
+![](buovaus.png){width=600px height=450px}
 
 ## Growth rate and R
 
@@ -68,7 +68,7 @@ draw(
 )
 ```
 
-![](wgoxlms.png){width=600px height=450px}
+![](mdnhezp.png){width=600px height=450px}
 
 ## From a GT to compartments
 
@@ -101,7 +101,7 @@ draw(
 )
 ```
 
-![](mormhvd.png){width=600px height=450px}
+![](uliokbe.png){width=600px height=450px}
 
 ## From next-generation matrices
 
@@ -140,7 +140,7 @@ draw(
 )
 ```
 
-![](qugmzkc.png){width=600px height=450px}
+![](grbthil.png){width=600px height=450px}
 
 ## From a Catalyst model
 
@@ -227,4 +227,4 @@ draw(
 )
 ```
 
-![](ozleioo.png){width=600px height=450px}
+![](jjstrms.png){width=600px height=450px}

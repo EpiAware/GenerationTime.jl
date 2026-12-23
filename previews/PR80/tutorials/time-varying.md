@@ -45,7 +45,7 @@ draw(
 )
 ```
 
-![](rgrpymk.png){width=600px height=450px}
+![](kciggti.png){width=600px height=450px}
 
 ## A change in calendar time
 
@@ -101,6 +101,6 @@ draw(
 )
 ```
 
-![](ojwpsqv.png){width=600px height=450px}
+![](ifmawkm.png){width=600px height=450px}
 
 The later someone is infected, the sooner they meet the change, so their GT is shorter. Each density bends at the time since infection when the change reaches that cohort.

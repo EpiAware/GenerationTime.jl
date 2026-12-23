@@ -31,10 +31,8 @@ from ModifiedDistributions, which stays in the family of a `Gamma`,
 `Exponential` or `Normal` generation time.
 A negative `r`, for a declining epidemic, needs the moment generating function
 of `gt` to be finite at `-r`, and otherwise throws a `DomainError`.
-A generation time with a tail heavier than exponential, such as a `LogNormal`,
-has no backward generation time when `r < 0`, because very long intervals
-would dominate.
-Truncate it first, for example `truncated(gt; upper = 60)`.
+For a tail heavier than exponential, such as a `LogNormal`, truncate it first,
+for example `truncated(gt; upper = 60)`.
 
 The tilt inverts: for a backward generation time `b` observed during growth at
 rate `r`, `backward(b, -r)` recovers the generation time.
@@ -121,6 +119,11 @@ This case needs ReproductionNumber loaded, which supplies the eigenvectors and t
 # Keyword Arguments
 
 - `r`: the growth rate that weights the entry stages, zero by default; it must be finite, and it changes the result only when new infections enter several stages.
+
+# Throws
+
+- `DimensionMismatch` when `F` and `V` are not square and the same size.
+- `ArgumentError` when `r` is not finite, an entry of `F` is negative or `NaN`, or `F` has no non-zero row.
 
 # Examples
 

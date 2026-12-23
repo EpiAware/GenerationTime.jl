@@ -38,7 +38,7 @@ draw(
 )
 ```
 
-![](tkdauhr.png){width=600px height=450px}
+![](lujitrw.png){width=600px height=450px}
 
 It is negative when the infectee shows symptoms before the infector, which happens with probability
 
