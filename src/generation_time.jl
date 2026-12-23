@@ -55,6 +55,11 @@ This case needs ReproductionNumber loaded, which supplies the eigenvectors and t
 
 - `r`: the growth rate that weights the entry stages, zero by default; it must be finite, and it changes the result only when new infections enter several stages.
 
+# Throws
+
+- `DimensionMismatch` when `F` and `V` are not square and the same size.
+- `ArgumentError` when `r` is not finite, an entry of `F` is negative or `NaN`, or `F` has no non-zero row.
+
 # Examples
 
 An SEIR model with a mean latent period of 5 days and a mean infectious period of 4 days has a mean generation time of 9 days.

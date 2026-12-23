@@ -24,7 +24,8 @@ end
 
     # Reference values from numerical integration over the GT and the two
     # incubation periods, for heavy tails and for a density with a pole at
-    # zero.
+    # zero. The serial interval comes from ConvolvedDistributions, so a
+    # failure here points there: these cases came in with its heavy-tail fix.
     gt = Gamma(2.5, 2.0)
     cases = (
         (Gamma(0.5, 2.0), -3.0, 0.0081650341),

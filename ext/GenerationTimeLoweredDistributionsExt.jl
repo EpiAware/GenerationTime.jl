@@ -14,8 +14,8 @@ function GenerationTime.generation_time(
         initial_distribution(stages), subgenerator(stages), infectiousness
     )
 end
-# Rates that change with time since infection: the chain itself, not its
-# sub-generator, which holds the rates before the multipliers.
+
+# The rates change with time since infection, so pass the chain itself.
 function GenerationTime.generation_time(
         stages::PiecewiseCTMC, infectiousness::AbstractVector{<:Real}
     )
@@ -34,11 +34,11 @@ function GenerationTime.generation_time(
         )
     )
     isfinite(r) || throw(ArgumentError("r must be finite; got r = $r"))
-    k = findfirst(<(0), F)
+    k = findfirst(x -> x < 0 || isnan(x), F)
     isnothing(k) || throw(
         ArgumentError(
             "F holds rates of new infections, so no entry can be " *
-                "negative; got F[$(k[1]), $(k[2])] = $(F[k])"
+                "negative or NaN; got F[$(k[1]), $(k[2])] = $(F[k])"
         )
     )
     rows = [i for i in axes(F, 1) if any(!iszero, view(F, i, :))]
