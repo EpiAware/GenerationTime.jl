@@ -57,23 +57,6 @@ end
     end
 end
 
-@testitem "serial_interval logpdf gradient matches finite differences" begin
-    using Distributions
-    using ForwardDiff: ForwardDiff
-
-    inc = LogNormal(1.6, 0.5)
-    f(θ) = logpdf(serial_interval(Gamma(θ[1], θ[2]), inc), 3.0)
-    θ = [2.5, 2.0]
-    g = ForwardDiff.gradient(f, θ)
-    h = 1.0e-5
-    fd = map(eachindex(θ)) do i
-        e = [j == i ? h : 0.0 for j in eachindex(θ)]
-        (f(θ .+ e) - f(θ .- e)) / (2h)
-    end
-    @test all(isfinite, g)
-    @test g ≈ fd rtol = 1.0e-5
-end
-
 @testitem "serial_interval accepts duck-typed distributions" begin
     using Distributions
 

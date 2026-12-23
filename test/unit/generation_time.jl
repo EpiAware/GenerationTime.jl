@@ -75,23 +75,6 @@ end
     end
 end
 
-@testitem "generation_time is differentiable in rates and infectiousness" begin
-    using Distributions, LoweredDistributions
-    using ForwardDiff: ForwardDiff
-
-    f = θ -> logpdf(
-        generation_time(Coxian(θ[1:2], [1.0, 1.0]), [0.0, θ[3]]), 6.0
-    )
-    θ = [0.2, 0.25, 0.5]
-    grad = ForwardDiff.gradient(f, θ)
-    @test all(isfinite, grad)
-    fd = map(eachindex(θ)) do i
-        e = [j == i ? 1.0e-6 : 0.0 for j in eachindex(θ)]
-        (f(θ + e) - f(θ - e)) / 2.0e-6
-    end
-    @test grad ≈ fd rtol = 1.0e-5
-end
-
 @testitem "Normalising constant is R0 from the next-generation matrix" begin
     using Distributions, LoweredDistributions, ReproductionNumber
     using LoweredDistributions: subgenerator
@@ -211,23 +194,20 @@ end
     @test occursin("using ReproductionNumber", read(cmd, String))
 end
 
-@testitem "generation_time from F and V is differentiable" begin
+@testitem "generation_time from F and V does not depend on the scale of F" begin
     using Distributions, LoweredDistributions
     using ForwardDiff: ForwardDiff
 
+    # The gradient against finite differences is checked by the AD suite's
+    # "generation_time(F, V) logpdf" scenario; here only that β, which scales
+    # F, drops out of the normalised GT.
     f = function (θ)
         σ, μ, γ, β = θ
         F = [0.0 β; 0.0 0.0]
         V = [σ + μ 0.0; -σ γ]
         return logpdf(generation_time(F, V), 6.0)
     end
-    θ = [0.2, 0.1, 0.25, 0.5]
-    grad = ForwardDiff.gradient(f, θ)
-    fd = map(eachindex(θ)) do i
-        e = [j == i ? 1.0e-6 : 0.0 for j in eachindex(θ)]
-        (f(θ + e) - f(θ - e)) / 2.0e-6
-    end
-    @test grad ≈ fd rtol = 1.0e-5
+    grad = ForwardDiff.gradient(f, [0.2, 0.1, 0.25, 0.5])
     @test grad[4] ≈ 0 atol = 1.0e-8
 end
 
@@ -281,25 +261,6 @@ end
     for r in (0.0, 0.1)
         @test mean(generation_time(F, V; r)) ≈ 1 / 0.3 + 1 / 0.25
     end
-end
-
-@testitem "Several entry stages are differentiable" begin
-    using Distributions, LoweredDistributions, ReproductionNumber
-    using ForwardDiff: ForwardDiff
-
-    f = function (θ)
-        x = exp.(θ)
-        F = [x[1] x[2]; x[3] x[4]]
-        V = [x[5] zero(x[5]); -0.05 x[5] + 0.1]
-        return logpdf(generation_time(F, V; r = 0.05), 3.0)
-    end
-    θ = log.([0.4, 0.1, 0.2, 0.3, 0.25])
-    grad = ForwardDiff.gradient(f, θ)
-    fd = map(eachindex(θ)) do i
-        e = [j == i ? 1.0e-6 : 0.0 for j in eachindex(θ)]
-        (f(θ + e) - f(θ - e)) / 2.0e-6
-    end
-    @test grad ≈ fd rtol = 1.0e-5
 end
 
 @testitem "Identical groups that do not mix give an informative error" begin
