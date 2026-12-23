@@ -11,7 +11,7 @@
 # Only the infectious stage transmits, at rate β.
 
 using GenerationTime, LoweredDistributions, Distributions
-using LoweredDistributions: ctmc
+using LoweredDistributions: ctmc, initial_distribution
 using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 
 σ, γ, β = 0.2, 0.25, 0.5
