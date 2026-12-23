@@ -19,6 +19,34 @@
     end
 end
 
+@testitem "serial_interval is right for awkward incubation periods" begin
+    using Distributions
+
+    # Reference values from numerical integration over the GT and the two
+    # incubation periods, for heavy tails and for a density with a pole at
+    # zero.
+    gt = Gamma(2.5, 2.0)
+    cases = (
+        (Gamma(0.5, 2.0), -3.0, 0.0081650341),
+        (Gamma(0.5, 2.0), 3.0, 0.3146568107),
+        (Gamma(0.5, 2.0), 6.0, 0.6622542027),
+        (Gamma(0.5, 6.0), 3.0, 0.3608589363),
+        (Gamma(0.5, 6.0), 6.0, 0.6056723912),
+        (LogNormal(1.0, 7.0), -3.0, 0.3395551567),
+        (LogNormal(1.0, 7.0), 3.0, 0.4422368104),
+        (LogNormal(1.0, 7.0), 50.0, 0.7191943068),
+        (LogNormal(1.0, 4.0), 3.0, 0.4339271533),
+        (LogNormal(1.0, 4.0), 50.0, 0.7962300978),
+    )
+    for (inc, x, p) in cases
+        @test cdf(serial_interval(gt, inc), x) ≈ p rtol = 1.0e-6
+    end
+
+    # The far right tail, from direct integration.
+    si = serial_interval(gt, LogNormal(1.6, 0.5))
+    @test logpdf(si, 100.0) ≈ -22.7935 atol = 1.0e-3
+end
+
 @testitem "serial_interval with no incubation is the GT" begin
     using Distributions
 
