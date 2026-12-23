@@ -11,7 +11,7 @@
 # Only the infectious stage transmits, at rate β.
 
 using GenerationTime, LoweredDistributions, Distributions
-using LoweredDistributions: ctmc, initial_distribution
+using LoweredDistributions: ctmc
 using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 
 σ, γ, β = 0.2, 0.25, 0.5
@@ -22,14 +22,12 @@ mean(gt)
 
 # Suppose that from 4 days after infection every stage runs three times faster.
 # `PiecewiseCTMC` scales the whole chain by a multiplier that changes at given
-# times since infection, and `MatrixExponential` turns it into a GT.
+# times since infection, and `generation_time` turns it into a GT.
 # The multiplier speeds every stage at once; a change to one transition alone
 # needs a different chain.
 
 faster = PiecewiseCTMC(chain, [4.0], [1.0, 3.0])
-gt_faster = MatrixExponential(
-    initial_distribution(faster), faster, infectiousness
-)
+gt_faster = generation_time(faster, infectiousness)
 
 ts = 0:0.1:20
 faster_df = vcat(

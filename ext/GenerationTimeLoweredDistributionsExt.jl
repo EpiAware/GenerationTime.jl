@@ -5,13 +5,22 @@ module GenerationTimeLoweredDistributionsExt
 
 using GenerationTime: GenerationTime
 using LoweredDistributions: AbstractLowering, MatrixExponential,
-    initial_distribution, subgenerator
+    PiecewiseCTMC, initial_distribution, subgenerator
 
 function GenerationTime.generation_time(
         stages::AbstractLowering, infectiousness::AbstractVector{<:Real}
     )
     return MatrixExponential(
         initial_distribution(stages), subgenerator(stages), infectiousness
+    )
+end
+# Rates that change with time since infection: the chain itself, not its
+# sub-generator, which holds the rates before the multipliers.
+function GenerationTime.generation_time(
+        stages::PiecewiseCTMC, infectiousness::AbstractVector{<:Real}
+    )
+    return MatrixExponential(
+        initial_distribution(stages), stages, infectiousness
     )
 end
 

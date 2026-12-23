@@ -17,6 +17,7 @@ MatrixExponential(initial_distribution(stages), subgenerator(stages), infectious
 ```
 
 so any stage topology that LoweredDistributions represents works, including branching and early exits.
+For a `PiecewiseCTMC`, whose rates change at given times since infection, the chain itself takes the place of `subgenerator(stages)`.
 `lower(gt)` goes the other way, from a generation time to compartments.
 The methods are defined in an extension, so load LoweredDistributions to use them.
 

@@ -350,3 +350,19 @@ end
     @test abs(fd) > 1
     @test ForwardDiff.gradient(f, [0.0])[1] ≈ fd rtol = 1.0e-4
 end
+
+@testitem "generation_time follows rates that change after infection" begin
+    using LoweredDistributions, Distributions
+    using LoweredDistributions: ctmc, initial_distribution
+    chain = ctmc(:e => (:i => 0.5,), :i => (:r => 0.5,))
+    faster = PiecewiseCTMC(chain, [4.0], [1.0, 3.0])
+    v = [0.0, 1.0]
+    gt = generation_time(faster, v)
+    direct = MatrixExponential(initial_distribution(faster), faster, v)
+    @test mean(gt) ≈ mean(direct)
+    @test mean(gt) ≈ 2.68 atol = 0.01
+    @test mean(generation_time(chain, v)) ≈ 4.0
+    @test cdf(GenerationTime.backward(gt, 0.1), 3.0) > cdf(gt, 3.0)
+    si = GenerationTime.serial_interval(gt, Gamma(2.0, 1.0))
+    @test mean(si) ≈ mean(gt) rtol = 1.0e-4
+end
