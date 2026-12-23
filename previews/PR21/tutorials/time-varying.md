@@ -1,6 +1,6 @@
 # Time-varying generation times
 
-The rates of a compartmental model can change over time, for example when detection gets faster or conditions change. The generation time (GT) then depends on when someone was infected. This page builds such GTs from LoweredDistributions.
+The rates of a compartmental model can change over time, for example when detection gets faster or conditions change. The generation time (GT) then depends on when someone was infected. LoweredDistributions builds such GTs.
 
 ## A change in time since infection
 
@@ -15,11 +15,11 @@ using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 chain = ctmc(:E => (:I => σ), :I => (:done => γ))
 infectiousness = [0.0, β]
 gt = generation_time(chain, infectiousness)
-(mean = mean(gt), median = round(median(gt); digits = 2))
+mean(gt)
 ```
 
 ```ansi
-(mean = 9.0, median = 7.53)
+9.0
 ```
 
 Suppose that from 4 days after infection every stage runs three times faster. `PiecewiseCTMC` scales the whole chain by a multiplier that changes at given times since infection, and `MatrixExponential` turns it into a GT. The multiplier speeds every stage at once; a change to one transition alone needs a different chain.
@@ -29,12 +29,25 @@ faster = PiecewiseCTMC(chain, [4.0], [1.0, 3.0])
 gt_faster = MatrixExponential(
     initial_distribution(faster), faster, infectiousness
 )
-round(median(gt_faster); digits = 2)
+
+ts = 0:0.1:20
+faster_df = vcat(
+    DataFrame(t = ts, density = pdf.(gt, ts), rates = "Constant"),
+    DataFrame(
+        t = ts, density = pdf.(gt_faster, ts),
+        rates = "Three times faster from day 4"
+    )
+)
+draw(
+    data(faster_df) *
+        mapping(:t, :density, color = :rates => "Rates") *
+        visual(Lines, linewidth = 2);
+    axis = (xlabel = "Generation time (days)", ylabel = "Density"),
+    legend = (position = :bottom,)
+)
 ```
 
-```ansi
-4.2
-```
+![](sfhbvnc.png){width=600px height=450px}
 
 ## A change in calendar time
 
@@ -72,21 +85,7 @@ using ComposedDistributions: varying, instantiate, Context
 gt_by_day = varying(cohort_gt)
 days = [0, 2, 4, 6]
 cohorts = Dict(s => instantiate(gt_by_day, Context(time = s)) for s in days)
-[(day = s, median = round(median(cohorts[s]); digits = 2)) for s in days]
-```
 
-```ansi
-4-element Vector{@NamedTuple{day::Int64, median::Float64}}:
- (day = 0, median = 4.86)
- (day = 2, median = 4.2)
- (day = 4, median = 3.5)
- (day = 6, median = 2.51)
-```
-
-The later someone is infected, the sooner they meet the change, so their GT is shorter. Each density bends at the time since infection when the change reaches that cohort.
-
-```julia
-ts = 0:0.1:20
 cohort_df = reduce(
     vcat, [
         DataFrame(
@@ -104,4 +103,6 @@ draw(
 )
 ```
 
-![](frzthzl.png){width=600px height=450px}
+![](etcqcbs.png){width=600px height=450px}
+
+The later someone is infected, the sooner they meet the change, so their GT is shorter. Each density bends at the time since infection when the change reaches that cohort.
