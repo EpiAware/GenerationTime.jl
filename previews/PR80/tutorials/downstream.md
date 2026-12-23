@@ -1,0 +1,73 @@
+# Using a generation time downstream
+
+A generation time (GT) from this package is a Distributions.jl distribution. ComposableRecurrences takes it as a renewal kernel and LoweredDistributions turns it into compartments, with no conversion step.
+
+## Daily masses for a renewal kernel
+
+`delay_masses` discretises a continuous GT by double interval censoring. CensoredDistributions must be loaded for this. The masses cover lags 0 to `lags - 1`.
+
+```julia
+using GenerationTime, ComposableRecurrences, CensoredDistributions
+using LoweredDistributions, Distributions
+using CairoMakie, AlgebraOfGraphics, DataFramesMeta
+
+gt = Gamma(2.5, 2.0)
+masses = ComposableRecurrences.delay_masses(gt, 15)
+
+mass_df = DataFrame(lag = 0:14, mass = masses)
+density_df = DataFrame(lag = 0:0.1:14, mass = pdf.(gt, 0:0.1:14))
+draw(
+    data(mass_df) * mapping(:lag, :mass) * visual(BarPlot, alpha = 0.6) +
+        data(density_df) * mapping(:lag, :mass) *
+        visual(Lines, linewidth = 2);
+    axis = (xlabel = "Lag (days)", ylabel = "Probability mass or density")
+)
+```
+
+![](whhzkgg.png){width=600px height=450px}
+
+## A renewal recurrence
+
+`Recurrence` takes the GT directly.
+
+```julia
+renewal = Recurrence(gt; lags = 15)
+```
+
+```ansi
+Recurrence(14 lags)
+```
+
+Run it on a reproduction number that falls from 1.5 to 0.9 over 30 days, seeded with 10 infections a day for the previous 14 days.
+
+```julia
+R = [1.5 - 0.02t for t in 1:30]
+infections = renewal(R; history = fill(10.0, 14))
+
+renewal_df = DataFrame(day = 1:30, infections = infections)
+draw(
+    data(renewal_df) * mapping(:day, :infections) *
+        visual(Lines, linewidth = 2) +
+        data((day = [25],)) * mapping(:day) *
+        visual(VLines, linestyle = :dash, color = :grey);
+    axis = (xlabel = "Day", ylabel = "Infections")
+)
+```
+
+![](bfbhyqn.png){width=600px height=450px}
+
+The dashed line marks the day $R$ reaches one.
+
+## A compartmental chain
+
+`lower` turns the GT into a chain of compartments with the same mean, for use in a differential equation model.
+
+```julia
+chain = lower(gt)
+```
+
+```ansi
+ErlangChain(2 compartments)
+```
+
+See [Generation times of compartmental models](/tutorials/compartmental#compartmental) for more on stages and GTs. `lower` does not take a truncated GT, so pass it the GT without truncation.
