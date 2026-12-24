@@ -32,7 +32,7 @@ ModifiedDistributions = {rev = "67183ca9a45562a77a1e294b3cbb8aedd4f20508", url =
 ComposedDistributions = "0.2"
 ConvolvedDistributions = "0.5"
 Distributions = "0.25"
-DocStringExtensions = "0.9.5"
+DocStringExtensions = "0.9.5, 0.10"
 LoweredDistributions = "0.2"
 ModifiedDistributions = "0.2"
 PrecompileTools = "1"
