@@ -91,7 +91,7 @@ Transmission pairs, whose infection times are censored and truncated, are scored
 - [ModifiedDistributions.jl](https://modifieddistributions.epiaware.org/dev/) tilts a generation time by the growth rate, for the backward generation time.
 - [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/) supplies the censoring and truncation of event pairs.
 - [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/) fits a generation time to data.
-- [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/) takes a generation time as a renewal kernel.
+- [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/) takes a generation time as a renewal kernel, with its day 0 mass as same-day transmission.
 - [LoweredDistributions.jl](https://lowereddistributions.epiaware.org/stable/) turns a generation time into a chain of compartments.
 
 ## Where to learn more

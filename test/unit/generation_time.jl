@@ -192,6 +192,9 @@ end
 
     @test_throws ArgumentError generation_time(zeros(2, 2), [0.2 0.0; 0.0 0.25])
     @test_throws DimensionMismatch generation_time(ones(2, 2), ones(1, 1))
+    F, V = [0.6 -0.1; 0.3 0.3], [0.4 0.0; 0.0 0.4]
+    @test_throws "F[1, 2] = -0.1" generation_time(F, V)
+    @test_throws "F[2, 1] = NaN" generation_time([0.6 0.2; NaN 0.3], V)
 end
 
 @testitem "Several entry stages need ReproductionNumber" begin
@@ -347,4 +350,27 @@ end
     fd = (f([h]) - f([0.0])) / h
     @test abs(fd) > 1
     @test ForwardDiff.gradient(f, [0.0])[1] ≈ fd rtol = 1.0e-4
+end
+
+@testitem "generation_time follows rates that change after infection" begin
+    using LoweredDistributions, Distributions, LinearAlgebra
+    using LoweredDistributions: ctmc
+    chain = ctmc(:e => (:i => 0.5,), :i => (:r => 0.5,))
+    faster = PiecewiseCTMC(chain, [4.0], [1.0, 3.0])
+    v = [0.0, 1.0]
+    gt = generation_time(faster, v)
+
+    # By hand: the stage probabilities are e₁ᵀ exp(Q₁ t) up to day 4 and then
+    # follow Q₂ = 3 Q₁, so the integrals of exp(Q t) and t exp(Q t) on each
+    # piece give the infectiousness-weighted mass and first moment.
+    Q1 = [-0.5 0.5; 0.0 -0.5]
+    Q2 = 3 .* Q1
+    E = exp(4 .* Q1)
+    mass = inv(Q1) * (E - I) - E * inv(Q2)
+    moment = 4 .* inv(Q1) * E - inv(Q1)^2 * (E - I) +
+        E * (inv(Q2)^2 - 4 .* inv(Q2))
+    e1 = [1.0, 0.0]
+    @test mean(gt) ≈ (e1' * moment * v) / (e1' * mass * v) rtol = 1.0e-6
+    @test mean(generation_time(chain, v)) ≈ 4.0
+    @test cdf(GenerationTime.backward(gt, 0.1), 3.0) > cdf(gt, 3.0)
 end

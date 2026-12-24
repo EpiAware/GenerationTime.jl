@@ -17,6 +17,7 @@ MatrixExponential(initial_distribution(stages), subgenerator(stages), infectious
 ```
 
 so any stage topology that LoweredDistributions represents works, including branching and early exits.
+For a `PiecewiseCTMC`, whose rates change at given times since infection, the chain itself takes the place of `subgenerator(stages)`.
 `lower(gt)` goes the other way, from a generation time to compartments.
 The methods are defined in an extension, so load LoweredDistributions to use them.
 
@@ -53,6 +54,11 @@ This case needs ReproductionNumber loaded, which supplies the eigenvectors and t
 # Keyword Arguments
 
 - `r`: the growth rate that weights the entry stages, zero by default; it must be finite, and it changes the result only when new infections enter several stages.
+
+# Throws
+
+- `DimensionMismatch` when `F` and `V` are not square and the same size.
+- `ArgumentError` when `r` is not finite, an entry of `F` is negative or `NaN`, or `F` has no non-zero row.
 
 # Examples
 

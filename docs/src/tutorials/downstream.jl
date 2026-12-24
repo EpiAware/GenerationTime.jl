@@ -29,6 +29,9 @@ draw(
 # ## A renewal recurrence
 #
 # `Recurrence` takes the GT directly.
+# Its mass on lag 0 is same-day transmission, so an infection can cause
+# others on the day it occurs.
+# The masses on lags 1 to 14 weigh the infections of the days before.
 
 renewal = Recurrence(gt; lags = 15)
 

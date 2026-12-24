@@ -1,7 +1,9 @@
 @testsnippet PairFitting begin
     using ADTypes: AutoForwardDiff
     using Bijectors, CensoredDistributions, Distributions
-    using DistributionsInference, Optim
+    using DistributionsInference: DistributionsInference, from_inference,
+        logdensity, to_logdensity, to_turing, to_unconstrained, to_wren
+    using Optim
     using ForwardDiff: ForwardDiff
     using StableRNGs: StableRNG
 
@@ -27,15 +29,15 @@
         return logpdf(dic, delays)
     end
 
-    # Maximum a posteriori fit through the DistributionsInference objective.
+    # Maximum a posteriori fit on the unconstrained scale, starting from the
+    # template's own values.
     function fit_pairs(template, pairs; loglik = pair_loglik)
-        prob = distribution_to_logdensity(template, pairs; loglik)
-        z0 = zeros(DistributionsInference.flat_dimension(template))
+        prob = to_logdensity(template, pairs; loglik, unconstrained = true)
         res = Optim.optimize(
-            logdensity_to_objective(prob), z0, Optim.LBFGS();
+            z -> -logdensity(prob, z), to_unconstrained(prob), Optim.LBFGS();
             autodiff = AutoForwardDiff()
         )
-        return objective_to_distribution(prob, Optim.minimizer(res))
+        return from_inference(prob, Optim.minimizer(res))
     end
 end
 
@@ -89,10 +91,10 @@ end
     pairs = simulate_pairs(StableRNG(3), Gamma(2.5, 2.0), 50)
     template = Gamma(2.0, 2.0)
 
-    prob = distribution_to_logdensity(template, pairs; loglik = pair_loglik)
+    prob = to_logdensity(template, pairs; loglik = pair_loglik)
     @test prob isa DistributionsInference.FitLogDensity
 
-    model = distribution_to_turing(template, pairs; loglik = pair_loglik)
+    model = to_turing(template, pairs; loglik = pair_loglik)
     @test model isa DynamicPPL.Model
     θ = (; d = (; alpha = 2.5, theta = 2.0))
     @test DynamicPPL.loglikelihood(model, θ) ≈
@@ -101,11 +103,11 @@ end
         Xoshiro(1), model, NUTS(), 100;
         chain_type = FlexiChain{VarName}, progress = false
     )
-    @test inference_to_distribution(template, turing_chain, mean) isa Gamma
+    @test from_inference(template, turing_chain, mean) isa Gamma
 
-    wren_model = distribution_to_wren(template, pairs; loglik = pair_loglik)
+    wren_model = to_wren(template, pairs; loglik = pair_loglik)
     wren_chain = Wren.nuts(
         Xoshiro(1), wren_model, 100; adtype = AutoForwardDiff()
     )
-    @test inference_to_distribution(template, wren_chain, mean) isa Gamma
+    @test from_inference(template, wren_chain, mean) isa Gamma
 end

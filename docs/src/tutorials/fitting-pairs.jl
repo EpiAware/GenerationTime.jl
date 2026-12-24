@@ -12,7 +12,7 @@
 # `upper` is the time from the start of the primary interval to the end of follow-up.
 
 using CensoredDistributions, Distributions
-using DistributionsInference
+using DistributionsInference: from_inference, to_turing, to_wren
 using StableRNGs: StableRNG
 using CairoMakie, AlgebraOfGraphics, DataFramesMeta
 
@@ -46,7 +46,7 @@ end
 
 # ## Fitting
 #
-# `distribution_to_wren` builds a Wren model from a template distribution, the pairs and the likelihood.
+# `to_wren` builds a Wren model from a template distribution, the pairs and the likelihood.
 # The template says which family to fit, and Wren's NUTS samples its parameters.
 
 using Wren
@@ -55,18 +55,18 @@ using ADTypes: AutoForwardDiff
 using Random: Xoshiro
 
 template = Gamma(2.0, 2.0)
-model = distribution_to_wren(template, pairs; loglik = pair_loglik)
+model = to_wren(template, pairs; loglik = pair_loglik)
 chain = Wren.nuts(Xoshiro(1), model, 200; adtype = AutoForwardDiff())
 
-# `inference_to_distribution` reads the chain back as a generation time, here at the posterior mean.
+# `from_inference` reads the chain back as a generation time, here at the posterior mean.
 
-inference_to_distribution(template, chain, mean)
+from_inference(template, chain, mean)
 
 # With `each = true` it gives one generation time per posterior draw.
 # The band is their 90% interval, the solid line the posterior median and the dashed line the generation time used in the simulation.
 
 ts = 0:0.1:20
-posterior = inference_to_distribution(template, chain; each = true)
+posterior = from_inference(template, chain; each = true)
 dens = [pdf(d, t) for t in ts, d in posterior]
 band_df = DataFrame(
     t = ts,
@@ -85,4 +85,4 @@ draw(
     axis = (xlabel = "Generation time (days)", ylabel = "Density")
 )
 
-# `distribution_to_turing` builds the same model for Turing.
+# `to_turing` builds the same model for Turing.

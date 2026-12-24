@@ -5,13 +5,22 @@ module GenerationTimeLoweredDistributionsExt
 
 using GenerationTime: GenerationTime
 using LoweredDistributions: AbstractLowering, MatrixExponential,
-    initial_distribution, subgenerator
+    PiecewiseCTMC, initial_distribution, subgenerator
 
 function GenerationTime.generation_time(
         stages::AbstractLowering, infectiousness::AbstractVector{<:Real}
     )
     return MatrixExponential(
         initial_distribution(stages), subgenerator(stages), infectiousness
+    )
+end
+
+# The rates change with time since infection, so pass the chain itself.
+function GenerationTime.generation_time(
+        stages::PiecewiseCTMC, infectiousness::AbstractVector{<:Real}
+    )
+    return MatrixExponential(
+        initial_distribution(stages), stages, infectiousness
     )
 end
 
@@ -25,6 +34,13 @@ function GenerationTime.generation_time(
         )
     )
     isfinite(r) || throw(ArgumentError("r must be finite; got r = $r"))
+    k = findfirst(x -> x < 0 || isnan(x), F)
+    isnothing(k) || throw(
+        ArgumentError(
+            "F holds rates of new infections, so no entry can be " *
+                "negative or NaN; got F[$(k[1]), $(k[2])] = $(F[k])"
+        )
+    )
     rows = [i for i in axes(F, 1) if any(!iszero, view(F, i, :))]
     isempty(rows) && throw(ArgumentError("F has no non-zero row"))
     S = -permutedims(V)
