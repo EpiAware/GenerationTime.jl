@@ -24,7 +24,7 @@ draw(
 )
 ```
 
-![](slygtuz.png){width=600px height=450px}
+![](aoqkabw.png){width=600px height=450px}
 
 ## A renewal recurrence
 
@@ -54,7 +54,7 @@ draw(
 )
 ```
 
-![](vmwwmgx.png){width=600px height=450px}
+![](baxnhzg.png){width=600px height=450px}
 
 The dashed line marks the day $R$ reaches one.
 

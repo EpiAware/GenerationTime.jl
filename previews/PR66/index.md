@@ -75,7 +75,7 @@ draw(
 )
 ```
 
-![](unpmuwr.png){width=600px height=450px}
+![](cipywah.png){width=600px height=450px}
 
 Transmission pairs, whose infection times are censored and truncated, are scored with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), and the pair-fitting tutorial in the documentation shows how.
 

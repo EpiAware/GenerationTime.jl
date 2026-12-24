@@ -28,7 +28,7 @@ draw(
 )
 ```
 
-![](lyowupu.png){width=600px height=450px}
+![](eubzjdp.png){width=600px height=450px}
 
 The share of transmissions that isolation leaves in place comes from the same race. A reproduction number model can thin the offspring distribution by it.
 
