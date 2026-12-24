@@ -7,11 +7,11 @@ JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 ModifiedDistributions = "664e6f8c-d74f-44d3-9f37-f82699103046"
 
 [sources]
-ComposedDistributions = {rev = "c40c0d077a805913f3797e1fe8c19909db1281a4", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
-ConvolvedDistributions = {rev = "4291a3d5f47c33958a6a41c8f02a7d397cb5ddf5", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
-EpiAwarePackageTools = {rev = "b7c7d24e515cb7afc87b593014290da66bfc09c9", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
+ComposedDistributions = {rev = "d6ce5b14d7034ce84a7e349f1fba843f0164646d", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
+ConvolvedDistributions = {rev = "56e339d179f41c2cb857a65e918912f46e59793b", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+EpiAwarePackageTools = {rev = "43dd5ea7923df7d62a46c454f5115eef3b0e62bd", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = "../.."}
-ModifiedDistributions = {rev = "b4749ef9049bfaa42b048c90e00f07fa5fd78860", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
+ModifiedDistributions = {rev = "67183ca9a45562a77a1e294b3cbb8aedd4f20508", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
 
 [compat]
 ComposedDistributions = "0.2"

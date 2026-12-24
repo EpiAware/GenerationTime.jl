@@ -27,13 +27,15 @@ end
 @testitem "Recurrence takes a GT directly" setup = [DownstreamGTs] begin
     using ComposableRecurrences: Recurrence, delay_masses
 
-    # A renewal kernel starts at lag 1, so the lag 0 mass is dropped.
-    # Both forms give the same incidence for the same Rt path and history.
+    # A GT's lag 0 mass is same-day transmission, and the rest is the
+    # kernel from lag 1. Both forms give the same incidence for the same Rt
+    # path and history.
     R = [1.5 - 0.02t for t in 1:30]
     history = fill(10.0, 14)
     for gt in gts
         from_gt = Recurrence(gt; lags = 15)(R; history)
-        from_masses = Recurrence(delay_masses(gt, 15)[2:end])(R; history)
+        w = delay_masses(gt, 15)
+        from_masses = Recurrence(w[2:end]; same_day = w[1])(R; history)
         @test from_gt ≈ from_masses
         @test length(from_gt) == length(R)
     end
