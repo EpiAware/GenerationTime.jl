@@ -7,7 +7,7 @@ JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 ModifiedDistributions = "664e6f8c-d74f-44d3-9f37-f82699103046"
 
 [sources]
-ComposedDistributions = {rev = "d6ce5b14d7034ce84a7e349f1fba843f0164646d", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
+ComposedDistributions = {rev = "add55c47a7c257239d1c4505d9b2199a52945d2b", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
 ConvolvedDistributions = {rev = "5f655ca778f246771a4adc175b15ee917bb66b66", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
 EpiAwarePackageTools = {rev = "43dd5ea7923df7d62a46c454f5115eef3b0e62bd", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = "../.."}

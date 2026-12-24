@@ -198,8 +198,9 @@ end
 end
 
 @testitem "Several entry stages need ReproductionNumber" begin
-    # A fresh process with LoweredDistributions but not ReproductionNumber.
-    root = pkgdir(GenerationTime)
+    # A fresh process with LoweredDistributions but not ReproductionNumber,
+    # in the environment the tests run in, which has LoweredDistributions.
+    env = Base.active_project()
     code = """
     using GenerationTime, LoweredDistributions
     try
@@ -208,7 +209,7 @@ end
         print(sprint(showerror, err))
     end
     """
-    cmd = `$(Base.julia_cmd()) --startup-file=no --project=$root -e $code`
+    cmd = `$(Base.julia_cmd()) --startup-file=no --project=$env -e $code`
     @test occursin("using ReproductionNumber", read(cmd, String))
 end
 
