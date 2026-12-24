@@ -15,8 +15,8 @@ si = serial_interval(gt, incubation)
 ```ansi
 Convolved distribution
 Parameters:
-  components = (Gamma(2.5, 2.0), Difference(LogNormal(1.6, 0.5), LogNormal(1.6, 0.5), ConvolvedDistributions.AnalyticalSolver{ConvolvedDistributions.GaussLegendre{64}}(GaussLegendre(64))))
-  method     = ConvolvedDistributions.AnalyticalSolver{ConvolvedDistributions.GaussLegendre{64}}(GaussLegendre(64))
+  components = (Gamma(2.5, 2.0), Difference(LogNormal(1.6, 0.5), LogNormal(1.6, 0.5), ConvolvedDistributions.AnalyticalSolver{ConvolvedDistributions.GaussLegendre{64, true}}(GaussLegendre(64))))
+  method     = ConvolvedDistributions.AnalyticalSolver{ConvolvedDistributions.GaussLegendre{64, true}}(GaussLegendre(64))
 ```
 
 The serial interval has the same mean as the generation time, spread out in both directions.
@@ -38,7 +38,7 @@ draw(
 )
 ```
 
-![](hctomzv.png){width=600px height=450px}
+![](bcimuko.png){width=600px height=450px}
 
 It is negative when the infectee shows symptoms before the infector, which happens with probability
 
@@ -47,7 +47,7 @@ cdf(si, 0.0)
 ```
 
 ```ansi
-0.1465097748756069
+0.14650977487560726
 ```
 
 ## Where to go next

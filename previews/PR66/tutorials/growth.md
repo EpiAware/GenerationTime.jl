@@ -28,7 +28,7 @@ draw(
 )
 ```
 
-![](haobazl.png){width=600px height=450px}
+![](emxjynl.png){width=600px height=450px}
 
 ## Recovering the GT
 
@@ -65,7 +65,7 @@ draw(
 )
 ```
 
-![](kopaqwu.png){width=600px height=450px}
+![](etpdjau.png){width=600px height=450px}
 
 ## The forward GT
 

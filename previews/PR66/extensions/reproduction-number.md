@@ -13,5 +13,5 @@ mean(generation_time(F, V))
 ```
 
 ```ansi
-3.7500000000000004
+3.75
 ```

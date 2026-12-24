@@ -75,7 +75,7 @@ draw(
 )
 ```
 
-![](cvieyxl.png){width=600px height=450px}
+![](unpmuwr.png){width=600px height=450px}
 
 Transmission pairs, whose infection times are censored and truncated, are scored with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), and the pair-fitting tutorial in the documentation shows how.
 
@@ -90,7 +90,7 @@ Transmission pairs, whose infection times are censored and truncated, are scored
 
 - [DistributionsInference.jl](https://distributionsinference.epiaware.org/stable/) fits a generation time to data.
 
-- [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/) takes a generation time as a renewal kernel.
+- [ComposableRecurrences.jl](https://composablerecurrences.epiaware.org/dev/) takes a generation time as a renewal kernel, with its day 0 mass as same-day transmission.
 
 - [LoweredDistributions.jl](https://lowereddistributions.epiaware.org/stable/) turns a generation time into a chain of compartments.
 
