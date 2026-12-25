@@ -34,13 +34,13 @@ Turing = "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
 Wren = "bcabdda7-19af-429b-97ac-a6b557ca0f6c"
 
 [sources]
-CensoredDistributions = {rev = "3f26b2a4ebdfa0a11f936bc50e1875e0c5210a3c", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
+CensoredDistributions = {rev = "3cd1b98028d89def103056714a21d01f64252950", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
 ComposableRecurrences = {rev = "836b05f73a25a2861d850f0933b944a56e8445e1", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
-ComposedDistributions = {rev = "add55c47a7c257239d1c4505d9b2199a52945d2b", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
-ConvolvedDistributions = {rev = "5f655ca778f246771a4adc175b15ee917bb66b66", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+ComposedDistributions = {rev = "b7e1e9c8cfa4c7c169b2227028089cbf1849c1b1", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
+ConvolvedDistributions = {rev = "50dd8aceaec2e9a1fd80be0920699bbb970940a7", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
 DistributionsInference = {rev = "3946095f0f1fd42e2b001659f2ecfdbe1d5705b7", url = "https://github.com/EpiAware/DistributionsInference.jl"}
-EpiAwareADTools = {rev = "e68050f9cbf5a19c4ac47419dc7858153b267ead", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
-EpiAwarePackageTools = {rev = "43dd5ea7923df7d62a46c454f5115eef3b0e62bd", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
+EpiAwareADTools = {rev = "47c66224f70e08388ffecfef80064b6e1c9517c5", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
+EpiAwarePackageTools = {rev = "f0c0d3a398b7ee0f7f671c6525dd7221a3585f74", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 GenerationTime = {path = ".."}
 LoweredDistributions = {rev = "e75e07f7e611b97245c0f6a364d346eb31e0686d", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
 ReproductionNumber = {rev = "91a2332f71bb6d9122524a61aafa17cfcdae8736", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
