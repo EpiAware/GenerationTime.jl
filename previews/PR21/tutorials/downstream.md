@@ -24,18 +24,18 @@ draw(
 )
 ```
 
-![](eodascu.png){width=600px height=450px}
+![](bsgepnb.png){width=600px height=450px}
 
 ## A renewal recurrence
 
-`Recurrence` takes the GT directly.
+`Recurrence` takes the GT directly. Its mass on lag 0 is same-day transmission, so an infection can cause others on the day it occurs. The masses on lags 1 to 14 weigh the infections of the days before.
 
 ```julia
 renewal = Recurrence(gt; lags = 15)
 ```
 
 ```ansi
-Recurrence(14 lags)
+Recurrence(14 lags, same_day 0.011576909335281042)
 ```
 
 Run it on a reproduction number that falls from 1.5 to 0.9 over 30 days, seeded with 10 infections a day for the previous 14 days.
@@ -54,7 +54,7 @@ draw(
 )
 ```
 
-![](cwckmwy.png){width=600px height=450px}
+![](kqmdfet.png){width=600px height=450px}
 
 The dashed line marks the day $R$ reaches one.
 

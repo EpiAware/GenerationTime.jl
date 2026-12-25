@@ -22,13 +22,11 @@ mean(gt)
 9.0
 ```
 
-Suppose that from 4 days after infection every stage runs three times faster. `PiecewiseCTMC` scales the whole chain by a multiplier that changes at given times since infection, and `MatrixExponential` turns it into a GT. The multiplier speeds every stage at once; a change to one transition alone needs a different chain.
+Suppose that from 4 days after infection every stage runs three times faster. `PiecewiseCTMC` scales the whole chain by a multiplier that changes at given times since infection, and `generation_time` turns it into a GT. The multiplier speeds every stage at once; a change to one transition alone needs a different chain.
 
 ```julia
 faster = PiecewiseCTMC(chain, [4.0], [1.0, 3.0])
-gt_faster = MatrixExponential(
-    initial_distribution(faster), faster, infectiousness
-)
+gt_faster = generation_time(faster, infectiousness)
 
 ts = 0:0.1:20
 faster_df = vcat(
@@ -47,7 +45,7 @@ draw(
 )
 ```
 
-![](sfhbvnc.png){width=600px height=450px}
+![](kgffynf.png){width=600px height=450px}
 
 ## A change in calendar time
 
@@ -103,6 +101,6 @@ draw(
 )
 ```
 
-![](etcqcbs.png){width=600px height=450px}
+![](qpysirv.png){width=600px height=450px}
 
 The later someone is infected, the sooner they meet the change, so their GT is shorter. Each density bends at the time since infection when the change reaches that cohort.

@@ -28,7 +28,7 @@ draw(
 )
 ```
 
-![](ddsdgrh.png){width=600px height=450px}
+![](rcluqkp.png){width=600px height=450px}
 
 The share of transmissions that isolation leaves in place comes from the same race. A reproduction number model can thin the offspring distribution by it.
 
@@ -37,7 +37,7 @@ probs(compete(:transmit => gt, :isolate => isolation)).transmit
 ```
 
 ```ansi
-0.29580291555275273
+0.29580291569591516
 ```
 
 ## Several blockers
@@ -50,7 +50,7 @@ mean(GenerationTime.realised(gt, isolation, treatment))
 ```
 
 ```ansi
-2.184662576687391
+2.1846625766871166
 ```
 
 ## A GT from contact data
@@ -68,7 +68,7 @@ mean(contact_gt)
 ```
 
 ```ansi
-4.343589733483064
+4.343589743589744
 ```
 
 This rests on three assumptions:

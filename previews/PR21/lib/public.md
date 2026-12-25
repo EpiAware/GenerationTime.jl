@@ -31,6 +31,8 @@ from ModifiedDistributions, which stays in the family of a `Gamma`,
 `Exponential` or `Normal` generation time.
 A negative `r`, for a declining epidemic, needs the moment generating function
 of `gt` to be finite at `-r`, and otherwise throws a `DomainError`.
+For a tail heavier than exponential, such as a `LogNormal`, truncate it first,
+for example `truncated(gt; upper = 60)`.
 
 The tilt inverts: for a backward generation time `b` observed during growth at
 rate `r`, `backward(b, -r)` recovers the generation time.
@@ -80,6 +82,7 @@ MatrixExponential(initial_distribution(stages), subgenerator(stages), infectious
 ```
 
 so any stage topology that LoweredDistributions represents works, including branching and early exits.
+For a `PiecewiseCTMC`, whose rates change at given times since infection, the chain itself takes the place of `subgenerator(stages)`.
 `lower(gt)` goes the other way, from a generation time to compartments.
 The methods are defined in an extension, so load LoweredDistributions to use them.
 
@@ -116,6 +119,11 @@ This case needs ReproductionNumber loaded, which supplies the eigenvectors and t
 # Keyword Arguments
 
 - `r`: the growth rate that weights the entry stages, zero by default; it must be finite, and it changes the result only when new infections enter several stages.
+
+# Throws
+
+- `DimensionMismatch` when `F` and `V` are not square and the same size.
+- `ArgumentError` when `r` is not finite, an entry of `F` is negative or `NaN`, or `F` has no non-zero row.
 
 # Examples
 
