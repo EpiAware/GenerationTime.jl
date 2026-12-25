@@ -24,7 +24,7 @@ draw(
 )
 ```
 
-![](zegcbbf.png){width=600px height=450px}
+![](iuoznuy.png){width=600px height=450px}
 
 ## A renewal recurrence
 
@@ -35,7 +35,7 @@ renewal = Recurrence(gt; lags = 15)
 ```
 
 ```ansi
-Recurrence(14 lags, same_day 0.011576909335281042)
+Recurrence(14 lags, same_day 0.011576909335281039)
 ```
 
 Run it on a reproduction number that falls from 1.5 to 0.9 over 30 days, seeded with 10 infections a day for the previous 14 days.
@@ -54,7 +54,7 @@ draw(
 )
 ```
 
-![](eaypiiv.png){width=600px height=450px}
+![](jajygyy.png){width=600px height=450px}
 
 The dashed line marks the day $R$ reaches one.
 

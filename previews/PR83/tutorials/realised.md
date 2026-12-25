@@ -28,7 +28,7 @@ draw(
 )
 ```
 
-![](cqaqupq.png){width=600px height=450px}
+![](dstlfls.png){width=600px height=450px}
 
 The share of transmissions that isolation leaves in place comes from the same race. A reproduction number model can thin the offspring distribution by it.
 
@@ -37,7 +37,7 @@ probs(compete(:transmit => gt, :isolate => isolation)).transmit
 ```
 
 ```ansi
-0.29580291569591516
+0.2958029156959152
 ```
 
 ## Several blockers

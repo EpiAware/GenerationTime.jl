@@ -87,8 +87,8 @@ from_inference(template, chain, mean)
 ```
 Gamma distribution
 Parameters:
-  α = 2.3478796539246223
-  θ = 2.2317871884063782
+  α = 2.435345533340458
+  θ = 2.1332104351163155
 ```
 
 With `each = true` it gives one generation time per posterior draw. The band is their 90% interval, the solid line the posterior median and the dashed line the generation time used in the simulation.
