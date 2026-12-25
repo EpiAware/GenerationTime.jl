@@ -24,7 +24,7 @@ GenerationTimeLoweredDistributionsExt = "LoweredDistributions"
 GenerationTimeReproductionNumberExt = "ReproductionNumber"
 
 [sources]
-ComposedDistributions = {rev = "add55c47a7c257239d1c4505d9b2199a52945d2b", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
+ComposedDistributions = {rev = "b7e1e9c8cfa4c7c169b2227028089cbf1849c1b1", url = "https://github.com/EpiAware/ComposedDistributions.jl"}
 ConvolvedDistributions = {rev = "50dd8aceaec2e9a1fd80be0920699bbb970940a7", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
 ModifiedDistributions = {rev = "70eed284236bbe6534b4a545ea520c3d573122fc", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
 
