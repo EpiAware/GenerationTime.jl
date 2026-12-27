@@ -16,7 +16,8 @@ module GenerationTime
 using ComposedDistributions: compete, outcome_time
 using ConvolvedDistributions: convolved, difference
 using ModifiedDistributions: tilt
-using Distributions: Gamma, LogNormal, cdf, loglikelihood, mean, std
+using Distributions: Gamma, LogNormal, UnivariateDistribution, cdf,
+    loglikelihood, mean, std
 using PrecompileTools: @compile_workload, @setup_workload
 using DocStringExtensions: @template, DOCSTRING, EXPORTS, IMPORTS,
     TYPEDEF, TYPEDFIELDS, TYPEDSIGNATURES
@@ -28,6 +29,7 @@ include("docstrings.jl")
 export serial_interval, generation_time
 public backward, realised
 
+include("checks.jl")
 include("serial_interval.jl")
 include("generation_time.jl")
 include("growth.jl")

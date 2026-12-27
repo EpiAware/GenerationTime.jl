@@ -375,3 +375,19 @@ end
     @test mean(generation_time(chain, v)) ≈ 4.0
     @test cdf(GenerationTime.backward(gt, 0.1), 3.0) > cdf(gt, 3.0)
 end
+
+@testitem "generation_time hints at stages and a vector of rates" begin
+    using Distributions, LoweredDistributions
+
+    function hint(args...)
+        err = try
+            generation_time(args...)
+        catch e
+            e
+        end
+        return sprint(showerror, err)
+    end
+    @test occursin("`lower(d)`", hint(Exponential(4.0), [1.0]))
+    seir = Coxian([0.2, 0.25], [1.0, 1.0])
+    @test occursin("one rate per stage", hint(seir, 0.5))
+end
