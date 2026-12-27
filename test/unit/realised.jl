@@ -62,3 +62,23 @@ end
         @test pdf(gt, t) ≈ expected rtol = 1.0e-6
     end
 end
+
+@testitem "realised refuses a number for a delay" begin
+    using Distributions
+
+    gt = Gamma(2.5, 2.0)
+    msg(f) = try
+        f()
+        ""
+    catch e
+        e isa ArgumentError ? e.msg : ""
+    end
+    @test occursin("Dirac(3.0)", msg(() -> GenerationTime.realised(gt, 3.0)))
+    @test occursin(
+        "the generation time",
+        msg(() -> GenerationTime.realised(5.0, Gamma(3.0, 1.0)))
+    )
+    # A fixed delay as a Dirac truncates the GT at that time.
+    d = GenerationTime.realised(gt, Dirac(3.0))
+    @test cdf(d, 2.0) ≈ cdf(truncated(gt; upper = 3.0), 2.0)
+end

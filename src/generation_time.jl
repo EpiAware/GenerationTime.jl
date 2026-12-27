@@ -96,11 +96,23 @@ function generation_time end
 function _generation_time_hint(io, exc, argtypes, kwargs)
     exc.f === generation_time || return nothing
     name = :GenerationTimeLoweredDistributionsExt
-    isnothing(Base.get_extension(@__MODULE__, name)) || return nothing
-    print(
-        io, "\n`generation_time` is defined by an extension; ",
-        "run `using LoweredDistributions` to load it."
-    )
+    if isnothing(Base.get_extension(@__MODULE__, name))
+        print(
+            io, "\n`generation_time` is defined by an extension; ",
+            "run `using LoweredDistributions` to load it."
+        )
+    elseif length(argtypes) == 2 && argtypes[1] <: UnivariateDistribution
+        print(
+            io, "\n`generation_time` takes the stages of a compartmental ",
+            "model, not a distribution; `lower(d)` from LoweredDistributions ",
+            "turns a distribution into stages."
+        )
+    elseif length(argtypes) == 2 && argtypes[2] <: Real
+        print(
+            io, "\nThe infectiousness is a vector with one rate per stage, ",
+            "such as `[0.0, β]` for an SEIR model."
+        )
+    end
     return nothing
 end
 

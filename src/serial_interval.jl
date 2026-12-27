@@ -46,5 +46,7 @@ julia> round(cdf(si, 0.0); digits = 3)
 ```
 """
 function serial_interval(gt, incubation)
+    _check_delay(gt, "the generation time")
+    _check_delay(incubation, "the incubation period")
     return convolved(gt, difference(incubation, incubation))
 end

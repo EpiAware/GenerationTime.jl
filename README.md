@@ -82,7 +82,27 @@ draw(
 )
 ```
 
-Transmission pairs, whose infection times are censored and truncated, are scored with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), and the pair-fitting tutorial in the documentation shows how.
+A compartmental model gives a generation time through its stages.
+`generation_time` takes the stages and the infectiousness of each, and `lower` from LoweredDistributions goes the other way:
+
+```julia
+using LoweredDistributions
+
+seir = Coxian([0.2, 0.25], [1.0, 1.0])  # exposed then infectious
+mean(generation_time(seir, [0.0, 0.5]))  # 9.0: 5 days exposed, 4 infectious
+lower(gt)                                # ErlangChain(2 compartments)
+```
+
+The generation time seen during growth, or under isolation, differs from the one above.
+`GenerationTime.backward` gives the one seen looking back from new infections, and `GenerationTime.realised` the one left when a blocker such as isolation can stop transmission:
+
+```julia
+mean(GenerationTime.backward(gt, 0.1))              # 4.17 at growth rate 0.1
+mean(GenerationTime.realised(gt, Gamma(3.0, 1.0)))  # 2.47 with isolation
+mean(GenerationTime.realised(gt, Dirac(3.0)))       # 1.92 isolated on day 3
+```
+
+Transmission pairs, whose infection times are censored and truncated, are scored and fitted with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), whose documentation shows how.
 
 ## Related packages
 

@@ -113,6 +113,14 @@ end
         @test_throws ArgumentError serial_interval(bad, gt)
         @test_throws ArgumentError serial_interval(gt, bad)
     end
+    # A number points to `Dirac` for a fixed delay.
+    err = try
+        serial_interval(gt, 5.0)
+    catch e
+        e
+    end
+    @test occursin("the incubation period", err.msg)
+    @test occursin("Dirac(5.0)", err.msg)
 end
 
 @testitem "serial_interval with a duck-typed discrete law" begin

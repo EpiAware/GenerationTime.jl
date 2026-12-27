@@ -39,6 +39,8 @@ true
 function realised(gt, blockers...)
     isempty(blockers) &&
         throw(ArgumentError("realised needs at least one blocker"))
+    _check_delay(gt, "the generation time")
+    foreach(b -> _check_delay(b, "each blocker"), blockers)
     names = _race_names(Val(length(blockers)))
     race = compete(NamedTuple{names}((gt, blockers...)))
     return outcome_time(race, :transmit)
