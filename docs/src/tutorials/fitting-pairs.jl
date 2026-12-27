@@ -86,3 +86,34 @@ draw(
 )
 
 # `to_turing` builds the same model for Turing.
+
+# ## The serial interval the fit implies
+# Onset data are more common than infection times, so the fitted generation time is often needed as a serial interval.
+# `serial_interval` turns each posterior draw into one, for an incubation period taken as known.
+# The band is their 90% interval, the solid line the posterior median and the dashed line the serial interval of the generation time used in the simulation.
+
+using GenerationTime
+
+incubation = LogNormal(1.6, 0.5)
+si_ts = -10:0.1:25
+si_dens = [
+    pdf(serial_interval(d, incubation), t) for t in si_ts, d in posterior
+]
+si_df = DataFrame(
+    t = si_ts,
+    lower = [quantile(row, 0.05) for row in eachrow(si_dens)],
+    median = [quantile(row, 0.5) for row in eachrow(si_dens)],
+    upper = [quantile(row, 0.95) for row in eachrow(si_dens)],
+    truth = pdf.(serial_interval(truth, incubation), si_ts)
+)
+draw(
+    data(si_df) * (
+        mapping(:t, :lower, :upper) * visual(Band, alpha = 0.3) +
+            mapping(:t, :median) * visual(Lines, linewidth = 2) +
+            mapping(:t, :truth) *
+            visual(Lines, linestyle = :dash, color = :black)
+    );
+    axis = (xlabel = "Serial interval (days)", ylabel = "Density")
+)
+
+# The serial interval is wider than the generation time, and some of its mass is below zero, where the infectee shows symptoms first.
