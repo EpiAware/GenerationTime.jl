@@ -31,7 +31,7 @@ EpiAwareADTools = {rev = "47c66224f70e08388ffecfef80064b6e1c9517c5", url = "http
 GenerationTime = {path = "../.."}
 LoweredDistributions = {rev = "3b0b93f1336660ca05ecf9e2f3a8f91c4e9e59b5", url = "https://github.com/EpiAware/LoweredDistributions.jl"}
 ModifiedDistributions = {rev = "70eed284236bbe6534b4a545ea520c3d573122fc", url = "https://github.com/EpiAware/ModifiedDistributions.jl"}
-ReproductionNumber = {rev = "91a2332f71bb6d9122524a61aafa17cfcdae8736", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
+ReproductionNumber = {rev = "8a0301a4831c9a8d8531d9e946717243dcedf9b0", url = "https://github.com/EpiAware/ReproductionNumber.jl"}
 
 [compat]
 ADTypes = "1"
