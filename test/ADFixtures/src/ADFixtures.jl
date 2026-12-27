@@ -40,12 +40,14 @@ function scenarios(; with_reference::Bool = false, category::Symbol = :marginal)
     category === :marginal || return out
 
     # Serial interval log density in the log GT parameters. The log
-    # scale keeps the zeroed input some backends prepare with valid.
+    # scale keeps the zeroed input some backends prepare with valid, and the
+    # incubation spread is on the log scale too, as its context is zeroed
+    # with it and a spread of zero has no density.
     θ = log.([2.5, 2.0])
-    contexts = (Constant([1.6, 0.5]), Constant(3.0))
+    contexts = (Constant([1.6, log(0.5)]), Constant(3.0))
     f = function (θ, inc, x)
         gt = Gamma(exp(θ[1]), exp(θ[2]))
-        si = serial_interval(gt, LogNormal(inc[1], inc[2]))
+        si = serial_interval(gt, LogNormal(inc[1], exp(inc[2])))
         return logpdf(si, x)
     end
     push!(
