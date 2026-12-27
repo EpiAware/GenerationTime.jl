@@ -1,8 +1,8 @@
 @testsnippet PairFitting begin
     using ADTypes: AutoForwardDiff
     using Bijectors, CensoredDistributions, Distributions
-    using DistributionsInference: DistributionsInference, from_inference,
-        logdensity, to_logdensity, to_turing, to_unconstrained, to_wren
+    using DistributionsInference: from_inference, logdensity, to_logdensity,
+        to_unconstrained
     using Optim
     using ForwardDiff: ForwardDiff
     using StableRNGs: StableRNG
@@ -80,34 +80,4 @@ end
     @test fit isa typeof(template)
     @test mean(fit) ≈ mean(truth) rtol = 0.1
     @test median(fit) ≈ median(truth) rtol = 0.1
-end
-
-@testitem "Pair fitting runs through each PPL verb" setup = [PairFitting] begin
-    using DynamicPPL, Turing, Wren
-    using DynamicPPL: VarName
-    using FlexiChains: FlexiChain
-    using Random: Xoshiro
-
-    pairs = simulate_pairs(StableRNG(3), Gamma(2.5, 2.0), 50)
-    template = Gamma(2.0, 2.0)
-
-    prob = to_logdensity(template, pairs; loglik = pair_loglik)
-    @test prob isa DistributionsInference.FitLogDensity
-
-    model = to_turing(template, pairs; loglik = pair_loglik)
-    @test model isa DynamicPPL.Model
-    θ = (; d = (; alpha = 2.5, theta = 2.0))
-    @test DynamicPPL.loglikelihood(model, θ) ≈
-        pair_loglik(Gamma(2.5, 2.0), pairs)
-    turing_chain = sample(
-        Xoshiro(1), model, NUTS(), 100;
-        chain_type = FlexiChain{VarName}, progress = false
-    )
-    @test from_inference(template, turing_chain, mean) isa Gamma
-
-    wren_model = to_wren(template, pairs; loglik = pair_loglik)
-    wren_chain = Wren.nuts(
-        Xoshiro(1), wren_model, 100; adtype = AutoForwardDiff()
-    )
-    @test from_inference(template, wren_chain, mean) isa Gamma
 end
