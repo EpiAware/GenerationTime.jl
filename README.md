@@ -102,7 +102,7 @@ mean(GenerationTime.realised(gt, Gamma(3.0, 1.0)))  # 2.47 with isolation
 mean(GenerationTime.realised(gt, Dirac(3.0)))       # 1.92 isolated on day 3
 ```
 
-Transmission pairs, whose infection times are censored and truncated, are scored with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), and the pair-fitting tutorial in the documentation shows how.
+Transmission pairs, whose infection times are censored and truncated, are scored and fitted with [CensoredDistributions](https://censoreddistributions.epiaware.org/stable/), whose documentation shows how.
 
 ## Related packages
 

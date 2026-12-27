@@ -20,7 +20,7 @@ const LIGHT_TUTORIALS = String[
 # in a fresh subprocess so native/memory state cannot accumulate. The
 # kit-managed AD-comparison page is registered in `HEAVY_BENCHMARKS` below
 # instead, so this list starts empty and is yours to fill.
-const HEAVY_TUTORIALS = String["fitting-pairs.jl"]
+const HEAVY_TUTORIALS = String[]
 
 # Where tutorial `.jl` sources and rendered `.md` pages live, relative to
 # `docs/src`. The standard is `"tutorials"`; tutorials sit in its sub-folders.
@@ -30,9 +30,7 @@ const TUTORIALS_SUBDIR = "tutorials"
 # pairs, keyed by the rendered page's path relative to `TUTORIALS_SUBDIR`.
 # Preserve the tutorial's `@id` in the heading (e.g. `"# [Title](@id
 # my-anchor)"`) so cross-references still resolve in a fast build.
-const TUTORIAL_STUBS = Pair{String, String}[
-    "fitting-pairs.md" => "# [Fitting a GT from pairs](@id fitting-pairs)",
-]
+const TUTORIAL_STUBS = Pair{String, String}[]
 
 # Heavy tutorials that always render from their `TUTORIAL_STUBS` heading and
 # never execute, independent of `--skip-notebooks` — the escape hatch for a
@@ -213,7 +211,6 @@ const HISTORY_REGRESSION_THRESHOLD = 1.1
 # named by its rendered `.md`, and its source is registered above by the same
 # relative path (`"getting-started/first-fit.jl"`).
 const TUTORIALS = Pair{String, Any}[
-    "Fitting a GT from pairs" => "fitting-pairs.md",
     "Using a GT downstream" => "downstream.md",
     "Compartmental models" => "compartmental.md",
     "Time-varying generation times" => "time-varying.md",
