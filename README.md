@@ -10,7 +10,7 @@
 | [![cov ForwardDiff](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-forwarddiff)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-forwarddiff) | [![cov ReverseDiff](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-reversediff)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-reversediff) | [![cov ReverseDiff compiled](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-reversediff-compiled)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-reversediff-compiled) | [![cov Enzyme forward](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-enzyme-forward)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-enzyme-forward) | [![cov Enzyme reverse](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-enzyme-reverse)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-enzyme-reverse) | [![cov Mooncake reverse](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-mooncake-reverse)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-mooncake-reverse) | [![cov Mooncake forward](https://codecov.io/gh/EpiAware/GenerationTime.jl/graph/badge.svg?flag=ad-mooncake-forward)](https://app.codecov.io/gh/EpiAware/GenerationTime.jl?flags%5B0%5D=ad-mooncake-forward) |
 <!-- badges:end -->
 
-Generation time and serial interval distributions for infectious disease modelling, built from Distributions.jl objects.
+Build generation times from compartmental stages, growth and interventions, and turn them into serial intervals, as distributions that work anywhere Distributions.jl does.
 
 ## Why GenerationTime?
 
