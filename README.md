@@ -21,25 +21,23 @@ Build generation times from compartmental stages, growth and interventions, and 
 
 ## Installation
 
+The examples below also use Distributions and LoweredDistributions, and AlgebraOfGraphics and CairoMakie for the plot.
 With Julia 1.13 or later:
 
 ```julia
 using Pkg
 Pkg.add(url = "https://github.com/EpiAware/GenerationTime.jl")
+Pkg.add(url = "https://github.com/EpiAware/LoweredDistributions.jl", rev = "dev")
+Pkg.add(["Distributions", "AlgebraOfGraphics", "CairoMakie"])
 ```
 
-With Julia 1.12, clone the repository:
+With Julia 1.12, or to run the tutorials, clone the repository and use its docs environment, which has every package that the README and tutorials load:
 
 ```sh
 git clone https://github.com/EpiAware/GenerationTime.jl
-```
-
-Then, from the folder that holds the clone, instantiate its environment:
-
-```julia
-using Pkg
-Pkg.activate("GenerationTime.jl")
-Pkg.instantiate()
+cd GenerationTime.jl
+julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+julia --project=docs
 ```
 
 ## Getting started

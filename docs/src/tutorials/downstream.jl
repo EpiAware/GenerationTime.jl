@@ -4,6 +4,9 @@
 # ComposableRecurrences takes it as a renewal kernel and LoweredDistributions
 # turns it into compartments, with no conversion step.
 #
+# Besides GenerationTime, this page loads ComposableRecurrences, CensoredDistributions, LoweredDistributions and Distributions, and AlgebraOfGraphics, CairoMakie and DataFramesMeta for the plots.
+# [Set up](@ref setup) shows how to get them.
+#
 # ## Daily masses for a renewal kernel
 #
 # `delay_masses` discretises a continuous GT by double interval censoring.
@@ -25,6 +28,8 @@ draw(
         visual(Lines, linewidth = 2);
     axis = (xlabel = "Lag (days)", ylabel = "Probability mass or density")
 )
+
+# The daily masses follow the shape of the continuous density.
 
 # ## A renewal recurrence
 #

@@ -4,6 +4,9 @@
 # Looking back from people infected today, recent infectors are over-represented when incidence grows, because there were more infections recently.
 # `GenerationTime.backward` gives that backward GT from the GT and the growth rate.
 #
+# Besides GenerationTime, this page loads Distributions and ReproductionNumber, and AlgebraOfGraphics, CairoMakie and DataFramesMeta for the plots.
+# [Set up](@ref setup) shows how to get them.
+#
 # ## Looking back shortens the GT
 #
 # During steady growth at rate ``r``, the backward GT has density proportional to ``g(\tau) e^{-r \tau}``, where ``g`` is the density of the GT.
@@ -28,6 +31,8 @@ draw(
     legend = (position = :bottom,)
 )
 
+# The backward GT has more density at short times, and its mean is about 4.2 days against 5.
+
 # ## Recovering the GT
 #
 # Transmission pairs traced back from recent cases give backward GTs.
@@ -35,6 +40,8 @@ draw(
 
 recovered = GenerationTime.backward(b, -r)
 reproduction_number(GrowthRate(recovered), r)
+
+# This is the ``R`` that the GT itself gives at this growth rate.
 
 # ## Why it matters for R
 #
@@ -56,6 +63,8 @@ draw(
     axis = (xlabel = "Growth rate r (per day)", ylabel = "R"),
     legend = (position = :bottom,)
 )
+
+# The gap between the two curves widens as the growth rate rises.
 
 # ## The forward GT
 #
