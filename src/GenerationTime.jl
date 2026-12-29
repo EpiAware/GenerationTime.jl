@@ -1,6 +1,7 @@
 @doc raw"""
-Generation time and serial interval distributions for infectious disease
-modelling, built from Distributions.jl objects.
+Build generation times from compartmental stages, growth and interventions,
+and turn them into serial intervals, as distributions that work anywhere
+Distributions.jl does.
 
 # Examples
 
