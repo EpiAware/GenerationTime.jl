@@ -5,6 +5,9 @@
 # The generation time (GT) then depends on when someone was infected.
 # LoweredDistributions builds such GTs.
 #
+# Besides GenerationTime, this page loads LoweredDistributions, Distributions, ModifiedDistributions and ComposedDistributions, and AlgebraOfGraphics, CairoMakie and DataFramesMeta for the plots.
+# [Set up](@ref setup) shows how to get them.
+#
 # ## A change in time since infection
 #
 # An SEIR course of infection is a chain of two stages, latent then infectious.
@@ -44,6 +47,8 @@ draw(
     axis = (xlabel = "Generation time (days)", ylabel = "Density"),
     legend = (position = :bottom,)
 )
+
+# The faster stages move density from long generation times to short ones.
 
 # ## A change in calendar time
 #

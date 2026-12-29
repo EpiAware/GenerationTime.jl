@@ -4,6 +4,9 @@
 # Its generation time (GT) is the time from infection to an onward infection.
 # `generation_time` reads it off the stages, and `lower` from LoweredDistributions goes the other way.
 #
+# Besides GenerationTime, this page loads LoweredDistributions, Distributions, Catalyst, ReproductionNumber and LinearAlgebra, and AlgebraOfGraphics, CairoMakie and DataFramesMeta for the plots.
+# [Set up](@ref setup) shows how to get them.
+#
 # ## From an SEIR model to its GT
 #
 # An SEIR model has an exponential latent stage at rate σ and an exponential infectious stage at rate γ.
@@ -43,6 +46,8 @@ draw(
     legend = (position = :bottom,)
 )
 
+# The three-stage model has less density at long generation times.
+
 # ## Growth rate and R
 #
 # A GT links the growth rate ``r`` of an epidemic to ``R`` through the Euler-Lotka equation, ``R = 1 / \int e^{-r t} g(t) \, dt``.
@@ -63,6 +68,8 @@ draw(
     axis = (xlabel = "Growth rate r (per day)", ylabel = "R"),
     legend = (position = :bottom,)
 )
+
+# Both curves start at ``R = 1`` when ``r = 0``, and the three-stage model's rises more slowly.
 
 # ## From a GT to compartments
 #
@@ -89,6 +96,8 @@ draw(
     legend = (position = :bottom,)
 )
 
+# The GT density is highest at zero, because infection can happen as soon as the infectious period starts, and its mean is 3 days against 4.5 for the infectious period.
+
 # ## From next-generation matrices
 #
 # Models are often written as the matrices of a next-generation calculation, as for `reproduction_number(NextGeneration(V), F)` in ReproductionNumber.
@@ -102,7 +111,9 @@ draw(
 F = [0.0 β; 0.0 0.0]
 V = [σ + μ 0.0; -σ γ]
 gt_exit = generation_time(F, V)
+mean(gt_exit)
 
+# The mean GT falls from 9 to about 7.3 days.
 # The early exit removes people before they become infectious and shortens the latent period of those who do, so the GT moves towards zero.
 
 exit_df = vcat(
@@ -118,6 +129,8 @@ draw(
     axis = (xlabel = "Generation time (days)", ylabel = "Density"),
     legend = (position = :bottom,)
 )
+
+# The GT with the early exit has more density at short times and less in its tail.
 
 # ## From a Catalyst model
 #
@@ -136,11 +149,13 @@ dfe = Dict(
     seir_rs.β => β, seir_rs.σ => σ, seir_rs.γ => γ,
     seir_rs.S => 1.0, seir_rs.R => 0.0
 )
-F_rs, V_rs = next_generation_matrices(seir_rs, [seir_rs.E, seir_rs.I], dfe)
+F_rs, V_rs = next_generation_matrices(seir_rs, [seir_rs.E, seir_rs.I], dfe);
 
 # These go straight to `generation_time`.
 
 mean(generation_time(F_rs, V_rs))
+
+# This is the 9 days of the SEIR model built from stages at the start.
 
 # ## Several entry stages
 #
@@ -162,8 +177,9 @@ R0 = reproduction_number(ReproductionNumber.NextGeneration(V2), F2)
 r_growth = maximum(real, eigvals(F2 - V2))
 gt_R0 = generation_time(F2, V2)
 gt_r = generation_time(F2, V2; r = r_growth)
+(mean(gt_R0), mean(gt_r))
 
-# Growth shifts new infections towards the group that transmits sooner, so the intrinsic GT is shorter.
+# Growth shifts new infections towards the group that transmits sooner, so the intrinsic GT is shorter, with a mean of about 2.6 days against 4.0.
 
 entry_df = vcat(
     DataFrame(t = ts, density = pdf.(gt_R0, ts), weighting = "At r = 0"),
@@ -178,3 +194,5 @@ draw(
     axis = (xlabel = "Generation time (days)", ylabel = "Density"),
     legend = (position = :bottom,)
 )
+
+# The intrinsic GT has more density at short times than the GT weighted at ``R_0``.
