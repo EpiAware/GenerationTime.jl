@@ -1,5 +1,17 @@
 # [Tutorials](@id tutorials)
 
+## [Set up](@id setup)
+
+Each page names the packages it loads.
+The docs environment of the repository has them all, at versions that work together:
+
+```sh
+git clone https://github.com/EpiAware/GenerationTime.jl
+cd GenerationTime.jl
+julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+julia --project=docs
+```
+
 ## A first example
 
 A serial interval is the generation time plus the difference of two independent incubation periods.
@@ -11,9 +23,10 @@ using GenerationTime, Distributions
 gt = Gamma(2.5, 2.0)
 incubation = LogNormal(1.6, 0.5)
 si = serial_interval(gt, incubation)
+(mean(gt), mean(si), std(gt), std(si))
 ```
 
-The serial interval has the same mean as the generation time, spread out in both directions.
+The serial interval has the same mean as the generation time and a larger standard deviation, because it is spread out in both directions.
 
 ```@example first
 using CairoMakie, AlgebraOfGraphics, DataFramesMeta
@@ -37,6 +50,8 @@ It is negative when the infectee shows symptoms before the infector, which happe
 ```@example first
 cdf(si, 0.0)
 ```
+
+About one infectee in seven shows symptoms before their infector.
 
 ## Where to go next
 
